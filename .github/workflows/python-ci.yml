@@ -24,4 +24,4 @@ jobs:
       - name: Lint package, tests, examples and delivery tests
         run: uvx --from ruff==0.11.13 ruff check python examples/python scripts/ci/py_*.py
       - name: Type-check package and delivery tests (msgpack ships no stubs)
-        run: uvx --python 3.12 --from mypy==1.16.1 --with msgpack==1.1.1 --with pytest==8.4.2 mypy --disable-error-code import-untyped --check-untyped-defs python/taunicorn scripts/ci/py_*.py
+        run: uvx --python 3.12 --from mypy==1.16.1 --with msgpack==1.2.4 --with pytest==9.2.0 mypy --disable-error-code import-untyped --check-untyped-defs python/taunicorn scripts/ci/py_*.py

@@ -6,7 +6,6 @@ import sys
 import tempfile
 from pathlib import Path
 
-
 TESTS = Path(__file__).resolve().parents[2] / "python" / "tests"
 CHECK = """\
 import sys, taunicorn
@@ -19,13 +18,13 @@ def main(directory: Path, version: str) -> None:
     (dist,) = [p for p in directory.resolve().iterdir() if p.name != "SHA256SUMS"]
     sdist = dist.name == f"taunicorn-{version}.tar.gz"
     if not sdist and not (
-        dist.name.startswith(f"taunicorn-{version}-cp39-abi3-")
+        dist.name.startswith(f"taunicorn-{version}-cp310-abi3-")
         and dist.suffix == ".whl"
     ):
         raise ValueError(f"Unexpected release file: {dist.name}")
     requirement = f"taunicorn[test] @ {dist.as_uri()}"
     with tempfile.TemporaryDirectory() as tmp:
-        for py in ["3.9"] if sdist else ["3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]:
+        for py in ["3.10"] if sdist else ["3.10", "3.11", "3.12", "3.13", "3.14"]:
             print(f"Testing {dist.name} on Python {py}", flush=True)
             subprocess.run(
                 [

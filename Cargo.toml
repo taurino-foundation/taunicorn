@@ -5,7 +5,7 @@ members = ["crates/taunicorn", "crates/taunicorn-python", "crates/taunicorn-java
 
 
 [workspace.dependencies]
-tokio = { version = "1.48.0", default-features = false, features = [
+tokio = { version = "1.54.1", default-features = false, features = [
   "rt-multi-thread",
   "io-util",
   "sync",

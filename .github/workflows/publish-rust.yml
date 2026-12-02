@@ -27,17 +27,25 @@ jobs:
     timeout-minutes: 20
     outputs:
       artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      sbom-id: ${{ steps.sbom.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
       - run: rustup show active-toolchain # rust-toolchain.toml
       - run: python3 scripts/ci/rust_build.py dist-rust
-      - run: python3 scripts/ci/release_sbom.py sboms dist-rust/*.crate
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        with:
+          version: '0.13.0'
+          enable-cache: false
+      - run: uv run --locked --only-group sbom --isolated --python 3.12 python scripts/ci/release_sbom.py sboms dist-rust/*.crate --validate
+      - id: sbom
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: sbom-crate-${{ github.run_attempt }}
-          path: sboms/*.cdx.json
+          path: |
+            sboms/*.cdx.json
+            sboms/*.spdx.json
           if-no-files-found: error
           retention-days: 90
       - run: python3 scripts/ci/artifacts.py seal dist-rust
@@ -58,20 +66,49 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - &checkout-stage
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+      - &download
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           artifact-ids: ${{ needs.build.outputs.artifact-id }}
           path: dist-rust
           merge-multiple: true
-      - run: python3 scripts/ci/artifacts.py verify dist-rust
+      - &download-sboms
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          artifact-ids: ${{ needs.build.outputs.sbom-id }}
+          path: sboms
+      - &verify-dist
+        run: |
+          python3 scripts/ci/artifacts.py verify dist-rust
+          python3 scripts/ci/release_sbom.py sboms dist-rust/*.crate --verify
       - name: Run consumer against candidate, then previous published archive
         run: python3 scripts/ci/rust_release.py stage dist-rust
 
+  authorize:
+    needs: stage
+    if: >-
+      github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+      inputs.publish == true && vars.PRODUCTION_DELIVERY_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - *checkout-stage
+      - &approval
+        name: Check the current independent approval policy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: gh api "repos/$GITHUB_REPOSITORY/environments/crates-io" | python3 scripts/ci/release_checks.py approval crates-io
+
   publish:
-    needs: [build, stage]
+    needs: [build, authorize]
     if: >-
       github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
       inputs.publish == true && vars.PRODUCTION_DELIVERY_ENABLED == 'true'
@@ -83,21 +120,18 @@ jobs:
     environment: crates-io
     permissions:
       contents: read
+      actions: read
       id-token: write
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-        with:
-          artifact-ids: ${{ needs.build.outputs.artifact-id }}
-          path: dist-rust
-          merge-multiple: true
-      - run: python3 scripts/ci/artifacts.py verify dist-rust
+      - *checkout-stage
+      - *download
+      - *download-sboms
+      - *verify-dist
       - name: Check requested version and registry history before authentication
         run: python3 scripts/ci/rust_release.py preflight dist-rust
         env:
           RELEASE_VERSION: ${{ inputs.version }}
+      - *approval
       - id: auth
         uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1
       - name: Upload staged bytes without rebuilding

@@ -29,15 +29,15 @@ jobs:
             --profile minimal \
             --component rustfmt
 
-      - name: Set up Python 3.9 for PyO3
+      - name: Set up the minimum supported Python for PyO3
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
-          python-version: '3.9.25'
+          python-version: '3.10.22'
 
       - name: Format
         run: cargo +nightly fmt --all -- --check
 
-      - name: Check Rust workspace on Python 3.9
+      - name: Check Rust workspace on Python 3.10
         env:
           PYO3_PYTHON: python
         run: cargo check --workspace --all-targets --locked

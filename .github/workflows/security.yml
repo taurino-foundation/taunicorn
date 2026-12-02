@@ -58,9 +58,11 @@ jobs:
   # ============================================================
   python:
     needs: rustsec
-    name: Python dependencies / Python 3.9
+    name: Python dependencies / all locked environments
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    env:
+      AUDIT_PYTHON: '3.10.22'
 
     steps:
       - name: Checkout repository
@@ -74,21 +76,19 @@ jobs:
           version: '0.13.0'
           enable-cache: false
 
-      - name: Export runtime dependencies
-        run: |
-          uv export \
-            --locked --python 3.9.25 \
-            --no-dev \
-            --no-emit-project \
-            --format requirements-txt \
-            --output-file "$RUNNER_TEMP/requirements.txt" > /dev/null
+      - name: Check the lock on minimum supported Python
+        run: uv lock --check --python "$AUDIT_PYTHON"
 
-      - name: Audit Python dependencies
+      - name: Audit every locked Python package version without filtering markers
         run: |
-          uvx --python 3.12.15 \
-            --from "pip-audit==2.10.1" \
-            pip-audit \
-            --require-hashes --disable-pip --requirement "$RUNNER_TEMP/requirements.txt"
+          python3 -B scripts/ci/test_audit_python.py
+          python3 -B scripts/ci/audit_python.py
+
+      - name: Python 3.9 marker regression (historical, audit only)
+        run: uv run --no-project --isolated --python 3.9.25 --with 'packaging==26.3' python -B scripts/ci/audit_python39.py
+
+      - name: Test detached release inventory and wheel SBOM checks
+        run: uv run --locked --only-group sbom --isolated --python 3.12 python -B scripts/ci/test_release_sbom.py
 
   npm:
     needs: python
@@ -113,6 +113,3 @@ jobs:
 
       - name: Audit direct and transitive dependencies
         run: node .yarn/releases/yarn-4.18.1.cjs npm audit --all --recursive
-
-      - name: Test detached release inventory and wheel SBOM checks
-        run: python3 -B scripts/ci/test_release_sbom.py

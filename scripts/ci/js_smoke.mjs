@@ -1,16 +1,22 @@
 import assert from 'node:assert/strict'
+import { realpathSync } from 'node:fs'
 import { createRequire } from 'node:module'
+import { dirname, join, resolve } from 'node:path'
 import { Client, Server } from 'taunicorn'
 
 const require = createRequire(import.meta.url)
 const [abi] = process.argv.slice(2)
 const meta = require('taunicorn/package.json')
-const platform = `${meta.name}-${abi}`
-assert.equal(meta.optionalDependencies[platform], meta.version)
-assert.equal(Object.keys(meta.optionalDependencies).length, 4)
-assert.equal(require(platform).Client, Client)
-assert.equal(require('taunicorn').Server, Server)
-assert.ok(require.resolve(platform).endsWith(`.${abi}.node`))
+assert.equal(meta.name, 'taunicorn')
+assert.equal(meta.optionalDependencies, undefined)
+const entry = require.resolve('taunicorn')
+assert.equal(entry, realpathSync(resolve('node_modules/taunicorn', meta.main)))
+const native = Object.keys(require.cache).filter((path) => path.endsWith('.node'))
+assert.deepEqual(native, [join(dirname(entry), `taunicorn.${abi}.node`)])
+const commonjs = require('taunicorn')
+assert.equal(commonjs.Server, Server)
+assert.equal(commonjs.Client, Client)
+assert.equal(commonjs.__napiBindingTarget, 'native')
 
 const endpoint = `taunicorn-stage-${process.pid}-${Date.now()}`
 const server = await Server.listen(endpoint)
@@ -34,7 +40,7 @@ async function client() {
 }
 try {
   await Promise.all([echo(), client()])
-  console.log(`${platform}@${meta.version}: CJS, ESM and Node/Node IPC passed`)
+  console.log(`${meta.name}@${meta.version} (${abi}): bundled CJS, ESM and Node/Node IPC passed`)
 } finally {
   await server.stop()
 }
