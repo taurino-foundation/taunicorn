@@ -14,6 +14,8 @@ on:
       - 'scripts/ci/py_*.py'
       - 'scripts/ci/*sbom*.py'
       - 'scripts/ci/artifacts.py'
+      - 'scripts/ci/release_checks.py'
+      - 'LICENSE*'
       - '.github/workflows/*python*.yml'
       - '.github/workflows/quality.yml'
   push:
@@ -64,8 +66,8 @@ jobs:
           if version == {'workspace': True}:
               version = manifest('Cargo.toml')['workspace']['package']['version']
           assert re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', version), version
-          assert manifest('pyproject.toml')['project']['requires-python'] == '>=3.9'
-          assert 'abi3-py39' in crate['dependencies']['pyo3']['features']
+          assert manifest('pyproject.toml')['project']['requires-python'] == '>=3.10'
+          assert 'abi3-py310' in crate['dependencies']['pyo3']['features']
           if os.environ['GITHUB_EVENT_NAME'] == 'workflow_dispatch':
               assert os.environ['GITHUB_REF'] == 'refs/heads/main'
               assert os.environ['RELEASE_TAG'] == 'v' + version, 'tag/version mismatch'
@@ -109,15 +111,18 @@ jobs:
         env:
           TARGET: ${{ matrix.target }}
         run: |
+          sbom=(uv run --locked --only-group sbom --isolated --python 3.12 python scripts/ci/release_sbom.py sboms)
           if [[ -n "$TARGET" ]]; then
-            uv run --no-project --python 3.12 python scripts/ci/release_sbom.py sboms dist/*.whl --target "$TARGET"
+            "${sbom[@]}" dist/*.whl --target "$TARGET" --validate
           else
-            uv run --no-project --python 3.12 python scripts/ci/release_sbom.py sboms dist/*.tar.gz
+            "${sbom[@]}" dist/*.tar.gz --validate
           fi
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: sbom-python-${{ matrix.id }}-${{ github.run_attempt }}
-          path: sboms/*.cdx.json
+          path: |
+            sboms/*.cdx.json
+            sboms/*.spdx.json
           if-no-files-found: error
           retention-days: 90
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -189,6 +194,10 @@ jobs:
         with:
           name: py-${{ needs.validate.outputs.version }}-${{ matrix.id }}-${{ github.run_attempt }}
           path: dist
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: sbom-python-${{ matrix.id }}-${{ github.run_attempt }}
+          path: sboms
       - run: python scripts/ci/artifacts.py verify dist
       - name: Install and test downloaded distribution
         shell: bash
@@ -197,10 +206,13 @@ jobs:
           PY_ROLLBACK_DRILL: ${{ matrix.id == 'linux-x86_64' && '1' || '0' }}
         run: |
           if [[ '${{ matrix.id }}' == sdist ]]; then
+            python scripts/ci/release_sbom.py sboms dist/*.tar.gz --verify
             rustup toolchain install "$RUST_VERSION" --profile minimal
             export RUSTUP_TOOLCHAIN="$RUST_VERSION"
             export UV_BUILD_CONSTRAINT="$RUNNER_TEMP/maturin.txt"
             printf 'maturin==%s\n' "$MATURIN_VERSION" > "$UV_BUILD_CONSTRAINT"
+          else
+            python scripts/ci/release_sbom.py sboms dist/*.whl --verify
           fi
           source scripts/ci/private_runtime.sh
           python scripts/ci/py_test_dist.py dist "$VERSION"
@@ -298,7 +310,6 @@ jobs:
     permissions:
       contents: read
       actions: read
-      deployments: read
     outputs:
       attempt: ${{ steps.check.outputs.attempt }}
     steps:
@@ -311,6 +322,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           STAGING_RUN: ${{ inputs.staging_run_id }}
           RELEASE_TAG: ${{ inputs.release_tag }}
+          VERSION: ${{ needs.validate.outputs.version }}
         run: |
           set -euo pipefail
           [[ "$STAGING_RUN" =~ ^[1-9][0-9]*$ ]]
@@ -321,9 +333,14 @@ jobs:
             .path == ".github/workflows/publish-python.yml" and .event == "push" and
             .head_repository.full_name == $repo and .head_branch == "main" and
             .head_sha == $sha and .conclusion == "success"' <<<"$run"
-          gh api "$api/environments/pypi" | jq -e '
-            any(.protection_rules[]; .type == "required_reviewers" and (.reviewers | length > 0))'
+          python3 scripts/ci/release_checks.py pypi "$VERSION"
           echo "attempt=$(jq -r .run_attempt <<<"$run")" >> "$GITHUB_OUTPUT"
+      - &approval
+        name: Check the current independent approval policy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: gh api "repos/$GITHUB_REPOSITORY/environments/pypi" | python3 scripts/ci/release_checks.py approval pypi
 
   publish:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && vars.PRODUCTION_DELIVERY_ENABLED == 'true'
@@ -345,6 +362,12 @@ jobs:
           run-id: ${{ inputs.staging_run_id }}
           pattern: py-${{ needs.validate.outputs.version }}-*-${{ needs.authorize.outputs.attempt }}
           path: staged
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.staging_run_id }}
+          pattern: sbom-python-*-${{ needs.authorize.outputs.attempt }}
+          path: staged-sboms
       - name: Verify all five sealed distributions; exclude manifests from publication
         env:
           VERSION: ${{ needs.validate.outputs.version }}
@@ -355,18 +378,39 @@ jobs:
           mkdir dist
           for id in linux-x86_64 windows-x86_64 macos-x86_64 macos-arm64 sdist; do
             dir="staged/py-$VERSION-$id-$ATTEMPT"
+            sboms="staged-sboms/sbom-python-$id-$ATTEMPT"
             python scripts/ci/artifacts.py verify "$dir"
             if [[ "$id" == sdist ]]; then
-              cp "$dir/taunicorn-$VERSION.tar.gz" dist/
+              archive="$dir/taunicorn-$VERSION.tar.gz"
             else
-              wheels=("$dir/taunicorn-$VERSION-cp39-abi3-"*.whl)
+              wheels=("$dir/taunicorn-$VERSION-cp310-abi3-"*.whl)
               test "${#wheels[@]}" -eq 1
-              cp "${wheels[0]}" dist/
+              archive="${wheels[0]}"
             fi
+            python3 scripts/ci/release_sbom.py "$sboms" "$archive" --verify
+            cp "$archive" dist/
           done
           files=(dist/*); test "${#files[@]}" -eq 5
+          python3 scripts/ci/release_checks.py pypi "$VERSION"
+      - *approval
       - name: Generate PEP 740 attestations
         uses: astral-sh/attest-action@f589a42a7efb6fe400b4f400de60b4bc90390027 # v0.0.6
         with:
-          paths: dist/*
-      - run: uv publish --trusted-publishing always dist/*
+          paths: dist/*.whl dist/*.tar.gz
+      - name: Upload the five distributions with their attestations
+        shell: bash
+        run: |
+          shopt -s nullglob
+          files=(dist/*.whl dist/*.tar.gz)
+          test "${#files[@]}" -eq 5
+          attestations=()
+          for archive in "${files[@]}"; do
+            sidecar="$archive.publish.attestation"
+            test -f "$sidecar" && test ! -L "$sidecar" && test -s "$sidecar" || exit 1
+            attestations+=("$sidecar")
+          done
+          uv publish --trusted-publishing always "${files[@]}" "${attestations[@]}"
+      - name: Compare published PyPI hashes with staging
+        env:
+          VERSION: ${{ needs.validate.outputs.version }}
+        run: python3 scripts/ci/release_checks.py pypi "$VERSION" dist

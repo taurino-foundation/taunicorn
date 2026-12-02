@@ -13,7 +13,7 @@ Taunicorn is a single Git repository with a Rust/Tokio transport, native Python 
 ## Toolchains
 
 - Rust stable (see CI); keep the root `Cargo.lock` committed.
-- Python 3.9 or newer; use `uv` and the committed `uv.lock`.
+- Python 3.10 or newer; use `uv` and the committed `uv.lock`.
 - Node.js 20 or newer; use repository-pinned Yarn 4.18.1 via `.yarn/releases/yarn-4.18.1.cjs`. Do not generate or commit a second npm lockfile.
 
 ## Local checks

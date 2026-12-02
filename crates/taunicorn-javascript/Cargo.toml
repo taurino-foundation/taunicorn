@@ -21,7 +21,7 @@ tokio-util.workspace = true
 
 [dependencies.napi]
 version = "3.12.4"
-features = ["napi10", "async", "tokio_sync", "tokio_time", "serde-json"]
+features = ["napi8", "async", "tokio_sync", "tokio_time", "serde-json"]
 
 [build-dependencies]
 napi-build = "2.4.2"

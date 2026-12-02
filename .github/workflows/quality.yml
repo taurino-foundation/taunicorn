@@ -16,6 +16,8 @@ jobs:
           persist-credentials: false
       - name: Test artifact integrity checks
         run: python3 -m unittest discover -s scripts/ci -p test_artifacts.py -v
+      - name: Test independent release approval and registry byte checks
+        run: python3 -B -m unittest discover -s scripts/ci -p test_release_checks.py -v
       - name: Validate workflow syntax and job dependencies
         shell: bash
         run: |
@@ -57,7 +59,7 @@ jobs:
           version: '0.13.0'
           enable-cache: false
       - run: node .yarn/releases/yarn-4.18.1.cjs install --immutable
-      - run: node .yarn/releases/yarn-4.18.1.cjs napi build --platform --package taunicorn-javascript --output-dir javascript/taunicorn --js index.cjs -- --locked
+      - run: node .yarn/releases/yarn-4.18.1.cjs build
       - run: node .yarn/releases/yarn-4.18.1.cjs lint
       - run: node .yarn/releases/yarn-4.18.1.cjs tsc -p __test__/tsconfig.json --noEmit
       - run: node .yarn/releases/yarn-4.18.1.cjs test

@@ -223,11 +223,11 @@ separate set of dependency pins.
 
 ### Platform targets
 
-The documented primary Python wheel targets are:
+The Python release workflow builds wheels for:
 
 | Platform | Architectures                 |
 | -------- | ----------------------------- |
-| Linux    | `x86_64`, `aarch64`           |
+| Linux    | `x86_64`                      |
 | Windows  | `x86_64`                      |
 | macOS    | `x86_64`, `arm64` / `aarch64` |
 
@@ -236,6 +236,25 @@ availability depends on the specific release. Other Unix-like platforms are
 source-build candidates, not an implied release or CI support guarantee.
 
 ## Installation and setup
+
+### Node.js
+
+Once the release is available on npm, install the same package on every supported platform:
+
+```bash
+npm install taunicorn
+```
+
+`taunicorn` ships one archive containing the JavaScript entry points, TypeScript declarations, and these native bindings:
+
+| Platform | Architecture and ABI | Rust target                    |
+| -------- | -------------------- | ------------------------------ |
+| Linux    | x64, glibc (GNU)     | `x86_64-unknown-linux-gnu`     |
+| Windows  | x64, MSVC            | `x86_64-pc-windows-msvc`       |
+| macOS    | Intel x64            | `x86_64-apple-darwin`          |
+| macOS    | Apple Silicon ARM64  | `aarch64-apple-darwin`         |
+
+Use Node.js 20 or newer; prefer a maintained Node.js release. Both `import { Client, Server } from 'taunicorn'` and `require('taunicorn')` select the matching bundled `.node` file and have TypeScript declarations. There are no separate platform packages or install-time builds. Alpine/musl, other architectures, and browsers are not supported by this npm release. Strict WASI requests (`NAPI_RS_FORCE_WASI=error` or `NAPI_RS_WASI_FLAVOR`) fail rather than loading a native binding.
 
 ### Python
 
@@ -253,16 +272,10 @@ uv add taunicorn
 
 For the native security implementation, `cryptography` is no longer required.
 
-Install `msgpack` only when using the structured-message convenience methods
-and the environment does not already provide it:
-
-```bash
-python -m pip install msgpack
-```
-
-A `taunicorn[msgpack]` extra may be used once it is declared in the installed
-release's packaging metadata. The integration includes an example declaration;
-this README does not assume that an already published release contains it.
+The package installs `msgpack>=1.2.3,<2` as a runtime dependency. This release
+line requires CPython 3.10 or newer. Upgrade Python before installing it; on
+3.9 an installer can still select an older Taunicorn release with a weaker
+dependency constraint.
 
 Use `taunicorn` for transport imports and `taunicorn.security` for the public
 secure facade and identity helpers. The `taunicorn._taunicorn` extension is an
@@ -1321,23 +1334,24 @@ The documented workflow responsibilities are separated by concern:
 | Workflow              | Responsibility                                                                                        |
 | --------------------- | ----------------------------------------------------------------------------------------------------- |
 | `rust-ci.yml`         | Formatting, compilation, Clippy, and native transport tests                                           |
-| `python-ci.yml`       | Python version/platform checks, wheel installation, integration tests, and source-distribution checks |
-| `security.yml`        | Rust/Python dependency audits and dependency-change checks                                            |
-| `publish-python.yaml` | Python version validation, distribution builds, smoke tests, attestations, and PyPI publishing        |
+| `python-ci.yml`       | Python lock consistency, formatting, linting, and type checks                                         |
+| `security.yml`        | Secret scanning and Rust, Python, and npm dependency audits                                           |
+| `publish-python.yml`  | Python version validation, distribution builds, smoke tests, attestations, and PyPI publishing        |
 | `publish-rust.yml`    | Cargo publish dry run and explicitly gated crates.io publishing                                       |
+| `publish-js.yml.yml`  | Build four native bindings, assemble and test one npm archive, and publish only that verified archive |
 
-The documented Python matrix covers Python 3.10–3.14 on Linux and Python 3.14 on
-Windows and macOS targets. Native transport tests target Linux, Windows, and
-macOS Intel and ARM64. The checked-out workflow files, not this summary, define
-the actual matrix and release gates.
-
-Python publishing is documented as release-triggered, with PEP 740 attestations
-and OIDC-based PyPI Trusted Publishing through a `pypi` environment.
+The Python release workflow tests each of the four wheels on CPython 3.10–3.14
+and builds and tests the source distribution on Linux with CPython 3.10.
+Production promotion is manually dispatched from `main` using the tested run
+and matching release tag, with PEP 740 attestations and PyPI Trusted Publishing
+through the protected `pypi` environment. See [delivery](docs/DELIVERY.md).
 
 Rust publishing is separate, explicitly gated, and uses a protected `crates-io`
 environment with short-lived registry credentials. Configure repository and
 publisher trust for the exact workflow rather than assuming the README enables
 publishing by itself.
+
+The npm workflow tests the universal archive on all four target platforms and can publish only the sealed `taunicorn-<version>.tgz` from a manually requested release. Configure approval on the `npm` environment before enabling production. See [Release instructions](docs/DELIVERY.md#maintainer-setup) for first publication and GitHub OIDC configuration.
 
 Dependency maintenance covers GitHub Actions, Cargo, and `uv` through
 `.github/dependabot.yml`. Branch selection, update cadence, dependency versions,

@@ -844,7 +844,7 @@ checksum = "adb6935a6f5c20170eeceb1a3835a49e12e19d792f6dd344ccc76a985ca5a6ca"
 
 [[package]]
 name = "taunicorn"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "anyhow",
  "chacha20poly1305",
@@ -885,7 +885,7 @@ dependencies = [
 
 [[package]]
 name = "taunicorn-python"
-version = "0.1.10"
+version = "0.1.11"
 dependencies = [
  "anyhow",
  "pyo3",
