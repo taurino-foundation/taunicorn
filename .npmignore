@@ -1,0 +1,9 @@
+# The files allowlist in package.json is authoritative. Never ship dev outputs.
+/target/
+/.venv/
+/node_modules/
+/tests/
+/benchmark/
+/examples/
+/.github/
+/.changes/

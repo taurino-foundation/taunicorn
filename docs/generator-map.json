@@ -1,0 +1,177 @@
+{
+  "py/.gitignore": {
+    "sha256": "82305f1814e5e5f381156c9334b7391a11f5a46f42037c5a0ed4c9a144b0a662",
+    "reference_sha256": "82305f1814e5e5f381156c9334b7391a11f5a46f42037c5a0ed4c9a144b0a662",
+    "maintained": ".gitignore"
+  },
+  "py/Cargo.toml": {
+    "sha256": "85441fa7aaff0892947caa47c54d38e5580a02dbbfc4f2cd014537bbf51c3fff",
+    "reference_sha256": "85441fa7aaff0892947caa47c54d38e5580a02dbbfc4f2cd014537bbf51c3fff",
+    "maintained": "crates/python/Cargo.toml"
+  },
+  "py/pyproject.toml": {
+    "sha256": "8dcee420ebe4be40be063d462d036b44bf383b0cfa059cf7e5e13bfd42501393",
+    "reference_sha256": "8dcee420ebe4be40be063d462d036b44bf383b0cfa059cf7e5e13bfd42501393",
+    "maintained": "pyproject.toml"
+  },
+  "py/src/lib.rs": {
+    "sha256": "ad0a46a303dbc343d2ffab320cfc41f00915a55e319dc57e941f8e9192e31731",
+    "reference_sha256": "ad0a46a303dbc343d2ffab320cfc41f00915a55e319dc57e941f8e9192e31731",
+    "maintained": "crates/python/src/lib.rs"
+  },
+  "py/python/taunicorn/__init__.py": {
+    "sha256": "1e5f64ac0cd2bd98c8d6d1501d64adfa1cbb7422681528fceceabfac4703e3db",
+    "reference_sha256": "1e5f64ac0cd2bd98c8d6d1501d64adfa1cbb7422681528fceceabfac4703e3db",
+    "maintained": "bindings/python/__init__.py"
+  },
+  "py/python/tests/test_all.py": {
+    "sha256": "e02dd968a142f85ba1627ef13bb07c4eddc63e8f81d16e01c308985729629e85",
+    "reference_sha256": "e02dd968a142f85ba1627ef13bb07c4eddc63e8f81d16e01c308985729629e85",
+    "maintained": "tests/python/test_ipc.py"
+  },
+  "py/.github/workflows/CI.yml": {
+    "sha256": "8987817c00d08f7c7e81f9828c3515453e675f7e30cb248fe88d97835aa3cf15",
+    "reference_sha256": "114fd3b83d1bb20d4471b4eace019522d10b1f10f14de315b0d4455242048f07",
+    "maintained": ".github/workflows/publish-python.yml"
+  },
+  "node/.editorconfig": {
+    "sha256": "e65a978df33f3607a4191af4ec40cd8238f98a35c3331602957e368f245749ab",
+    "reference_sha256": "e65a978df33f3607a4191af4ec40cd8238f98a35c3331602957e368f245749ab",
+    "maintained": ".editorconfig"
+  },
+  "node/.gitattributes": {
+    "sha256": "efa357389caeffe059088085d56f8f9b98814ee1e4f3d41aa64118ae5b1092ea",
+    "reference_sha256": "efa357389caeffe059088085d56f8f9b98814ee1e4f3d41aa64118ae5b1092ea",
+    "maintained": ".gitattributes"
+  },
+  "node/.gitignore": {
+    "sha256": "d0419af654d0dc8fa08d5aa36cc2ef1de64e820799a6bef667808f9f80b155c2",
+    "reference_sha256": "d0419af654d0dc8fa08d5aa36cc2ef1de64e820799a6bef667808f9f80b155c2",
+    "maintained": ".gitignore"
+  },
+  "node/.oxfmtrc.json": {
+    "sha256": "bda13ccc4b90b5b33a1612afd0a47be04789cc3b0e9135e9ae3d3350be7f02cf",
+    "reference_sha256": "bda13ccc4b90b5b33a1612afd0a47be04789cc3b0e9135e9ae3d3350be7f02cf",
+    "maintained": ".oxfmtrc.json"
+  },
+  "node/.yarnrc.yml": {
+    "sha256": "06848bb30502804cfb84e3ed44800e36243d73212425e5fa0675fb109f9d23fc",
+    "reference_sha256": "06848bb30502804cfb84e3ed44800e36243d73212425e5fa0675fb109f9d23fc",
+    "maintained": ".yarnrc.yml"
+  },
+  "node/build.rs": {
+    "sha256": "fb4b8223e3c918998e1c985096bc8f6052adf75e9891ec5266ef7a6a57aa843f",
+    "reference_sha256": "fb4b8223e3c918998e1c985096bc8f6052adf75e9891ec5266ef7a6a57aa843f",
+    "maintained": "crates/javascript/build.rs"
+  },
+  "node/Cargo.toml": {
+    "sha256": "30553a98463d637da3cb46a7e68cd16ded0c2c3ab10cf054983c110484cf8d4a",
+    "reference_sha256": "7d880a5f75c61c5e0a831d2a3b1864041e11eb689a8035ec1319a3183562ed84",
+    "maintained": "crates/javascript/Cargo.toml"
+  },
+  "node/index.d.ts": {
+    "sha256": "51f88c1c3293a772807bc007dce52922205cd61d4636c832b376cf27301be241",
+    "reference_sha256": "51f88c1c3293a772807bc007dce52922205cd61d4636c832b376cf27301be241",
+    "maintained": "bindings/javascript/index.d.ts"
+  },
+  "node/index.js": {
+    "sha256": "ad28e62587e611f6cf33d44c50e758a7c91550ee0d313d1b2bb7b858893c4b1d",
+    "reference_sha256": "ad28e62587e611f6cf33d44c50e758a7c91550ee0d313d1b2bb7b858893c4b1d",
+    "maintained": "bindings/javascript/index.cjs"
+  },
+  "node/LICENSE": {
+    "sha256": "84e5e85fe6f74a2d6e867b59714c4aa1ec870cbed321e735942766bf589bdb87",
+    "reference_sha256": "84e5e85fe6f74a2d6e867b59714c4aa1ec870cbed321e735942766bf589bdb87",
+    "maintained": "docs/licenses/napi-template-MIT.txt"
+  },
+  "node/package.json": {
+    "sha256": "bab3de67322cf0231b1ab206e9baeed7e6537213bb54b77cee2612ed1f29769b",
+    "reference_sha256": "9c684e2ff839f8d39f362ec99b7ed39e62f4e963333cc5c81ea8eca290c8f071",
+    "maintained": "package.json"
+  },
+  "node/README.md": {
+    "sha256": "06cbc3b0bf44e48839e64a4da23565af90474cd838407fc5661aa141be277758",
+    "reference_sha256": "06cbc3b0bf44e48839e64a4da23565af90474cd838407fc5661aa141be277758",
+    "maintained": "README.md"
+  },
+  "node/rustfmt.toml": {
+    "sha256": "8449636771de6c3726b9c491984b484c1ef380ac8a09b0131ba420881500693a",
+    "reference_sha256": "8449636771de6c3726b9c491984b484c1ef380ac8a09b0131ba420881500693a",
+    "maintained": "rustfmt.toml"
+  },
+  "node/tsconfig.json": {
+    "sha256": "1b20cbf54d78f82ba9d771ab6d0f5542221e1010be13341ffe38827f9fa64c71",
+    "reference_sha256": "1b20cbf54d78f82ba9d771ab6d0f5542221e1010be13341ffe38827f9fa64c71",
+    "maintained": "tsconfig.json"
+  },
+  "node/yarn.lock": {
+    "sha256": "507eb8f1775054c588fb6b12c81ee1c9da2a4f7c3f1ad439662ce2e3a749ea6e",
+    "reference_sha256": "507eb8f1775054c588fb6b12c81ee1c9da2a4f7c3f1ad439662ce2e3a749ea6e",
+    "maintained": "yarn.lock"
+  },
+  "node/.cargo/config.toml": {
+    "sha256": "e36953627875c7fb2dd175c5540807ba093659baf907c6a9723fa01b02b3b195",
+    "reference_sha256": "e36953627875c7fb2dd175c5540807ba093659baf907c6a9723fa01b02b3b195",
+    "maintained": ".cargo/config.toml"
+  },
+  "node/.github/renovate.json": {
+    "sha256": "b3293724ef7284befa3ace095c8355d03403e2088669391d2e3042082035f1ac",
+    "reference_sha256": "b3293724ef7284befa3ace095c8355d03403e2088669391d2e3042082035f1ac",
+    "maintained": ".github/renovate.json"
+  },
+  "node/.husky/.gitignore": {
+    "sha256": "8b85c3cbc421795cd9b2c5ce3078c161bfe1a6a11e626d17f1a26e451e2d70d4",
+    "reference_sha256": "8b85c3cbc421795cd9b2c5ce3078c161bfe1a6a11e626d17f1a26e451e2d70d4",
+    "maintained": ".husky/.gitignore"
+  },
+  "node/.husky/pre-commit": {
+    "sha256": "94056abf8bee6b6e77f91e347a97b321a58c0f2d14774ce2e667e2586541f112",
+    "reference_sha256": "94056abf8bee6b6e77f91e347a97b321a58c0f2d14774ce2e667e2586541f112",
+    "maintained": ".husky/pre-commit"
+  },
+  "node/benchmark/bench.ts": {
+    "sha256": "5c91a886de433b0cc3ec7d5328289f95b4d830493ece16009f5fd6fef0335cbb",
+    "reference_sha256": "5c91a886de433b0cc3ec7d5328289f95b4d830493ece16009f5fd6fef0335cbb",
+    "maintained": "benchmark/javascript/bench.ts"
+  },
+  "node/benchmark/package.json": {
+    "sha256": "3ca9d4afd21425087cf31893b8f9f63c81b0b8408db5e343ca76e5f8aa26ab9a",
+    "reference_sha256": "3ca9d4afd21425087cf31893b8f9f63c81b0b8408db5e343ca76e5f8aa26ab9a",
+    "maintained": "package.json"
+  },
+  "node/benchmark/tsconfig.json": {
+    "sha256": "c62a5420619af418fd4073a465112b3a6de2b5d61198066b4664b1b34b22f409",
+    "reference_sha256": "c62a5420619af418fd4073a465112b3a6de2b5d61198066b4664b1b34b22f409",
+    "maintained": "tsconfig.json"
+  },
+  "node/src/lib.rs": {
+    "sha256": "d6b1890aea853a237a0053f6d004367023a1cbf78461563211ba3cbce38c99c8",
+    "reference_sha256": "d6b1890aea853a237a0053f6d004367023a1cbf78461563211ba3cbce38c99c8",
+    "maintained": "crates/javascript/src/lib.rs"
+  },
+  "node/__test__/index.spec.ts": {
+    "sha256": "ab7191d7240560ade9029276ce5f33f5e52e2a7f76fb20e761df9c164240c091",
+    "reference_sha256": "ab7191d7240560ade9029276ce5f33f5e52e2a7f76fb20e761df9c164240c091",
+    "maintained": "tests/javascript/index.spec.ts"
+  },
+  "node/__test__/package.json": {
+    "sha256": "3ca9d4afd21425087cf31893b8f9f63c81b0b8408db5e343ca76e5f8aa26ab9a",
+    "reference_sha256": "3ca9d4afd21425087cf31893b8f9f63c81b0b8408db5e343ca76e5f8aa26ab9a",
+    "maintained": "tests/javascript/package.json"
+  },
+  "node/__test__/tsconfig.json": {
+    "sha256": "52503589b1214912a930e3b81a0c7792edaa6760d9963f3e7d39680c4c1b23a6",
+    "reference_sha256": "52503589b1214912a930e3b81a0c7792edaa6760d9963f3e7d39680c4c1b23a6",
+    "maintained": "tests/javascript/tsconfig.json"
+  },
+  "node/.yarn/releases/yarn-4.19.0.cjs": {
+    "sha256": "839daf4a3bec6e380e8eebbb0d7448a62688f185649d6c6d7168ab0286cd864f",
+    "reference_sha256": "839daf4a3bec6e380e8eebbb0d7448a62688f185649d6c6d7168ab0286cd864f",
+    "maintained": ".yarn/releases/yarn-4.18.1.cjs"
+  },
+  "node/.github/workflows/CI.yml": {
+    "sha256": "55e1169beacf8c0e22664d6dd375ac74214136e2ca203297f8e212e50dd063cb",
+    "reference_sha256": "5bd31698b5000df14f618ee5ae1d4b1e4c69ae9d34ddf9d37c7692a4f2623551",
+    "maintained": ".github/workflows/publish-javascript.yml"
+  }
+}

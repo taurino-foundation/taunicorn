@@ -4,7 +4,8 @@
 from __future__ import annotations
 
 import json
-import platform
+import math
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -27,86 +28,99 @@ TESTS = (
 )
 
 
-def main() -> None:
-    if len(sys.argv) != 2:
-        raise SystemExit("usage: update_benchmark_readme.py <benchmark-json>")
+def javascript_report(text: str):
+    # benchmark/javascript/bench.ts prints a Node object, not JSON. Its times are already in µs.
+    number = r"(\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)"
+    result = re.fullmatch(
+        r"Same process, 1-byte sync round trip \(µs\)\s*\{\s*samples:\s*([1-9]\d*),\s*"
+        rf"median:\s*{number},\s*p95:\s*{number},\s*p99:\s*{number}\s*\}}",
+        text,
+    )
+    if not result:
+        raise SystemExit("Expected the complete output of the JavaScript bench command or pytest-benchmark JSON")
+    samples, *values = result.groups()
+    median, p95, p99 = map(float, values)
+    if not (0 < median <= p95 <= p99 and math.isfinite(p99)):
+        raise SystemExit("Invalid JavaScript latency percentiles")
+    title = "Taunicorn · Node.js · 1-byte synchronous round trip"
+    bars = [("Median", median), ("p95", p95), ("p99", p99)]
+    table = (
+        "| Samples | Median (µs) | p95 (µs) | p99 (µs) |\n"
+        "|---:|---:|---:|---:|\n"
+        f"| {samples} | {median:,.2f} | {p95:,.2f} | {p99:,.2f} |"
+    )
+    note = "Node.js · 1 byte · synchronous round trip in the same process, not inter-process throughput."
+    return title, bars, table, note
 
-    raw = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    benchmarks = raw.get("benchmarks", [])
-    by_name = {record["name"]: record for record in benchmarks}
+
+def python_report(text: str):
+    raw = json.loads(text)
+    by_name = {record["name"]: record for record in raw.get("benchmarks", [])}
     missing = [name for name, _ in TESTS if name not in by_name]
     if missing:
         raise SystemExit(f"Missing required Taunicorn benchmarks: {missing}")
 
-    entries = []
+    bars = []
+    rows = ["| Operation | Median (µs) | Mean (µs) | Min (µs) | Max (µs) |", "|---|---:|---:|---:|---:|"]
     for test_name, label in TESTS:
-        record = by_name[test_name]
-        stats = record["stats"]
-        median_us = float(stats["median"]) * 1_000_000
-        mean_us = float(stats["mean"]) * 1_000_000
-        min_us = float(stats["min"]) * 1_000_000
-        max_us = float(stats["max"]) * 1_000_000
-        if median_us <= 0:
-            raise SystemExit(f"Invalid median for {test_name}")
-        entries.append((label, median_us, mean_us, min_us, max_us))
+        stats = by_name[test_name]["stats"]
+        times = [float(stats[key]) * 1_000_000 for key in ("median", "mean", "min", "max")]
+        if not all(math.isfinite(value) and value >= 0 for value in times) or times[0] <= 0:
+            raise SystemExit(f"Invalid latency for {test_name}")
+        bars.append((label, times[0]))
+        rows.append(f"| {label} | " + " | ".join(f"{value:,.1f}" for value in times) + " |")
+    return "Taunicorn · Python API · median latency", bars, "\n".join(rows), "Python · pytest-benchmark (seconds converted to µs)."
+
+
+def main() -> None:
+    if len(sys.argv) != 2:
+        raise SystemExit("usage: update_benchmark_readme.py <node-output-or-pytest-json>")
+
+    text = Path(sys.argv[1]).read_text(encoding="utf-8-sig").strip()
+    title, data, table, note = python_report(text) if text.startswith("{") else javascript_report(text)
+    original = README_PATH.read_text(encoding="utf-8")
+    if START in original or END in original:
+        if original.count(START) != 1 or original.count(END) != 1 or original.index(END) < original.index(START):
+            raise SystemExit("README benchmark markers must occur once each, in order")
+        before, remainder = original.split(START, 1)
+        _, after = remainder.split(END, 1)
+    else:
+        before, after = original.rstrip() + "\n\n", "\n"
 
     PLOT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    labels = [e[0] for e in entries]
-    medians = [e[1] for e in entries]
+    labels, latencies = zip(*data)
     fig, ax = plt.subplots(figsize=(9, 3.8))
-    bars = ax.barh(labels, medians)
+    bars = ax.barh(labels, latencies)
     ax.invert_yaxis()
-    ax.set_xlabel("Median latency (µs) · lower is better")
-    ax.set_title("Taunicorn · 1 KiB · Linux · Python API")
+    ax.set_xlabel("Latency (µs) · lower is better")
+    ax.set_title(title)
     ax.grid(axis="x", alpha=0.2)
     ax.set_axisbelow(True)
-    ax.set_xlim(0, max(medians) * 1.27)
-    for bar, median in zip(bars, medians):
+    ax.set_xlim(0, max(latencies) * 1.27)
+    for bar, value in zip(bars, latencies):
         ax.text(
-            bar.get_width() + max(medians) * 0.025,
+            bar.get_width() + max(latencies) * 0.025,
             bar.get_y() + bar.get_height() / 2,
-            f"{median:,.1f} µs",
+            f"{value:,.2f} µs",
             va="center",
         )
     fig.tight_layout()
     fig.savefig(PLOT_PATH, dpi=180)
     plt.close(fig)
 
-    measured_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    rows = "\n".join(
-        f"| {label} | {median:,.1f} | {mean:,.1f} | {minimum:,.1f} | {maximum:,.1f} |"
-        for label, median, mean, minimum, maximum in entries
-    )
+    generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     section = f"""{START}
 ## Taunicorn Benchmarks
 
-![Taunicorn IPC benchmark latency](docs/benchmarks/taunicorn.png)
+{note}
 
-| Operation (1 KiB) | Median (µs) | Mean (µs) | Min (µs) | Max (µs) |
-|---|---:|---:|---:|---:|
-{rows}
+![Taunicorn latency](docs/benchmarks/taunicorn.png)
 
-Measured: **{measured_at}** · **Ubuntu 24.04** · **Python {platform.python_version()}** · **1,000 rounds per operation**.
+{table}
 
-> Python-side latency including PyO3/Tokio and `asyncio.Runner.run()`; not isolated IPC kernel latency. Results vary with CI runner load. Only Taunicorn is benchmarked.
+Report generated: {generated_at}.
 {END}"""
-
-    original = README_PATH.read_text(encoding="utf-8")
-    if START in original or END in original:
-        if original.count(START) != 1 or original.count(END) != 1:
-            raise SystemExit("README benchmark markers must occur exactly once each")
-        before, remainder = original.split(START, 1)
-        _, after = remainder.split(END, 1)
-        if before.endswith("\n\n"):
-            separator = ""
-        elif before.endswith("\n"):
-            separator = "\n"
-        else:
-            separator = "\n\n"
-        updated = before + separator + section + after
-    else:
-        updated = original.rstrip() + "\n\n" + section + "\n"
-    README_PATH.write_text(updated, encoding="utf-8")
+    README_PATH.write_text(before + section + after, encoding="utf-8")
     print(f"Updated {README_PATH} and {PLOT_PATH}")
 
 

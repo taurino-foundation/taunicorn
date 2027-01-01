@@ -1,80 +1,56 @@
-name: Taunicorn Benchmark Plot
-
+name: Taunicorn benchmarks and README preview
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 4 * * 1' # Monday, 04:00 UTC
-
+    - cron: '0 4 * * 1'
 permissions:
-  contents: write # Required to commit the README and plot
-
+  contents: read
 concurrency:
-  group: taunicorn-benchmark-readme
+  group: taunicorn-benchmark-${{ github.ref }}
   cancel-in-progress: false
-
 jobs:
   benchmark:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
     steps:
-      - name: Checkout default branch
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: ${{ github.event.repository.default_branch }}
-          persist-credentials: true
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          version: 'latest-known'
-
-      - name: Install Rust stable
-        run: |
-          rustup toolchain install stable --profile minimal
-          rustup default stable
-
-      - name: Set up Python dependencies
-        run: |
-          uv python install 3.12
-          uv sync --python 3.12 --group dev --extra test --no-install-project
-          uv pip install --python .venv/bin/python pytest-benchmark matplotlib
-
-      - name: Build Taunicorn Python bindings
-        env:
-          PYO3_PYTHON: ${{ github.workspace }}/.venv/bin/python
-        run: uv run --no-sync maturin develop --release
-
-      - name: Run Taunicorn-only benchmarks
-        env:
-          PYO3_PYTHON: ${{ github.workspace }}/.venv/bin/python
-        run: |
-          mkdir -p "$RUNNER_TEMP/taunicorn-runtime" benchmark-results
-          chmod 700 "$RUNNER_TEMP/taunicorn-runtime"
-          export XDG_RUNTIME_DIR="$RUNNER_TEMP/taunicorn-runtime"
-          uv run --no-sync pytest benchmark/test_taunicorn_transport.py \
-            --benchmark-only \
-            -k 'benchmark_send or benchmark_receive or benchmark_roundtrip' \
-            --benchmark-json=benchmark-results/taunicorn.json \
-            -v
-
-      - name: Generate plot and update README
-        run: uv run --no-sync python scripts/update_benchmark_readme.py benchmark-results/taunicorn.json
-
-      - name: Upload raw benchmark results
-        uses: actions/upload-artifact@v4
+          package-manager-cache: false
+          node-version: '24'
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
         with:
-          name: taunicorn-benchmarks-linux
-          path: benchmark-results/taunicorn.json
+          enable-cache: false
+          version: '0.14.0'
+          python-version: '3.14'
+      - name: Build the local Node binding with the workspace toolchain
+        run: |
+          python -I scripts/release.py verify-yarn
+          node .yarn/releases/yarn-4.18.1.cjs install --immutable --mode=skip-build
+          node .yarn/releases/yarn-4.18.1.cjs build
+      - name: Run benchmark/javascript/bench.ts and render a separate preview
+        run: |
+          umask 077
+          runtime=$(mktemp -d "$HOME/.tu.XXXXXX")
+          export XDG_RUNTIME_DIR="$runtime"
+          mkdir benchmark-results
+          uv sync --locked --no-install-project
+          uv run --no-sync maturin build --locked --release --out target/bench-wheels
+          uv pip install --no-deps target/bench-wheels/*.whl
+          uv run --no-sync python -I benchmark/run.py --out benchmark-results/full.json
+          FORCE_COLOR=0 node .yarn/releases/yarn-4.18.1.cjs bench > benchmark-results/taunicorn.txt
+          cp README.md benchmark-results/README.md
+          cd benchmark-results
+          uv run --no-project --python 3.14 --with matplotlib==3.11.2 python -I ../scripts/update_benchmark_readme.py taunicorn.txt
+      - name: Save raw results, README preview and plot
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: taunicorn-benchmark-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: benchmark-results/
+          if-no-files-found: error
           retention-days: 30
-
-      - name: Commit README and plot
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md docs/benchmarks/taunicorn.png
-          if git diff --cached --quiet; then
-            echo "No benchmark documentation changes"
-            exit 0
-          fi
-          git commit -m "docs: update Taunicorn benchmark plot [skip ci]"
-          git push origin "HEAD:${{ github.event.repository.default_branch }}"

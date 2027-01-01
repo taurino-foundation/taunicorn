@@ -1,15 +1,11 @@
 {
   "compilerOptions": {
-    "target": "ESNext",
-    "strict": true,
-    "moduleResolution": "node",
-    "module": "CommonJS",
+    "target": "ES2023",
+    "lib": ["ES2023", "ESNext.Disposable"],
     "types": ["node"],
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true
+    "strict": true,
+    "noEmit": true,
+    "module": "NodeNext"
   },
-  "include": ["."],
-  "exclude": ["node_modules", "bench", "__test__"]
+  "include": ["tests/**/*.ts", "bindings/**/*.d.ts", "examples/**/*.ts", "benchmark/**/*.ts"]
 }

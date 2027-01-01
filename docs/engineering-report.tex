@@ -1,0 +1,68 @@
+% SPDX-License-Identifier: MIT OR Apache-2.0
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=21mm,bottom=20mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{162E45}
+\definecolor{sea}{HTML}{006C70}
+\definecolor{pale}{HTML}{E8F4F2}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\pagestyle{empty}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\large\color{sea}\bfseries #1}\par\nopagebreak}
+\newcommand{\band}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{\centering\bfseries #1}}\endgroup\par}
+\newcommand{\startpage}[3]{\sffamily\color{ink}\raggedright
+{\small\bfseries\color{sea} TAUNICORN\quad /\quad 2.0.0\hfill #1}\par
+{\color{sea}\hrule height 1pt}\vspace{5mm}
+{\fontsize{24.88}{28}\selectfont\bfseries #2}\par
+{\small 1 January 2027\quad /\quad #3}\par\vspace{2mm}}
+\newcommand{\sources}[1]{\vfill{\color{sea}\hrule}\vspace{2mm}\small\textbf{Evidence}\quad #1\par}
+\pdfinfo{/Title (Taunicorn 2.0.0 - Native IPC engineering report)}
+\begin{document}
+\startpage{ENGINEERING\quad /\quad 01}{Local admission and byte flow}{Transport, identity and lifecycle}
+\topic{Where trust starts}
+A process chooses an endpoint of one to 64 ASCII letters, digits, hyphens, underscores or periods, excluding a leading period. The name locates a listener; it does not authenticate it. Both endpoints must run under a trusted local account. Code running as that same account can pose as the intended application.
+\band{Client $\longrightarrow$ native endpoint $\longrightarrow$ peer identity $\longrightarrow$ admission lease\\[4pt]
+Listener $\longrightarrow$ accept $\longrightarrow$ independent connection $\longrightarrow$ close}
+\topic{Platform decisions}
+\textbf{Windows.} A named-pipe client checks the owner and access rules. Busy instances are retried only before ownership. The internal opening byte lets the server inspect the client token. The impersonating thread must revert before normal execution continues. The byte is not part of the application payload.
+
+\textbf{Unix.} Use a private runtime directory and restrictive process permissions. The directory walk rejects unsafe ancestors. Check the socket and effective user rather than trusting a PID. Linux relies on a descriptor path under procfs. macOS and FreeBSD require their own ACL checks. Retire stale names offline; never unlink an arbitrary path received from another process.
+\topic{Example exchange, not a library frame}
+\begin{tabular}{@{}p{45mm}p{59mm}p{45mm}@{}}
+\textbf{Client} & \textbf{Ordered bytes} & \textbf{Server}\\[4pt]
+Connect & $\longrightarrow$ admission $\longrightarrow$ & Accept\\[4pt]
+Write six bytes & $\longrightarrow$ \texttt{client} $\longrightarrow$ & Assemble short reads\\[4pt]
+Assemble reply & $\longleftarrow$ \texttt{server} $\longleftarrow$ & Write six bytes\\[4pt]
+Acknowledge & $\longrightarrow$ \texttt{!} $\longrightarrow$ & Validate and close\\[4pt]
+Read empty result & $\longleftarrow$ end of stream & Release references
+\end{tabular}
+\topic{Limits and residual risk}
+Reads return up to 65,536 bytes; writes accept up to 16 MiB. A zero-byte write is not EOF. Set an application deadline across all chunks. Bounds on individual operations do not prevent an unlimited sequence of requests. The transport does not provide encryption, replay protection, durable processing or message boundaries.
+\sources{\texttt{docs/SECURITY.md}, \texttt{THREAT\_MODEL.md}, \texttt{crates/rust/src/compliance/} and the duplex programs in \texttt{examples/}.}
+\newpage
+\startpage{ENGINEERING\quad /\quad 02}{Two-process measurement}{Windows 11 x64, named pipes, local build}
+\topic{Workload and clocks}
+Five new client and server pairs per case exchange one request at a time. Each process validates the entire payload. Rust uses Instant, Python uses the performance counter and Node uses its high-resolution monotonic timer. The controller samples process counters at barriers outside the timed echo loop. These counters include warm-up, unlike the latency percentiles.
+\band{4 language paths $\times$ 2 modes $\times$ 5 sizes $\times$ 5 trials\\[4pt]
+200 process pairs\quad /\quad 198,720 measured exchanges}
+\topic{Observed results}
+The first two columns of measurements use a 64-byte payload. Goodput and memory use 1 MiB payloads. Goodput counts both directions, including verification time. Memory is the highest peak working set of an individual worker across the five trials.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}llrrrr@{}}
+\textbf{Path} & \textbf{Mode} & \textbf{Median $\mu$s} & \textbf{p99 $\mu$s} & \textbf{MiB/s} & \textbf{Peak MiB}\\\hline
+Rust & sync & 61.10 & 130.90 & 634.34 & 8.37\\
+Rust & async & 31.50 & 71.50 & 733.11 & 8.29\\
+Python & sync & 57.10 & 112.20 & 573.99 & 29.00\\
+Python & async & 649.20 & 970.20 & 106.62 & 29.53\\
+JavaScript & sync & 132.70 & 337.30 & 485.63 & 316.59\\
+JavaScript & async & 255.30 & 1409.40 & 295.07 & 113.26\\
+TypeScript & sync & 128.50 & 239.90 & 515.16 & 316.61\\
+TypeScript & async & 208.20 & 575.70 & 281.47 & 113.35\\
+\end{tabular}
+\end{center}
+\topic{Interpretation}
+The Rust async path had the lowest median round trip in the small-payload run. This does not establish a general advantage across hosts or concurrency levels. JavaScript and compiled TypeScript share one binding; their differences illustrate variation between sequential runs. The Python async workload includes a runtime transition per operation. This test does not isolate its cost.
+
+The host had eight logical CPUs. No dedicated scheduling, fixed processor affinity or allocator tracing was used. A process high-water mark cannot establish per-message allocation overhead. Use a controlled host and repeat the same workload before drawing regression conclusions.
+\sources{\texttt{docs/measurements/windows-x64.json}, \texttt{docs/MEASUREMENTS.md}, \texttt{benchmark/run.py}. Start time: 14:36:56 UTC. See \texttt{docs/BENCHMARKS.md} for timing windows.}
+\end{document}

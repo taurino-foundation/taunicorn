@@ -1,0 +1,5 @@
+Taunicorn 2.0.0 — license status
+
+Eligible project code is available under either the MIT License or the Apache License, Version 2.0, at the recipient's choice (MIT OR Apache-2.0). Both texts are provided in this directory. The choice does not change the terms of dependencies, tools, artwork or templates. Retain all original notices and applicable attribution and modification notices.
+
+LICENSE.spdx is a historical package-level record. It is not a file-level grant or an inventory of the current native binaries. The project requires an independent review of the software bill of materials, third-party notices, copyright and both licensing routes before external distribution. See COMPLIANCE_AUDIT.md in the source repository.

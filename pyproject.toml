@@ -5,7 +5,7 @@
 # =============================================================================
 
 [build-system]
-requires = ["maturin>=1.14.1,<2.0"]
+requires = ["maturin==1.17.3"]
 build-backend = "maturin"
 
 
@@ -17,20 +17,23 @@ build-backend = "maturin"
 name = "taunicorn"
 dynamic = ["version"]
 
-description = "Async local IPC byte-stream transport for Rust and Python."
+description = "Sync and async local IPC byte-stream transport for Rust and Python."
 readme = "README.md"
 
 requires-python = ">=3.9"
 
 license = "MIT OR Apache-2.0"
-license-files = ["LICENSE-MIT", "LICENSE-APACHE-2.0", "LICENSE.spdx"]
+license-files = ["LICENSE/LICENSE-MIT", "LICENSE/LICENSE-APACHE", "LICENSE/LICENSE.spdx"]
 
 classifiers = [
   "Development Status :: 3 - Alpha",
 
   "Intended Audience :: Developers",
 
-  "Operating System :: OS Independent",
+  "Operating System :: MacOS :: MacOS X",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: BSD :: FreeBSD",
+  "Operating System :: POSIX :: Linux",
 
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.9",
@@ -47,7 +50,6 @@ classifiers = [
   "Typing :: Typed",
 ]
 
-dependencies = ["msgpack>=1.0.0,<2"]
 
 
 # =============================================================================
@@ -65,10 +67,10 @@ Repository = "https://github.com/taurino-foundation/taunicorn"
 [project.optional-dependencies]
 
 test = [
-  "pytest>=8.4,<9; python_version < '3.10'",
+  # Python 3.9 is an abi3 runtime. Use the stdlib smoke test there, not pytest 8.
   "pytest>=9.1.1,<10; python_version >= '3.10'",
 
-  "pytest-asyncio==1.2.0; python_version < '3.10'",
+
   "pytest-asyncio>=1.4,<2; python_version >= '3.10'",
 ]
 
@@ -79,13 +81,21 @@ test = [
 
 [tool.maturin]
 
-manifest-path = "crates/taunicorn-python/Cargo.toml"
+manifest-path = "crates/python/Cargo.toml"
 
 bindings = "pyo3"
+locked = true
 
-python-source = "python"
-
-module-name = "taunicorn._taunicorn"
+module-name = "_taunicorn"
+extension-layout = "top-level"
+include = [
+  { path = "bindings/python/*", format = "sdist" },
+  { path = "__init__.py", from = "out-dir", to = "taunicorn/" },
+  { path = "__init__.pyi", from = "out-dir", to = "taunicorn/" },
+  { path = "_taunicorn.pyi", from = "out-dir", to = "" },
+  { path = "_taunicorn-stubs/__init__.pyi", from = "out-dir", to = "" },
+  { path = "py.typed", from = "out-dir", to = "taunicorn/" },
+]
 
 strip = true
 
@@ -98,7 +108,7 @@ strip = true
 
 minversion = "8.4"
 
-testpaths = ["python/tests"]
+testpaths = ["tests/python"]
 
 python_files = ["*.py"]
 
@@ -116,4 +126,4 @@ asyncio_default_fixture_loop_scope = "function"
 asyncio_default_test_loop_scope = "function"
 
 [dependency-groups]
-dev = ["maturin>=1.16.0", "pytest>=8.4.2", "pytest-asyncio>=1.2.0", "ruff>=0.17.6"]
+dev = ["maturin==1.17.3", "pytest>=9.1.1,<10; python_version >= '3.10'", "pytest-asyncio>=1.4,<2; python_version >= '3.10'", "ruff>=0.17.6", "mypy==2.5.0; python_version >= '3.11'"]

@@ -1,0 +1,18 @@
+[package]
+name = "taunicorn-example"
+version = "2.0.0"
+edition = "2021"
+publish = false
+default-run = "taunicorn-example"
+license = "MIT OR Apache-2.0"
+
+[workspace]
+resolver = "3"
+
+[dependencies]
+taunicorn = { path = "../../crates/rust", version = "=2.0.0" }
+tokio = { version = "1.48.0", features = ["rt", "macros"] }
+
+[[bin]]
+name = "taunicorn-peer"
+path = "peer.rs"

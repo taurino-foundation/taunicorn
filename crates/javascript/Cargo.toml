@@ -1,0 +1,23 @@
+[package]
+name = "javascript"
+authors = ["AriBermeki <ari.bermeki.de@gmail.com>"]
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Native Node-API bindings for the shared taunicorn IPC transport"
+version = "2.0.0"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+napi-derive = "3.6.5"
+taunicorn = { path = "../rust", version = "=2.0.0" }
+tokio.workspace = true
+
+[dependencies.napi]
+version = "3.12.4"
+features = ["napi10", "async", "tokio_sync", "tokio_time"]
+
+[build-dependencies]
+napi-build = "2.4.2"

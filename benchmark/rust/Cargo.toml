@@ -1,0 +1,13 @@
+[package]
+name = "taunicorn-bench"
+version = "2.0.0"
+edition = "2021"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[workspace]
+resolver = "3"
+
+[dependencies]
+taunicorn = { path = "../../crates/rust", version = "=2.0.0" }
+tokio = { version = "1.48.0", features = ["rt"] }

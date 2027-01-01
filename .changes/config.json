@@ -1,0 +1,38 @@
+{
+  "packages": {
+    "rust": {
+      "path": "./crates/rust",
+      "manager": "rust",
+      "packageFileName": "Cargo.toml",
+      "releaseTag": false
+    },
+    "python": {
+      "path": "./crates/python",
+      "manager": "rust",
+      "packageFileName": "Cargo.toml",
+      "dependencies": [
+        "rust"
+      ],
+      "releaseTag": false
+    },
+    "taunicorn": {
+      "path": ".",
+      "manager": "javascript",
+      "packageFileName": "package.json",
+      "dependencies": [
+        "rust"
+      ],
+      "releaseTag": false
+    }
+  },
+  "pkgManagers": {
+    "rust": {
+      "version": true,
+      "publish": false
+    },
+    "javascript": {
+      "version": true,
+      "publish": false
+    }
+  }
+}

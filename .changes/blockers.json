@@ -1,0 +1,7 @@
+{
+  "P0": [
+    "Registry publication and package ownership require independent authorization.",
+    "Native hosted CI evidence and signed provenance are required for every distribution.",
+    "Binary reproducibility, third-party notices and both licensing routes require review."
+  ]
+}

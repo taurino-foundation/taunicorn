@@ -1,0 +1,86 @@
+name: Release preparation (preview only)
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency:
+  group: release-preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  version-updates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          package-manager-cache: false
+          node-version: '24'
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          enable-cache: false
+          version: '0.14.0'
+          python-version: '3.14'
+      - name: Verify and install pinned tools
+        run: |
+          python -I scripts/release.py verify-yarn
+          node .yarn/releases/yarn-4.18.1.cjs install --immutable --mode=skip-build
+      - run: python -I scripts/release.py validate
+      - run: python -I scripts/release.py plan
+  changelog-generation:
+    needs: version-updates
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          package-manager-cache: false
+          node-version: '24'
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          enable-cache: false
+          version: '0.14.0'
+          python-version: '3.14'
+      - name: Verify and install pinned tools
+        run: |
+          python -I scripts/release.py verify-yarn
+          node .yarn/releases/yarn-4.18.1.cjs install --immutable --mode=skip-build
+      - run: python -I scripts/release.py prepare --out "$RUNNER_TEMP/preview"
+      - run: python -I scripts/release.py candidate --out "$RUNNER_TEMP/preview"
+      - name: Review changelogs without pushing files
+        run: |
+          for log in CHANGELOG.md crates/rust/CHANGELOG.md crates/python/CHANGELOG.md; do
+            diff -u "$log" "$RUNNER_TEMP/preview/$log" || test "$?" = 1
+          done
+  release-preparation:
+    needs: changelog-generation
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          package-manager-cache: false
+          node-version: '24'
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          enable-cache: false
+          version: '0.14.0'
+          python-version: '3.14'
+      - name: Verify and install pinned tools
+        run: |
+          python -I scripts/release.py verify-yarn
+          node .yarn/releases/yarn-4.18.1.cjs install --immutable --mode=skip-build
+      - name: Independently prepare and verify local candidate
+        run: |
+          python -I scripts/release.py prepare --out "$RUNNER_TEMP/preview"
+          python -I scripts/release.py candidate --out "$RUNNER_TEMP/preview"
+          cd "$RUNNER_TEMP/preview"
+          python -I scripts/build_dist.py --out target/check
+          python -I scripts/release.py candidate

@@ -1,45 +1,7 @@
 # Contributing to Taunicorn
 
-Taunicorn is a single Git repository with a Rust/Tokio transport, native Python and Node.js bindings, and language-specific public packages. Keep the raw transport contract and package APIs stable unless a change explicitly requires a versioned migration.
+Use [the development guide](DEVELOPMENT.md) to create a short-lived branch. Start with a failing test that isolates the behavior. Keep unrelated dependency upgrades out of the change. Document public behavior in English; update all bindings, stubs, declarations, the contract and examples together. Add a [change note](.changes/README.md) for user-visible changes.
 
-## Repository map
+Use a conventional title such as `fix(ipc): preserve the first client on a busy pipe`. In a pull request describe the user impact, platforms actually tested, verification commands, benchmark conditions and outstanding risks. Request review from a runtime maintainer for safety or concurrency changes. Do not submit generated environments, access tokens, logs containing private paths or unreviewed binaries.
 
-- `crates/taunicorn/`: shared Rust transport and secure-message implementation.
-- `crates/taunicorn-python/`, `python/`: PyO3 binding and Python package/tests.
-- `crates/taunicorn-javascript/`, `javascript/`: napi-rs binding and npm package files.
-- `examples/`, `benchmark/`: language examples and Node benchmarks.
-- `.github/workflows/`: CI, security and independent publishing workflows.
-
-## Toolchains
-
-- Rust stable (see CI); keep the root `Cargo.lock` committed.
-- Python 3.9 or newer; use `uv` and the committed `uv.lock`.
-- Node.js 20 or newer; use repository-pinned Yarn 4.18.1 via `.yarn/releases/yarn-4.18.1.cjs`. Do not generate or commit a second npm lockfile.
-
-## Local checks
-
-```sh
-cargo fmt --all -- --check
-cargo check --workspace --all-targets --locked
-cargo test --workspace --locked
-cargo clippy --workspace --all-targets --locked -- -D warnings
-
-uv lock --check
-uv run --locked --extra test python -m pytest -q
-uv build
-
-node .yarn/releases/yarn-4.18.1.cjs install --immutable
-node .yarn/releases/yarn-4.18.1.cjs lint
-node .yarn/releases/yarn-4.18.1.cjs test
-node .yarn/releases/yarn-4.18.1.cjs build
-node .yarn/releases/yarn-4.18.1.cjs npm audit --all --recursive
-npm pack --dry-run
-```
-
-Run language-specific checks when changing only one package, and run the relevant full checks before submitting a cross-language or workspace change. CI is authoritative for platform-specific wheels and native addon artifacts; do not commit locally built `.pyd`, `.node`, or Rust `target/` output.
-
-## Releases and dependency policy
-
-See [the delivery runbook](docs/DELIVERY.md) for staging, the production approval checklist, and rollback.
-
-The Rust crate, Python distribution and npm package have independent versions and release workflows. Use the matching workflow and protected registry environment; a GitHub release or version change does not imply that every ecosystem should publish. Keep dependency lockfiles in sync with their declared manager, and do not bypass dependency audits by suppressing advisories without review.
+By contributing original code you agree to offer it under `MIT OR Apache-2.0` unless explicitly agreed otherwise. Identify any third-party material, its origin and applicable license. Follow the [code of conduct](CODE_OF_CONDUCT.md) and [security reporting policy](SECURITY.md).

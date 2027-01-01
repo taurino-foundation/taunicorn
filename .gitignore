@@ -141,3 +141,8 @@ typings/
 
 # macOS
 .DS_Store
+
+# Isolated example builds
+/examples/rust/target/
+/benchmark/rust/target/
+/examples/typescript/dist/

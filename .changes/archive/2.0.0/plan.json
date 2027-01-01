@@ -1,0 +1,37 @@
+{
+  "from": {
+    "rust": "0.1.0",
+    "python": "0.1.0",
+    "javascript": "0.1.0",
+    "taunicorn": "1.0.0"
+  },
+  "target": "2.0.0",
+  "bump": "major",
+  "migration": true,
+  "changes": {
+    "private-streams.md": "5ee080715c10eb83260b5ead48b8e47ba2c372d336e8924548f2a5a1d63dd676",
+    "release-safety.md": "99519d86d5d0a9207b9509873b2a7533bab486c1f192b24b6d6aad743f4fd937",
+    "rust-package-name.md": "29e3b1efd17cf9badfee946dc47f5419a4155ca9e3e5d0f23c6f27c0ddacf33c"
+  },
+  "outputs": {
+    "crates/rust/CHANGELOG.md": "740a9522195b7b8f436e461a57042fd960e21977db8566fb20539e1b058ecbc3",
+    "crates/python/CHANGELOG.md": "16452eed429d013ad6cf96ee8a3964b6a7e7bb34fd6c72b428632dd7e8020691",
+    "CHANGELOG.md": "fec8ea7903d638a38b62fdd155b9664141124bf2a9562c960339e58d87115dac",
+    "package.json": "d9e2b10390da971d4cfe608f220cd98595d964abd2c321bba9f26ba5f088e1d0",
+    "Cargo.lock": "47ba7bc3fd841c179e6a58c26e5e1a8bef46baf5aec7af25304890fbb063e18b",
+    "uv.lock": "540d775310b06fdae9b49dfd3494f10fb032c88e43164fad497b85bb29572440",
+    "yarn.lock": "aed7c93a05cbd5a22f1ccc77d029965ffc2be2472473cb7c8ff60874c1c5be26",
+    "pyproject.toml": "8317613b7e6ec35c2dc42fcb3d50ad5d641899ac734d1487547b30594f7163b0",
+    "Cargo.toml": "aa8133f59c36d1c8bd7f33f4b115e34e35f1167d44528fd544d7aa681da157c1",
+    "rust-toolchain.toml": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15",
+    "tests/javascript/package.json": "1b0b9013ba65f80d2ff68cf6fba9b892d8b68653800f1aa704a8f1aab068f149",
+    "examples/rust/Cargo.toml": "150de65216aca6ec7be7d51405a45be49531956d19db7bfcbadbe01c7a537057",
+    "examples/rust/Cargo.lock": "f2f46654bc09e0b87a58f5fde445e2c371144279aa1898a539fbee1e926041d7",
+    "benchmark/rust/Cargo.toml": "fd13d6d5d78040e34143822e646dc34ba9c92a1a2017e3b7a0e375f6ea87121a",
+    "benchmark/rust/Cargo.lock": "0a0e9acc0a0c14feb086153b06fb04c2726a1f91b1f39b44f977d2deb1ccc1f6",
+    "crates/rust/Cargo.toml": "3e8489583ccab28e03d34b2ce3fb90f23c6cd38d28acab0b1cf37ceb41180a8d",
+    "crates/python/Cargo.toml": "ca4b484093389f14a0c18c99b6335b49ce222a1699e36c3f42d74302d23ab841",
+    "crates/javascript/Cargo.toml": "e39c44338eacfd7dc1f35d4b87c1da38bc577d2b2ef31cee16970c28574fbb62"
+  },
+  "lockstep": "7186e0b7f9c6b7c31c0c5d976e95c4fdfb38e3100f73b7ba9ac71abaf1c67675"
+}

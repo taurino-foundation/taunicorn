@@ -1,0 +1,23 @@
+[package]
+name = "python"
+version = "2.0.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Native Python bindings for the shared taunicorn IPC transport"
+publish = false
+
+[lib]
+name = "_taunicorn"
+crate-type = ["cdylib"]
+
+[dependencies]
+taunicorn = { path = "../rust", version = "=2.0.0" }
+pyo3 = { version = "=0.29", default-features = false, features = [
+  "abi3-py39",
+  "extension-module",
+  "generate-import-lib",
+  "macros",
+] }
+pyo3-async-runtimes = { version = "0.29", default-features = false, features = ["tokio-runtime"] }
+
+tokio-util.workspace = true

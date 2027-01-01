@@ -1,23 +1,28 @@
 {
   "name": "taunicorn",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
-  "description": "Async local IPC — inter-process communication for Node.js and Python. Named pipes/endpoints, full-duplex byte streams, Rust Tokio core, napi-rs, PyO3, cross-platform.",
-  "main": "javascript/taunicorn/index.cjs",
-  "types": "javascript/taunicorn/index.d.ts",
+  "description": "Same-account local byte streams for Node.js and TypeScript, backed by Rust and Tokio.",
+  "main": "bindings/javascript/index.cjs",
+  "types": "bindings/javascript/index.d.ts",
   "exports": {
     ".": {
-      "types": "./javascript/taunicorn/index.d.ts",
-      "import": "./javascript/taunicorn/index.js",
-      "require": "./javascript/taunicorn/index.cjs"
+      "import": {
+        "types": "./bindings/javascript/index.d.ts",
+        "default": "./bindings/javascript/index.js"
+      },
+      "require": {
+        "types": "./bindings/javascript/index.d.cts",
+        "default": "./bindings/javascript/index.cjs"
+      }
     },
     "./package.json": "./package.json"
   },
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/taurino-foundation/taunicorn.git"
+    "url": "git+https://github.com/taurino-foundation/taunicorn.git"
   },
-  "license": "APACHE-2.0 or MIT",
+  "license": "MIT OR Apache-2.0",
   "keywords": [
     "napi-rs",
     "NAPI",
@@ -27,42 +32,58 @@
     "node-addon-api"
   ],
   "files": [
-    "javascript/taunicorn"
+    "bindings/javascript/index.js",
+    "bindings/javascript/index.cjs",
+    "bindings/javascript/index.d.ts",
+    "bindings/javascript/index.d.cts",
+    "bindings/javascript/taunicorn.darwin-arm64.node",
+    "bindings/javascript/taunicorn.win32-x64-msvc.node",
+    "bindings/javascript/taunicorn.freebsd-x64.node",
+    "bindings/javascript/taunicorn.linux-x64-gnu.node",
+    "LICENSE"
   ],
   "napi": {
     "binaryName": "taunicorn",
     "targets": [
       "aarch64-apple-darwin",
-      "x86_64-apple-darwin",
       "x86_64-pc-windows-msvc",
+      "x86_64-unknown-freebsd",
       "x86_64-unknown-linux-gnu"
     ]
   },
   "engines": {
-    "node": ">= 20"
+    "node": "^22.14.0 || >=23.6.0"
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.org/",
     "access": "public"
   },
   "scripts": {
-    "artifacts": "napi artifacts --package taunicorn-javascript --output-dir javascript/taunicorn",
-    "bench": "node --import @oxc-node/core/register benchmark/bench.ts",
-    "build": "napi build --platform --package taunicorn-javascript --output-dir javascript/taunicorn --js index.cjs && napi build --platform --package taunicorn-javascript --output-dir javascript/taunicorn --esm --js index.js",
-    "build:debug": "napi build --platform --package taunicorn-javascript --output-dir javascript/taunicorn",
+    "changes:check": "python scripts/release.py validate",
+    "changes:plan": "python scripts/release.py plan",
+    "changes:prepare": "python scripts/release.py prepare",
+    "artifacts": "napi artifacts --output-dir bindings/javascript",
+    "bench": "node --import @oxc-node/core/register benchmark/javascript/bench.ts",
+    "build": "napi build --platform --package javascript --output-dir bindings/javascript --binary-only --release -- --locked",
+    "build:debug": "napi build --platform --package javascript --output-dir bindings/javascript --binary-only -- --locked",
     "format": "run-p format:oxfmt format:rs",
     "format:oxfmt": "oxfmt",
-    "format:rs": "cargo fmt",
-    "lint": "oxlint .",
-    "prepublishOnly": "napi prepublish -t npm --package taunicorn-javascript --output-dir javascript/taunicorn",
+    "format:rs": "cargo fmt --all",
+    "lint": "oxlint bindings/javascript benchmark/javascript tests/javascript tests/typescript tests/contract.cjs tests/peer.mjs",
+    "prepublishOnly": "napi prepublish -t npm --dry-run",
     "test": "ava",
-    "preversion": "napi build --platform --package taunicorn-javascript --output-dir javascript/taunicorn && git add .",
-    "version": "napi version --package taunicorn-javascript --output-dir javascript/taunicorn",
-    "prepare": "husky"
+    "preversion": "yarn build",
+    "version": "napi version",
+    "prepare": "husky",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tests/javascript --noEmit && tsc -p tests/typescript --noEmit"
+  },
+  "resolutions": {
+    "@mapbox/node-pre-gyp/tar": "8.2.3",
+    "@vercel/nft/glob": "15.0.20"
   },
   "devDependencies": {
-    "@emnapi/core": "^2.0.0-alpha.5",
-    "@emnapi/runtime": "^2.0.0-alpha.5",
+    "@emnapi/core": "2.0.0-rc.1",
+    "@emnapi/runtime": "2.0.0-rc.1",
     "@napi-rs/cli": "^3.9.1",
     "@napi-rs/wasm-runtime": "^1.2.4",
     "@oxc-node/core": "^1.0.0",
@@ -70,7 +91,8 @@
     "@types/node": "^26.6.6",
     "ava": "^8.0.1",
     "chalk": "^6.0.0",
-    "emnapi": "^2.0.0-alpha.5",
+    "covector": "0.13.2",
+    "emnapi": "2.0.0-rc.1",
     "husky": "^9.1.7",
     "lint-staged": "^17.5.1",
     "npm-run-all2": "^9.0.3",
@@ -95,12 +117,16 @@
     "timeout": "2m",
     "workerThreads": false,
     "environmentVariables": {
-      "OXC_TSCONFIG_PATH": "./__test__/tsconfig.json"
+      "OXC_TSCONFIG_PATH": "./tests/javascript/tsconfig.json"
     },
     "nodeArguments": [
       "--import",
       "@oxc-node/core/register"
+    ],
+    "files": [
+      "tests/javascript/**/*.spec.ts"
     ]
   },
-  "packageManager": "yarn@4.18.1"
+  "packageManager": "yarn@4.18.1",
+  "private": true
 }

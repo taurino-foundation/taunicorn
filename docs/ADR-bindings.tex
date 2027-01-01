@@ -1,0 +1,39 @@
+% SPDX-License-Identifier: MIT OR Apache-2.0
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=21mm,bottom=20mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{162E45}
+\definecolor{sea}{HTML}{006C70}
+\definecolor{pale}{HTML}{E8F4F2}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\pagestyle{empty}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\large\color{sea}\bfseries #1}\par\nopagebreak}
+\newcommand{\band}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{\centering\bfseries #1}}\endgroup\par}
+\newcommand{\startpage}[3]{\sffamily\color{ink}\raggedright
+{\small\bfseries\color{sea} TAUNICORN\quad /\quad 2.0.0\hfill #1}\par
+{\color{sea}\hrule height 1pt}\vspace{5mm}
+{\fontsize{24.88}{28}\selectfont\bfseries #2}\par
+{\small 1 January 2027\quad /\quad #3}\par\vspace{2mm}}
+\newcommand{\sources}[1]{\vfill{\color{sea}\hrule}\vspace{2mm}\small\textbf{Evidence}\quad #1\par}
+\pdfinfo{/Title (Taunicorn 2.0.0 - One stream across runtimes)}
+\begin{document}
+\startpage{ADR 01\quad /\quad RUNTIME}{One stream across runtimes}{Accepted for the local candidate}
+\topic{Problem and constraints}
+A Python process must be able to read an ordered stream from a Rust service or a Node worker. Reads may be short. Closing a listener must not close accepted connections. A blocking call must work without a runtime supplied by the caller. An async operation must not hold an interpreter thread while waiting for I/O.
+\topic{Alternatives}
+\begin{tabular}{@{}p{45mm}p{109mm}@{}}
+\textbf{Separate native stacks} & Idiomatic I/O in each language, but six implementations of cancellation, validation and admission.\\[4pt]
+\textbf{One blocking adapter} & Simple for a single peer, but waiting consumes threads and cancellation cannot stop every system call.\\[4pt]
+\textbf{Shared Tokio transport} & One admission and ordering policy. Runtime ownership and mutable foreign buffers must be explicit.
+\end{tabular}
+\topic{Decision and call path}
+\band{Rust\quad /\quad Python via PyO3\quad /\quad JavaScript and TypeScript via Node-API\\[4pt]
+$\downarrow$\quad validation, deadline and cancellation\quad $\downarrow$\\[4pt]
+Tokio stream\quad $\longrightarrow$\quad local pipe or Unix socket}
+Blocking Rust operations enter a reusable runtime outside Tokio. An existing Tokio context rejects a nested blocking operation. Async callers keep the creating runtime alive. The Python adapter releases the interpreter lock during blocking work. Node snapshots a mutable buffer before returning an asynchronous send.
+\topic{Consequences and failure model}
+Independent read and write gates permit duplex progress. A read reserves its buffer after entering the gate. If a partial write is cancelled, the connection closes: retrying the same bytes could corrupt an application record. Close signals cancellation, not durable delivery. Queued work and retained references may delay final OS cleanup.
+
+This design trades copying and a process-local runtime for a single set of error codes and common tests. A blocked event loop still cannot drive application logic. Use a worker thread for blocking Node calls.
+\sources{\texttt{crates/rust/src/bindings.rs}, \texttt{transport.rs}, \texttt{tests/contract.json}, \texttt{tests/examples.py}. See also the Tokio runtime and PyO3 parallelism guides.}
+\end{document}

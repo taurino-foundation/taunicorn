@@ -1,0 +1,38 @@
+% SPDX-License-Identifier: MIT OR Apache-2.0
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=21mm,bottom=20mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{162E45}
+\definecolor{sea}{HTML}{006C70}
+\definecolor{pale}{HTML}{E8F4F2}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\pagestyle{empty}
+\newcommand{\topic}[1]{\par\vspace{2mm}{\large\color{sea}\bfseries #1}\par\nopagebreak}
+\newcommand{\band}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{\centering\bfseries #1}}\endgroup\par}
+\newcommand{\startpage}[3]{\sffamily\color{ink}\raggedright
+{\small\bfseries\color{sea} TAUNICORN\quad /\quad 2.0.0\hfill #1}\par
+{\color{sea}\hrule height 1pt}\vspace{5mm}
+{\fontsize{24.88}{28}\selectfont\bfseries #2}\par
+{\small 1 January 2027\quad /\quad #3}\par\vspace{2mm}}
+\newcommand{\sources}[1]{\vfill{\color{sea}\hrule}\vspace{2mm}\small\textbf{Evidence}\quad #1\par}
+\pdfinfo{/Title (Taunicorn 2.0.0 - A version is not a release)}
+\begin{document}
+\startpage{ADR 02\quad /\quad PACKAGING}{A version is not a release}{Accepted for the local candidate}
+\topic{Problem and constraints}
+The public Cargo, Python and npm packages must identify the same source candidate. Native adapters, example binaries and benchmarks must use that core. Reviewers need evidence about what a consumer installs, not just what the workspace builds. No empty change directory, push or tag may grant publishing permission.
+\topic{Alternatives}
+\begin{tabular}{@{}p{45mm}p{109mm}@{}}
+\textbf{Independent versions} & Less coordination, but users must resolve an untested compatibility matrix.\\[4pt]
+\textbf{Covector alone} & One change format and generated logs, but the migration trial did not update every internal exact pin and consumer.\\[4pt]
+\textbf{Isolated proposal} & Covector chooses the bump. A local adapter verifies the remaining manifests, locks and change history.
+\end{tabular}
+\topic{Decision and evidence chain}
+\band{Change notes $\longrightarrow$ disposable version proposal $\longrightarrow$ archived inputs\\[4pt]
+Clean Git checkout $\longrightarrow$ native packages $\longrightarrow$ consumer tests}
+Accept stable three-part versions only. Resolve the highest requested bump for all components. Read the Python distribution version from the binding crate. Keep the original notes, file hashes and generated changelog sections together. Verify the locks and exact path dependency versions on the resulting tree.
+\topic{Trade-offs, risks and recovery}
+The extra adapter needs its own regression suite. A local build produces a host-specific npm tarball, not a universal package. Test the Python wheel rebuilt from the source distribution, both Node loader paths and the unpacked Rust crate. Reject unexpected native members and record checksums separately from authorization.
+
+Distribution stays blocked pending independent rights review, native CI evidence, reproducibility, signed provenance and registry approval. After partial publication, compare registry digests before resuming. Never replace an immutable artifact or move an existing tag. Correct the source with a new reviewed version.
+\sources{\texttt{scripts/release.py}, \texttt{scripts/build\_dist.py}, \texttt{scripts/artifacts.py}, \texttt{tests/test\_release.py}. See the Cargo Book, \texttt{cargo package}, and the uv packaging guide.}
+\end{document}
