@@ -120,8 +120,14 @@ def local_binary(data):
     # not shares named pipe. Rust can concatenate a diagnostic and a remapped path.
     # A non-NUL control byte cannot start a Win32 path component. Keep
     # detecting an isolated, NUL-terminated drive root and real file names.
-    # Inspect UTF-16LE drives before removing NULs: the low byte of a
-    # non-ASCII character can look like a control byte on its own.
+    # Check UTF-16LE roots before stripping NULs. Only reject a control or
+    # separator at the start of a share when its high byte is also zero.
+    if b'\\\x00\\\x00' in data:
+        wide_unc = (rb'(?<!\\\x00)(?:\\\x00){2}(?:\?\x00\\\x00U\x00N\x00C\x00\\\x00)?'
+                    rb'[a-z0-9_]\x00(?:[a-z0-9_.-]\x00)*+\\\x00(?![\x00-\x1f\\/]\x00)..')
+        if re.search(wide_unc, data, re.IGNORECASE | re.DOTALL):
+            return True
+
     pattern = (rb'[a-z]\x00:\x00[\\/]\x00(?!/\x00)|'
                rb'[a-z]:[\\/](?![/\x01-\x1f])|file:[\\/]|'
                rb'(?<!\\)\\\\(?:\?\\UNC\\)?[a-z0-9_][a-z0-9_.-]*\\[^\x00-\x1f\\/]'

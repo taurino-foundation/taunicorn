@@ -301,6 +301,18 @@ class Artifacts(unittest.TestCase):
                 self.assertIn('npm-local-path', self.check_cli(strict=True, exit_code=1)['blockers'])
             self.node[self.addon] = original
 
+    def test_utf16_unc_share_names_are_checked_as_code_units(self):
+        # U+0101 starts with a control-like byte, U+012F with a slash-like byte.
+        self.node[self.addon] += (r'\\host' + '\\\u0101bc' + r'\src.rs').encode('utf-16le')
+        self.whl[self.module] += b'!' + (r'\\?\UNC\host' + '\\\u012fbc').encode('utf-16le')
+        report = self.check_cli(strict=True, exit_code=1)
+        self.assertCountEqual(report['blockers'], ['npm-local-path', 'wheel-local-path'])
+
+    def test_utf16_pipe_literals_are_not_unc_shares(self):
+        self.node[self.addon] += r'\\.\pipe\name'.encode('utf-16le')
+        self.whl[self.module] += r'\\\pipe\name'.encode('utf-16le')
+        self.check_cli(strict=True)
+
     def test_plain_https_urls_are_not_local_paths(self):
         self.bom['metadata']['url'] = 'https://example.org/users/test'
         self.assertFalse(self.check_cli(strict=True)['artifacts']['wheel']['sbom']['local_paths'])

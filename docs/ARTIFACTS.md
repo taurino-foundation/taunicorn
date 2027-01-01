@@ -4,6 +4,8 @@ Start with a clean committed checkout. `python -I scripts/build_dist.py --out ta
 
 The inspector checks paths, duplicate names, sizes, source payloads, native target, metadata and checksums. `tests/packages.py` compares the actual license and typing bytes. `inventory.json` and `inventory.json.cdx.json` are local evidence, not a signed attestation. Run `python -I scripts/artifacts.py target/check/dist --report target/strict.json --strict` with a fresh report path to show release blockers. Local integrity success and release readiness are different results.
 
+The native path scan is a heuristic, not a guarantee that a binary contains no private data. For ordinary and extended Windows UNC paths with an ASCII host, it checks the first UTF-16LE share character as a complete code unit. Its low byte alone can resemble a control character or slash. Run `python -I -B tests/test_artifacts.py -v` to check that strict mode reports `npm-local-path` and `wheel-local-path` for the Unicode fixtures but accepts the named-pipe literals. Do not copy matched private paths into logs.
+
 After the [development build](../DEVELOPMENT.md), install the actual npm tarball for an independent consumer. Use an empty target directory, not a workspace symlink:
 
 ```sh

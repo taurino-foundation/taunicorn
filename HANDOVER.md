@@ -31,6 +31,12 @@ Local verification on 2027-01-01 used clean, independent checkouts. Windows test
 
 The native-path scanner now distinguishes a drive-like sequence inside executable instructions from real Windows paths, including UTF-16LE names. The private npm guard still rejects the local distribution in strict mode. Neither an archive inventory nor a successful local test is permission to publish. There was no native macOS or FreeBSD run.
 
+### Separate follow-up: UTF-16LE UNC paths
+
+Branch `fix/utf16le-unc-scan` starts at the frozen handover `0afbb35bc52df03335a3999f8d1de6311d1d10f4`. The original inspector returned success for strict test archives containing Unicode share names. The [artifact check](docs/ARTIFACTS.md) now inspects UTF-16LE UNC roots before removing NUL bytes. This changes release tooling, not the IPC library, API, package versions or archived release plan.
+
+Run `python -I -B tests/test_artifacts.py -v` to repeat the regression checks. On Windows x64, the two new cases passed on CPython 3.11.17, 3.14.7 and 3.15.3. Reinspection of both existing Windows builds from the frozen commit produced byte-identical inventories and CycloneDX reports relative to each build's own originals. Both strict checks still refused `private-npm`. These are rescans, not new builds or proof that the two builds were identical. The platform and distribution limits below still apply.
+
 ## Next decisions
 
 - **P0:** obtain native runner results for every supported release target, verify distinct-account denials and review unsafe OS calls. Review any new evidence against [the acceptance criteria](REMEDIATION_PLAN.md).
