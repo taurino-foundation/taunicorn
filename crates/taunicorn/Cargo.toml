@@ -25,11 +25,11 @@ anyhow.workspace = true
 tokio-util.workspace = true
 futures-util.workspace = true
 interprocess = { version = "2.2.3", default-features = false, features = ["tokio"] }
-chacha20poly1305 = "0.10"
+chacha20poly1305 = "0.11"
 ed25519-dalek = "3.0"
 getrandom = "0.4"
-hkdf = "0.12"
-sha2 = "0.10"
+hkdf = "0.13"
+sha2 = "0.11"
 x25519-dalek = { version = "3.0", features = ["getrandom"] }
 dotenvy = "0.15.7"
 
@@ -39,7 +39,7 @@ libc = "0.2.178"
 
 [target.'cfg(windows)'.dependencies]
 widestring = "1.2.1"
-windows-sys = { version = "0.61", features = [
+windows-sys = { version = "0.101", features = [
   "Win32_Foundation",
   "Win32_Security_Authorization",
   "Win32_Storage_FileSystem",
