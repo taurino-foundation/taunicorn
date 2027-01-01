@@ -1,0 +1,5621 @@
+{
+  "schema_version": 1,
+  "started_utc": "2027-01-01T17:38:26.264033+00:00",
+  "quick": false,
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "cpu": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+    "logical_cpus": 8,
+    "python": "3.15.3 (main, Dec 15 2026, 20:47:54) [MSC v.1952 64 bit (AMD64)]",
+    "revision": "1b5052cfae9b33b18212ec6d778cd7e42eeb821a",
+    "rust_crate": "2.0.0",
+    "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "wheel": "2.0.0",
+    "typescript": "7.1.2",
+    "node": "v24.22.3",
+    "npm_package": "2.0.0"
+  },
+  "results": [
+    {
+      "language": "rust",
+      "mode": "sync",
+      "size_bytes": 64,
+      "warmup": 64,
+      "iterations": 2000,
+      "trials": [
+        {
+          "elapsed_ns": 116612000,
+          "server": {
+            "pid": 6544,
+            "cpu_ns": 31250000,
+            "peak_rss_bytes": 5894144
+          },
+          "client": {
+            "pid": 14404,
+            "cpu_ns": 109375000,
+            "peak_rss_bytes": 5689344
+          }
+        },
+        {
+          "elapsed_ns": 140343700,
+          "server": {
+            "pid": 5412,
+            "cpu_ns": 156250000,
+            "peak_rss_bytes": 5885952
+          },
+          "client": {
+            "pid": 8044,
+            "cpu_ns": 93750000,
+            "peak_rss_bytes": 5693440
+          }
+        },
+        {
+          "elapsed_ns": 121729500,
+          "server": {
+            "pid": 19708,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 5885952
+          },
+          "client": {
+            "pid": 13360,
+            "cpu_ns": 62500000,
+            "peak_rss_bytes": 5693440
+          }
+        },
+        {
+          "elapsed_ns": 115900900,
+          "server": {
+            "pid": 8272,
+            "cpu_ns": 93750000,
+            "peak_rss_bytes": 5881856
+          },
+          "client": {
+            "pid": 20096,
+            "cpu_ns": 62500000,
+            "peak_rss_bytes": 5693440
+          }
+        },
+        {
+          "elapsed_ns": 125655400,
+          "server": {
+            "pid": 8744,
+            "cpu_ns": 109375000,
+            "peak_rss_bytes": 5881856
+          },
+          "client": {
+            "pid": 11548,
+            "cpu_ns": 62500000,
+            "peak_rss_bytes": 5697536
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2603300,
+          "p95": 2667800,
+          "p99": 2667800,
+          "p99.9": 2667800
+        },
+        "close_client": {
+          "count": 5,
+          "median": 31000,
+          "p95": 72900,
+          "p99": 72900,
+          "p99.9": 72900
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 71200,
+          "p95": 96800,
+          "p99": 96800,
+          "p99.9": 96800
+        },
+        "close_server": {
+          "count": 5,
+          "median": 30800,
+          "p95": 44100,
+          "p99": 44100,
+          "p99.9": 44100
+        },
+        "connect": {
+          "count": 5,
+          "median": 2429200,
+          "p95": 2497600,
+          "p99": 2497600,
+          "p99.9": 2497600
+        },
+        "listen": {
+          "count": 5,
+          "median": 2374900,
+          "p95": 2485000,
+          "p99": 2485000,
+          "p99.9": 2485000
+        },
+        "receive": {
+          "count": 10000,
+          "median": 45000.0,
+          "p95": 79600,
+          "p99": 100700,
+          "p99.9": 163300
+        },
+        "round_trip": {
+          "count": 10000,
+          "median": 53800.0,
+          "p95": 93300,
+          "p99": 114300,
+          "p99.9": 177100
+        },
+        "send": {
+          "count": 10000,
+          "median": 8700.0,
+          "p95": 15400,
+          "p99": 20500,
+          "p99.9": 50200
+        }
+      },
+      "payload_bytes_per_second": 2063712.2798135888
+    },
+    {
+      "language": "rust",
+      "mode": "sync",
+      "size_bytes": 4096,
+      "warmup": 64,
+      "iterations": 2000,
+      "trials": [
+        {
+          "elapsed_ns": 141630100,
+          "server": {
+            "pid": 1124,
+            "cpu_ns": 62500000,
+            "peak_rss_bytes": 5971968
+          },
+          "client": {
+            "pid": 20184,
+            "cpu_ns": 156250000,
+            "peak_rss_bytes": 5763072
+          }
+        },
+        {
+          "elapsed_ns": 124388000,
+          "server": {
+            "pid": 17312,
+            "cpu_ns": 93750000,
+            "peak_rss_bytes": 5955584
+          },
+          "client": {
+            "pid": 4804,
+            "cpu_ns": 62500000,
+            "peak_rss_bytes": 5763072
+          }
+        },
+        {
+          "elapsed_ns": 145201000,
+          "server": {
+            "pid": 164,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 5955584
+          },
+          "client": {
+            "pid": 4840,
+            "cpu_ns": 109375000,
+            "peak_rss_bytes": 5771264
+          }
+        },
+        {
+          "elapsed_ns": 126672300,
+          "server": {
+            "pid": 15848,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 5967872
+          },
+          "client": {
+            "pid": 22512,
+            "cpu_ns": 109375000,
+            "peak_rss_bytes": 5754880
+          }
+        },
+        {
+          "elapsed_ns": 129936200,
+          "server": {
+            "pid": 4412,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 5963776
+          },
+          "client": {
+            "pid": 6172,
+            "cpu_ns": 46875000,
+            "peak_rss_bytes": 5767168
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2620400,
+          "p95": 2775100,
+          "p99": 2775100,
+          "p99.9": 2775100
+        },
+        "close_client": {
+          "count": 5,
+          "median": 23800,
+          "p95": 37300,
+          "p99": 37300,
+          "p99.9": 37300
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 62100,
+          "p95": 71300,
+          "p99": 71300,
+          "p99.9": 71300
+        },
+        "close_server": {
+          "count": 5,
+          "median": 29000,
+          "p95": 55000,
+          "p99": 55000,
+          "p99.9": 55000
+        },
+        "connect": {
+          "count": 5,
+          "median": 2465200,
+          "p95": 2560600,
+          "p99": 2560600,
+          "p99.9": 2560600
+        },
+        "listen": {
+          "count": 5,
+          "median": 2307500,
+          "p95": 2590300,
+          "p99": 2590300,
+          "p99.9": 2590300
+        },
+        "receive": {
+          "count": 10000,
+          "median": 48200.0,
+          "p95": 83400,
+          "p99": 104300,
+          "p99.9": 192500
+        },
+        "round_trip": {
+          "count": 10000,
+          "median": 58000.0,
+          "p95": 98900,
+          "p99": 120600,
+          "p99.9": 233600
+        },
+        "send": {
+          "count": 10000,
+          "median": 9600.0,
+          "p95": 17000,
+          "p99": 21400,
+          "p99.9": 43000
+        }
+      },
+      "payload_bytes_per_second": 122666388.75062965
+    },
+    {
+      "language": "rust",
+      "mode": "sync",
+      "size_bytes": 65536,
+      "warmup": 64,
+      "iterations": 512,
+      "trials": [
+        {
+          "elapsed_ns": 99986300,
+          "server": {
+            "pid": 13112,
+            "cpu_ns": 46875000,
+            "peak_rss_bytes": 6221824
+          },
+          "client": {
+            "pid": 336,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 5951488
+          }
+        },
+        {
+          "elapsed_ns": 118788700,
+          "server": {
+            "pid": 17256,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 6217728
+          },
+          "client": {
+            "pid": 9524,
+            "cpu_ns": 93750000,
+            "peak_rss_bytes": 5963776
+          }
+        },
+        {
+          "elapsed_ns": 95976900,
+          "server": {
+            "pid": 3736,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 6213632
+          },
+          "client": {
+            "pid": 11028,
+            "cpu_ns": 93750000,
+            "peak_rss_bytes": 5955584
+          }
+        },
+        {
+          "elapsed_ns": 98709200,
+          "server": {
+            "pid": 19920,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 6221824
+          },
+          "client": {
+            "pid": 11192,
+            "cpu_ns": 125000000,
+            "peak_rss_bytes": 5955584
+          }
+        },
+        {
+          "elapsed_ns": 146358300,
+          "server": {
+            "pid": 22444,
+            "cpu_ns": 93750000,
+            "peak_rss_bytes": 6217728
+          },
+          "client": {
+            "pid": 6376,
+            "cpu_ns": 109375000,
+            "peak_rss_bytes": 5951488
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2685400,
+          "p95": 2792300,
+          "p99": 2792300,
+          "p99.9": 2792300
+        },
+        "close_client": {
+          "count": 5,
+          "median": 28300,
+          "p95": 30300,
+          "p99": 30300,
+          "p99.9": 30300
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 52100,
+          "p95": 109400,
+          "p99": 109400,
+          "p99.9": 109400
+        },
+        "close_server": {
+          "count": 5,
+          "median": 98200,
+          "p95": 133400,
+          "p99": 133400,
+          "p99.9": 133400
+        },
+        "connect": {
+          "count": 5,
+          "median": 2493500,
+          "p95": 2581400,
+          "p99": 2581400,
+          "p99.9": 2581400
+        },
+        "listen": {
+          "count": 5,
+          "median": 2257800,
+          "p95": 2536400,
+          "p99": 2536400,
+          "p99.9": 2536400
+        },
+        "receive": {
+          "count": 2560,
+          "median": 163200.0,
+          "p95": 271400,
+          "p99": 332700,
+          "p99.9": 503000
+        },
+        "round_trip": {
+          "count": 2560,
+          "median": 186850.0,
+          "p95": 302700,
+          "p99": 365700,
+          "p99.9": 533700
+        },
+        "send": {
+          "count": 2560,
+          "median": 24800.0,
+          "p95": 40900,
+          "p99": 51400,
+          "p99.9": 81900
+        }
+      },
+      "payload_bytes_per_second": 599379585.6306516
+    },
+    {
+      "language": "rust",
+      "mode": "sync",
+      "size_bytes": 131072,
+      "warmup": 64,
+      "iterations": 256,
+      "trials": [
+        {
+          "elapsed_ns": 102420700,
+          "server": {
+            "pid": 4732,
+            "cpu_ns": 125000000,
+            "peak_rss_bytes": 6406144
+          },
+          "client": {
+            "pid": 14544,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 6139904
+          }
+        },
+        {
+          "elapsed_ns": 100456600,
+          "server": {
+            "pid": 10204,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 6422528
+          },
+          "client": {
+            "pid": 22236,
+            "cpu_ns": 125000000,
+            "peak_rss_bytes": 6139904
+          }
+        },
+        {
+          "elapsed_ns": 96404800,
+          "server": {
+            "pid": 5784,
+            "cpu_ns": 93750000,
+            "peak_rss_bytes": 6410240
+          },
+          "client": {
+            "pid": 15972,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 6135808
+          }
+        },
+        {
+          "elapsed_ns": 98358100,
+          "server": {
+            "pid": 21936,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 6402048
+          },
+          "client": {
+            "pid": 3444,
+            "cpu_ns": 125000000,
+            "peak_rss_bytes": 6131712
+          }
+        },
+        {
+          "elapsed_ns": 100494200,
+          "server": {
+            "pid": 20272,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 6410240
+          },
+          "client": {
+            "pid": 19260,
+            "cpu_ns": 93750000,
+            "peak_rss_bytes": 6131712
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2753800,
+          "p95": 2988200,
+          "p99": 2988200,
+          "p99.9": 2988200
+        },
+        "close_client": {
+          "count": 5,
+          "median": 29900,
+          "p95": 36900,
+          "p99": 36900,
+          "p99.9": 36900
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 102000,
+          "p95": 117100,
+          "p99": 117100,
+          "p99.9": 117100
+        },
+        "close_server": {
+          "count": 5,
+          "median": 34000,
+          "p95": 117400,
+          "p99": 117400,
+          "p99.9": 117400
+        },
+        "connect": {
+          "count": 5,
+          "median": 2525700,
+          "p95": 2720000,
+          "p99": 2720000,
+          "p99.9": 2720000
+        },
+        "listen": {
+          "count": 5,
+          "median": 2272000,
+          "p95": 2497400,
+          "p99": 2497400,
+          "p99.9": 2497400
+        },
+        "receive": {
+          "count": 1280,
+          "median": 278250.0,
+          "p95": 384600,
+          "p99": 456400,
+          "p99.9": 595400
+        },
+        "round_trip": {
+          "count": 1280,
+          "median": 340700.0,
+          "p95": 466800,
+          "p99": 549700,
+          "p99.9": 758600
+        },
+        "send": {
+          "count": 1280,
+          "median": 59950.0,
+          "p95": 106600,
+          "p99": 135700,
+          "p99.9": 247400
+        }
+      },
+      "payload_bytes_per_second": 673601983.7216623
+    },
+    {
+      "language": "rust",
+      "mode": "sync",
+      "size_bytes": 1048576,
+      "warmup": 50,
+      "iterations": 200,
+      "trials": [
+        {
+          "elapsed_ns": 589330500,
+          "server": {
+            "pid": 12384,
+            "cpu_ns": 546875000,
+            "peak_rss_bytes": 9224192
+          },
+          "client": {
+            "pid": 19816,
+            "cpu_ns": 515625000,
+            "peak_rss_bytes": 8478720
+          }
+        },
+        {
+          "elapsed_ns": 630027800,
+          "server": {
+            "pid": 4668,
+            "cpu_ns": 656250000,
+            "peak_rss_bytes": 8769536
+          },
+          "client": {
+            "pid": 21316,
+            "cpu_ns": 609375000,
+            "peak_rss_bytes": 8499200
+          }
+        },
+        {
+          "elapsed_ns": 590021200,
+          "server": {
+            "pid": 19824,
+            "cpu_ns": 609375000,
+            "peak_rss_bytes": 8761344
+          },
+          "client": {
+            "pid": 18756,
+            "cpu_ns": 546875000,
+            "peak_rss_bytes": 8499200
+          }
+        },
+        {
+          "elapsed_ns": 619034500,
+          "server": {
+            "pid": 1628,
+            "cpu_ns": 765625000,
+            "peak_rss_bytes": 8765440
+          },
+          "client": {
+            "pid": 5036,
+            "cpu_ns": 640625000,
+            "peak_rss_bytes": 8503296
+          }
+        },
+        {
+          "elapsed_ns": 632404600,
+          "server": {
+            "pid": 22012,
+            "cpu_ns": 578125000,
+            "peak_rss_bytes": 8773632
+          },
+          "client": {
+            "pid": 8344,
+            "cpu_ns": 671875000,
+            "peak_rss_bytes": 8491008
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2779400,
+          "p95": 3091400,
+          "p99": 3091400,
+          "p99.9": 3091400
+        },
+        "close_client": {
+          "count": 5,
+          "median": 31700,
+          "p95": 34800,
+          "p99": 34800,
+          "p99.9": 34800
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 39800,
+          "p95": 49300,
+          "p99": 49300,
+          "p99.9": 49300
+        },
+        "close_server": {
+          "count": 5,
+          "median": 66000,
+          "p95": 120100,
+          "p99": 120100,
+          "p99.9": 120100
+        },
+        "connect": {
+          "count": 5,
+          "median": 2531300,
+          "p95": 2910900,
+          "p99": 2910900,
+          "p99.9": 2910900
+        },
+        "listen": {
+          "count": 5,
+          "median": 2375600,
+          "p95": 2552800,
+          "p99": 2552800,
+          "p99.9": 2552800
+        },
+        "receive": {
+          "count": 1000,
+          "median": 1455350.0,
+          "p95": 1808100,
+          "p99": 2010500,
+          "p99.9": 3168400
+        },
+        "round_trip": {
+          "count": 1000,
+          "median": 2712200.0,
+          "p95": 3305500,
+          "p99": 3725100,
+          "p99.9": 4452200
+        },
+        "send": {
+          "count": 1000,
+          "median": 1242650.0,
+          "p95": 1610900,
+          "p99": 1827700,
+          "p99.9": 2307700
+        }
+      },
+      "payload_bytes_per_second": 685160499.2206987
+    },
+    {
+      "language": "rust",
+      "mode": "async",
+      "size_bytes": 64,
+      "warmup": 64,
+      "iterations": 2000,
+      "trials": [
+        {
+          "elapsed_ns": 67050400,
+          "server": {
+            "pid": 19108,
+            "cpu_ns": 31250000,
+            "peak_rss_bytes": 5808128
+          },
+          "client": {
+            "pid": 22376,
+            "cpu_ns": 62500000,
+            "peak_rss_bytes": 5615616
+          }
+        },
+        {
+          "elapsed_ns": 66454900,
+          "server": {
+            "pid": 8020,
+            "cpu_ns": 46875000,
+            "peak_rss_bytes": 5804032
+          },
+          "client": {
+            "pid": 21216,
+            "cpu_ns": 46875000,
+            "peak_rss_bytes": 5615616
+          }
+        },
+        {
+          "elapsed_ns": 67232900,
+          "server": {
+            "pid": 14800,
+            "cpu_ns": 31250000,
+            "peak_rss_bytes": 5804032
+          },
+          "client": {
+            "pid": 17128,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 5615616
+          }
+        },
+        {
+          "elapsed_ns": 74317100,
+          "server": {
+            "pid": 16136,
+            "cpu_ns": 46875000,
+            "peak_rss_bytes": 5804032
+          },
+          "client": {
+            "pid": 15272,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 5615616
+          }
+        },
+        {
+          "elapsed_ns": 70488600,
+          "server": {
+            "pid": 10324,
+            "cpu_ns": 62500000,
+            "peak_rss_bytes": 5804032
+          },
+          "client": {
+            "pid": 7632,
+            "cpu_ns": 46875000,
+            "peak_rss_bytes": 5611520
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2481400,
+          "p95": 2635800,
+          "p99": 2635800,
+          "p99.9": 2635800
+        },
+        "close_client": {
+          "count": 5,
+          "median": 24600,
+          "p95": 29300,
+          "p99": 29300,
+          "p99.9": 29300
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 27900,
+          "p95": 32900,
+          "p99": 32900,
+          "p99.9": 32900
+        },
+        "close_server": {
+          "count": 5,
+          "median": 28100,
+          "p95": 33200,
+          "p99": 33200,
+          "p99.9": 33200
+        },
+        "connect": {
+          "count": 5,
+          "median": 2315300,
+          "p95": 2459100,
+          "p99": 2459100,
+          "p99.9": 2459100
+        },
+        "listen": {
+          "count": 5,
+          "median": 2158300,
+          "p95": 2346300,
+          "p99": 2346300,
+          "p99.9": 2346300
+        },
+        "receive": {
+          "count": 10000,
+          "median": 27300.0,
+          "p95": 45200,
+          "p99": 65700,
+          "p99.9": 125900
+        },
+        "round_trip": {
+          "count": 10000,
+          "median": 33400.0,
+          "p95": 53400,
+          "p99": 76400,
+          "p99.9": 135400
+        },
+        "send": {
+          "count": 10000,
+          "median": 6100.0,
+          "p95": 9500,
+          "p99": 12300,
+          "p99.9": 38600
+        }
+      },
+      "payload_bytes_per_second": 3704305.010159346
+    },
+    {
+      "language": "rust",
+      "mode": "async",
+      "size_bytes": 4096,
+      "warmup": 64,
+      "iterations": 2000,
+      "trials": [
+        {
+          "elapsed_ns": 79742800,
+          "server": {
+            "pid": 20508,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 5881856
+          },
+          "client": {
+            "pid": 20124,
+            "cpu_ns": 15625000,
+            "peak_rss_bytes": 5689344
+          }
+        },
+        {
+          "elapsed_ns": 99212700,
+          "server": {
+            "pid": 15904,
+            "cpu_ns": 31250000,
+            "peak_rss_bytes": 5890048
+          },
+          "client": {
+            "pid": 12804,
+            "cpu_ns": 93750000,
+            "peak_rss_bytes": 5685248
+          }
+        },
+        {
+          "elapsed_ns": 90775200,
+          "server": {
+            "pid": 6420,
+            "cpu_ns": 31250000,
+            "peak_rss_bytes": 5869568
+          },
+          "client": {
+            "pid": 5340,
+            "cpu_ns": 93750000,
+            "peak_rss_bytes": 5689344
+          }
+        },
+        {
+          "elapsed_ns": 91538000,
+          "server": {
+            "pid": 7352,
+            "cpu_ns": 31250000,
+            "peak_rss_bytes": 5873664
+          },
+          "client": {
+            "pid": 2024,
+            "cpu_ns": 93750000,
+            "peak_rss_bytes": 5689344
+          }
+        },
+        {
+          "elapsed_ns": 85438000,
+          "server": {
+            "pid": 6556,
+            "cpu_ns": 15625000,
+            "peak_rss_bytes": 5873664
+          },
+          "client": {
+            "pid": 22252,
+            "cpu_ns": 62500000,
+            "peak_rss_bytes": 5689344
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2588400,
+          "p95": 2854000,
+          "p99": 2854000,
+          "p99.9": 2854000
+        },
+        "close_client": {
+          "count": 5,
+          "median": 24400,
+          "p95": 26700,
+          "p99": 26700,
+          "p99.9": 26700
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 31900,
+          "p95": 38800,
+          "p99": 38800,
+          "p99.9": 38800
+        },
+        "close_server": {
+          "count": 5,
+          "median": 35100,
+          "p95": 36600,
+          "p99": 36600,
+          "p99.9": 36600
+        },
+        "connect": {
+          "count": 5,
+          "median": 2359400,
+          "p95": 2680200,
+          "p99": 2680200,
+          "p99.9": 2680200
+        },
+        "listen": {
+          "count": 5,
+          "median": 2352900,
+          "p95": 2943600,
+          "p99": 2943600,
+          "p99.9": 2943600
+        },
+        "receive": {
+          "count": 10000,
+          "median": 32400.0,
+          "p95": 58500,
+          "p99": 84900,
+          "p99.9": 161000
+        },
+        "round_trip": {
+          "count": 10000,
+          "median": 40000.0,
+          "p95": 69900,
+          "p99": 97400,
+          "p99.9": 173400
+        },
+        "send": {
+          "count": 10000,
+          "median": 7600.0,
+          "p95": 13100,
+          "p99": 17800,
+          "p99.9": 38400
+        }
+      },
+      "payload_bytes_per_second": 183386548.71305937
+    },
+    {
+      "language": "rust",
+      "mode": "async",
+      "size_bytes": 65536,
+      "warmup": 64,
+      "iterations": 512,
+      "trials": [
+        {
+          "elapsed_ns": 84539800,
+          "server": {
+            "pid": 22036,
+            "cpu_ns": 93750000,
+            "peak_rss_bytes": 6135808
+          },
+          "client": {
+            "pid": 4188,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 5869568
+          }
+        },
+        {
+          "elapsed_ns": 106852900,
+          "server": {
+            "pid": 22312,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 6144000
+          },
+          "client": {
+            "pid": 9140,
+            "cpu_ns": 93750000,
+            "peak_rss_bytes": 5881856
+          }
+        },
+        {
+          "elapsed_ns": 86977700,
+          "server": {
+            "pid": 19240,
+            "cpu_ns": 62500000,
+            "peak_rss_bytes": 6135808
+          },
+          "client": {
+            "pid": 21132,
+            "cpu_ns": 62500000,
+            "peak_rss_bytes": 5865472
+          }
+        },
+        {
+          "elapsed_ns": 88653600,
+          "server": {
+            "pid": 18492,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 6148096
+          },
+          "client": {
+            "pid": 22204,
+            "cpu_ns": 93750000,
+            "peak_rss_bytes": 5861376
+          }
+        },
+        {
+          "elapsed_ns": 86591100,
+          "server": {
+            "pid": 11612,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 6135808
+          },
+          "client": {
+            "pid": 3476,
+            "cpu_ns": 109375000,
+            "peak_rss_bytes": 5865472
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2813300,
+          "p95": 3120600,
+          "p99": 3120600,
+          "p99.9": 3120600
+        },
+        "close_client": {
+          "count": 5,
+          "median": 22100,
+          "p95": 36400,
+          "p99": 36400,
+          "p99.9": 36400
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 33200,
+          "p95": 50300,
+          "p99": 50300,
+          "p99.9": 50300
+        },
+        "close_server": {
+          "count": 5,
+          "median": 36800,
+          "p95": 50200,
+          "p99": 50200,
+          "p99.9": 50200
+        },
+        "connect": {
+          "count": 5,
+          "median": 2595400,
+          "p95": 2940200,
+          "p99": 2940200,
+          "p99.9": 2940200
+        },
+        "listen": {
+          "count": 5,
+          "median": 2287400,
+          "p95": 2345000,
+          "p99": 2345000,
+          "p99.9": 2345000
+        },
+        "receive": {
+          "count": 2560,
+          "median": 145200.0,
+          "p95": 228900,
+          "p99": 288500,
+          "p99.9": 359100
+        },
+        "round_trip": {
+          "count": 2560,
+          "median": 167850.0,
+          "p95": 257100,
+          "p99": 315800,
+          "p99.9": 382000
+        },
+        "send": {
+          "count": 2560,
+          "median": 22300.0,
+          "p95": 38500,
+          "p99": 47700,
+          "p99.9": 85900
+        }
+      },
+      "payload_bytes_per_second": 739711530.7669432
+    },
+    {
+      "language": "rust",
+      "mode": "async",
+      "size_bytes": 131072,
+      "warmup": 64,
+      "iterations": 256,
+      "trials": [
+        {
+          "elapsed_ns": 98299700,
+          "server": {
+            "pid": 10040,
+            "cpu_ns": 109375000,
+            "peak_rss_bytes": 6324224
+          },
+          "client": {
+            "pid": 19956,
+            "cpu_ns": 93750000,
+            "peak_rss_bytes": 6049792
+          }
+        },
+        {
+          "elapsed_ns": 104389700,
+          "server": {
+            "pid": 14136,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 6324224
+          },
+          "client": {
+            "pid": 6940,
+            "cpu_ns": 93750000,
+            "peak_rss_bytes": 6045696
+          }
+        },
+        {
+          "elapsed_ns": 97147800,
+          "server": {
+            "pid": 21748,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 6324224
+          },
+          "client": {
+            "pid": 14660,
+            "cpu_ns": 93750000,
+            "peak_rss_bytes": 6066176
+          }
+        },
+        {
+          "elapsed_ns": 103351000,
+          "server": {
+            "pid": 21896,
+            "cpu_ns": 93750000,
+            "peak_rss_bytes": 6324224
+          },
+          "client": {
+            "pid": 14500,
+            "cpu_ns": 62500000,
+            "peak_rss_bytes": 6045696
+          }
+        },
+        {
+          "elapsed_ns": 90460700,
+          "server": {
+            "pid": 1692,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 6328320
+          },
+          "client": {
+            "pid": 7420,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 6041600
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2602900,
+          "p95": 2756200,
+          "p99": 2756200,
+          "p99.9": 2756200
+        },
+        "close_client": {
+          "count": 5,
+          "median": 26400,
+          "p95": 32100,
+          "p99": 32100,
+          "p99.9": 32100
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 37000,
+          "p95": 53400,
+          "p99": 53400,
+          "p99.9": 53400
+        },
+        "close_server": {
+          "count": 5,
+          "median": 40100,
+          "p95": 46500,
+          "p99": 46500,
+          "p99.9": 46500
+        },
+        "connect": {
+          "count": 5,
+          "median": 2406900,
+          "p95": 2565700,
+          "p99": 2565700,
+          "p99.9": 2565700
+        },
+        "listen": {
+          "count": 5,
+          "median": 2171200,
+          "p95": 2322400,
+          "p99": 2322400,
+          "p99.9": 2322400
+        },
+        "receive": {
+          "count": 1280,
+          "median": 286000.0,
+          "p95": 406000,
+          "p99": 464200,
+          "p99.9": 696700
+        },
+        "round_trip": {
+          "count": 1280,
+          "median": 328050.0,
+          "p95": 451600,
+          "p99": 506000,
+          "p99.9": 870600
+        },
+        "send": {
+          "count": 1280,
+          "median": 40400.0,
+          "p95": 56600,
+          "p99": 69100,
+          "p99.9": 220100
+        }
+      },
+      "payload_bytes_per_second": 679722612.5693787
+    },
+    {
+      "language": "rust",
+      "mode": "async",
+      "size_bytes": 1048576,
+      "warmup": 50,
+      "iterations": 200,
+      "trials": [
+        {
+          "elapsed_ns": 620297300,
+          "server": {
+            "pid": 11036,
+            "cpu_ns": 640625000,
+            "peak_rss_bytes": 8699904
+          },
+          "client": {
+            "pid": 8560,
+            "cpu_ns": 484375000,
+            "peak_rss_bytes": 8392704
+          }
+        },
+        {
+          "elapsed_ns": 619801600,
+          "server": {
+            "pid": 12416,
+            "cpu_ns": 562500000,
+            "peak_rss_bytes": 8679424
+          },
+          "client": {
+            "pid": 10924,
+            "cpu_ns": 468750000,
+            "peak_rss_bytes": 8400896
+          }
+        },
+        {
+          "elapsed_ns": 676134700,
+          "server": {
+            "pid": 13048,
+            "cpu_ns": 546875000,
+            "peak_rss_bytes": 8679424
+          },
+          "client": {
+            "pid": 22384,
+            "cpu_ns": 515625000,
+            "peak_rss_bytes": 8417280
+          }
+        },
+        {
+          "elapsed_ns": 692372300,
+          "server": {
+            "pid": 10964,
+            "cpu_ns": 656250000,
+            "peak_rss_bytes": 8695808
+          },
+          "client": {
+            "pid": 6312,
+            "cpu_ns": 546875000,
+            "peak_rss_bytes": 8384512
+          }
+        },
+        {
+          "elapsed_ns": 615333900,
+          "server": {
+            "pid": 13836,
+            "cpu_ns": 562500000,
+            "peak_rss_bytes": 8671232
+          },
+          "client": {
+            "pid": 5320,
+            "cpu_ns": 390625000,
+            "peak_rss_bytes": 8409088
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2466400,
+          "p95": 2895200,
+          "p99": 2895200,
+          "p99.9": 2895200
+        },
+        "close_client": {
+          "count": 5,
+          "median": 26500,
+          "p95": 27500,
+          "p99": 27500,
+          "p99.9": 27500
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 35800,
+          "p95": 43900,
+          "p99": 43900,
+          "p99.9": 43900
+        },
+        "close_server": {
+          "count": 5,
+          "median": 36900,
+          "p95": 40300,
+          "p99": 40300,
+          "p99.9": 40300
+        },
+        "connect": {
+          "count": 5,
+          "median": 2291300,
+          "p95": 2709300,
+          "p99": 2709300,
+          "p99.9": 2709300
+        },
+        "listen": {
+          "count": 5,
+          "median": 2457700,
+          "p95": 2567200,
+          "p99": 2567200,
+          "p99.9": 2567200
+        },
+        "receive": {
+          "count": 1000,
+          "median": 1529450.0,
+          "p95": 1960300,
+          "p99": 2128100,
+          "p99.9": 3064900
+        },
+        "round_trip": {
+          "count": 1000,
+          "median": 2850600.0,
+          "p95": 3547000,
+          "p99": 3804800,
+          "p99.9": 4494500
+        },
+        "send": {
+          "count": 1000,
+          "median": 1311300.0,
+          "p95": 1656900,
+          "p99": 1839800,
+          "p99.9": 2643500
+        }
+      },
+      "payload_bytes_per_second": 650493535.8904655
+    },
+    {
+      "language": "python",
+      "mode": "sync",
+      "size_bytes": 64,
+      "warmup": 64,
+      "iterations": 2000,
+      "trials": [
+        {
+          "elapsed_ns": 226583100,
+          "server": {
+            "pid": 15308,
+            "cpu_ns": 125000000,
+            "peak_rss_bytes": 25432064
+          },
+          "client": {
+            "pid": 14304,
+            "cpu_ns": 187500000,
+            "peak_rss_bytes": 25161728
+          }
+        },
+        {
+          "elapsed_ns": 174825300,
+          "server": {
+            "pid": 9524,
+            "cpu_ns": 93750000,
+            "peak_rss_bytes": 25321472
+          },
+          "client": {
+            "pid": 14400,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 25153536
+          }
+        },
+        {
+          "elapsed_ns": 165629600,
+          "server": {
+            "pid": 2516,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 25346048
+          },
+          "client": {
+            "pid": 11032,
+            "cpu_ns": 93750000,
+            "peak_rss_bytes": 25124864
+          }
+        },
+        {
+          "elapsed_ns": 219164800,
+          "server": {
+            "pid": 5656,
+            "cpu_ns": 187500000,
+            "peak_rss_bytes": 25354240
+          },
+          "client": {
+            "pid": 21020,
+            "cpu_ns": 171875000,
+            "peak_rss_bytes": 25145344
+          }
+        },
+        {
+          "elapsed_ns": 211566000,
+          "server": {
+            "pid": 8080,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 25288704
+          },
+          "client": {
+            "pid": 11132,
+            "cpu_ns": 218750000,
+            "peak_rss_bytes": 25198592
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2182200,
+          "p95": 2785100,
+          "p99": 2785100,
+          "p99.9": 2785100
+        },
+        "close_client": {
+          "count": 5,
+          "median": 39700,
+          "p95": 43200,
+          "p99": 43200,
+          "p99.9": 43200
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 43200,
+          "p95": 59900,
+          "p99": 59900,
+          "p99.9": 59900
+        },
+        "close_server": {
+          "count": 5,
+          "median": 52300,
+          "p95": 80500,
+          "p99": 80500,
+          "p99.9": 80500
+        },
+        "connect": {
+          "count": 5,
+          "median": 2003900,
+          "p95": 2581300,
+          "p99": 2581300,
+          "p99.9": 2581300
+        },
+        "listen": {
+          "count": 5,
+          "median": 2514200,
+          "p95": 4808600,
+          "p99": 4808600,
+          "p99.9": 4808600
+        },
+        "receive": {
+          "count": 10000,
+          "median": 80500.0,
+          "p95": 109900,
+          "p99": 159400,
+          "p99.9": 628200
+        },
+        "round_trip": {
+          "count": 10000,
+          "median": 99000.0,
+          "p95": 130200,
+          "p99": 180400,
+          "p99.9": 648900
+        },
+        "send": {
+          "count": 10000,
+          "median": 17700.0,
+          "p95": 23000,
+          "p99": 40300,
+          "p99.9": 76800
+        }
+      },
+      "payload_bytes_per_second": 1282862.3224137696
+    },
+    {
+      "language": "python",
+      "mode": "sync",
+      "size_bytes": 4096,
+      "warmup": 64,
+      "iterations": 2000,
+      "trials": [
+        {
+          "elapsed_ns": 186666500,
+          "server": {
+            "pid": 19640,
+            "cpu_ns": 187500000,
+            "peak_rss_bytes": 25452544
+          },
+          "client": {
+            "pid": 19312,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 25161728
+          }
+        },
+        {
+          "elapsed_ns": 220401600,
+          "server": {
+            "pid": 15644,
+            "cpu_ns": 203125000,
+            "peak_rss_bytes": 25346048
+          },
+          "client": {
+            "pid": 5036,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 25235456
+          }
+        },
+        {
+          "elapsed_ns": 215669500,
+          "server": {
+            "pid": 2472,
+            "cpu_ns": 156250000,
+            "peak_rss_bytes": 25423872
+          },
+          "client": {
+            "pid": 3480,
+            "cpu_ns": 156250000,
+            "peak_rss_bytes": 25239552
+          }
+        },
+        {
+          "elapsed_ns": 190557800,
+          "server": {
+            "pid": 12728,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 25468928
+          },
+          "client": {
+            "pid": 13984,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 25161728
+          }
+        },
+        {
+          "elapsed_ns": 223541000,
+          "server": {
+            "pid": 20508,
+            "cpu_ns": 171875000,
+            "peak_rss_bytes": 25387008
+          },
+          "client": {
+            "pid": 1044,
+            "cpu_ns": 187500000,
+            "peak_rss_bytes": 25198592
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2042800,
+          "p95": 2556800,
+          "p99": 2556800,
+          "p99.9": 2556800
+        },
+        "close_client": {
+          "count": 5,
+          "median": 38400,
+          "p95": 73100,
+          "p99": 73100,
+          "p99.9": 73100
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 38000,
+          "p95": 50300,
+          "p99": 50300,
+          "p99.9": 50300
+        },
+        "close_server": {
+          "count": 5,
+          "median": 52000,
+          "p95": 84700,
+          "p99": 84700,
+          "p99.9": 84700
+        },
+        "connect": {
+          "count": 5,
+          "median": 1893500,
+          "p95": 2332200,
+          "p99": 2332200,
+          "p99.9": 2332200
+        },
+        "listen": {
+          "count": 5,
+          "median": 2339000,
+          "p95": 4624300,
+          "p99": 4624300,
+          "p99.9": 4624300
+        },
+        "receive": {
+          "count": 10000,
+          "median": 83550.0,
+          "p95": 115900,
+          "p99": 143500,
+          "p99.9": 236300
+        },
+        "round_trip": {
+          "count": 10000,
+          "median": 102300.0,
+          "p95": 137300,
+          "p99": 165400,
+          "p99.9": 276000
+        },
+        "send": {
+          "count": 10000,
+          "median": 16500.0,
+          "p95": 23600,
+          "p99": 38600,
+          "p99.9": 73700
+        }
+      },
+      "payload_bytes_per_second": 79009571.80901442
+    },
+    {
+      "language": "python",
+      "mode": "sync",
+      "size_bytes": 65536,
+      "warmup": 64,
+      "iterations": 512,
+      "trials": [
+        {
+          "elapsed_ns": 148896400,
+          "server": {
+            "pid": 19384,
+            "cpu_ns": 62500000,
+            "peak_rss_bytes": 26001408
+          },
+          "client": {
+            "pid": 7352,
+            "cpu_ns": 187500000,
+            "peak_rss_bytes": 25321472
+          }
+        },
+        {
+          "elapsed_ns": 137745800,
+          "server": {
+            "pid": 4436,
+            "cpu_ns": 125000000,
+            "peak_rss_bytes": 25923584
+          },
+          "client": {
+            "pid": 9220,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 25554944
+          }
+        },
+        {
+          "elapsed_ns": 113466000,
+          "server": {
+            "pid": 1808,
+            "cpu_ns": 93750000,
+            "peak_rss_bytes": 25845760
+          },
+          "client": {
+            "pid": 20828,
+            "cpu_ns": 109375000,
+            "peak_rss_bytes": 25403392
+          }
+        },
+        {
+          "elapsed_ns": 90313300,
+          "server": {
+            "pid": 6240,
+            "cpu_ns": 62500000,
+            "peak_rss_bytes": 25960448
+          },
+          "client": {
+            "pid": 14368,
+            "cpu_ns": 46875000,
+            "peak_rss_bytes": 25579520
+          }
+        },
+        {
+          "elapsed_ns": 98602100,
+          "server": {
+            "pid": 14372,
+            "cpu_ns": 46875000,
+            "peak_rss_bytes": 26046464
+          },
+          "client": {
+            "pid": 18752,
+            "cpu_ns": 62500000,
+            "peak_rss_bytes": 25636864
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2032100,
+          "p95": 3942700,
+          "p99": 3942700,
+          "p99.9": 3942700
+        },
+        "close_client": {
+          "count": 5,
+          "median": 31600,
+          "p95": 35200,
+          "p99": 35200,
+          "p99.9": 35200
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 43900,
+          "p95": 46400,
+          "p99": 46400,
+          "p99.9": 46400
+        },
+        "close_server": {
+          "count": 5,
+          "median": 44700,
+          "p95": 69400,
+          "p99": 69400,
+          "p99.9": 69400
+        },
+        "connect": {
+          "count": 5,
+          "median": 1867900,
+          "p95": 3721000,
+          "p99": 3721000,
+          "p99.9": 3721000
+        },
+        "listen": {
+          "count": 5,
+          "median": 2294900,
+          "p95": 5074800,
+          "p99": 5074800,
+          "p99.9": 5074800
+        },
+        "receive": {
+          "count": 2560,
+          "median": 181900.0,
+          "p95": 274700,
+          "p99": 328600,
+          "p99.9": 513100
+        },
+        "round_trip": {
+          "count": 2560,
+          "median": 211800.0,
+          "p95": 310800,
+          "p99": 377000,
+          "p99.9": 558500
+        },
+        "send": {
+          "count": 2560,
+          "median": 29900.0,
+          "p95": 42700,
+          "p99": 57700,
+          "p99.9": 233000
+        }
+      },
+      "payload_bytes_per_second": 569661928.6561693
+    },
+    {
+      "language": "python",
+      "mode": "sync",
+      "size_bytes": 131072,
+      "warmup": 64,
+      "iterations": 256,
+      "trials": [
+        {
+          "elapsed_ns": 56528200,
+          "server": {
+            "pid": 8560,
+            "cpu_ns": 62500000,
+            "peak_rss_bytes": 26116096
+          },
+          "client": {
+            "pid": 13156,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 25788416
+          }
+        },
+        {
+          "elapsed_ns": 60711200,
+          "server": {
+            "pid": 11376,
+            "cpu_ns": 62500000,
+            "peak_rss_bytes": 26267648
+          },
+          "client": {
+            "pid": 21544,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 25948160
+          }
+        },
+        {
+          "elapsed_ns": 57681200,
+          "server": {
+            "pid": 2756,
+            "cpu_ns": 46875000,
+            "peak_rss_bytes": 26251264
+          },
+          "client": {
+            "pid": 1964,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 25735168
+          }
+        },
+        {
+          "elapsed_ns": 73408500,
+          "server": {
+            "pid": 22072,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 26222592
+          },
+          "client": {
+            "pid": 15848,
+            "cpu_ns": 78125000,
+            "peak_rss_bytes": 25722880
+          }
+        },
+        {
+          "elapsed_ns": 82807000,
+          "server": {
+            "pid": 14268,
+            "cpu_ns": 109375000,
+            "peak_rss_bytes": 26390528
+          },
+          "client": {
+            "pid": 17788,
+            "cpu_ns": 46875000,
+            "peak_rss_bytes": 25681920
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 1946600,
+          "p95": 2223000,
+          "p99": 2223000,
+          "p99.9": 2223000
+        },
+        "close_client": {
+          "count": 5,
+          "median": 33400,
+          "p95": 72000,
+          "p99": 72000,
+          "p99.9": 72000
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 42900,
+          "p95": 45900,
+          "p99": 45900,
+          "p99.9": 45900
+        },
+        "close_server": {
+          "count": 5,
+          "median": 35100,
+          "p95": 53400,
+          "p99": 53400,
+          "p99.9": 53400
+        },
+        "connect": {
+          "count": 5,
+          "median": 1711700,
+          "p95": 2023500,
+          "p99": 2023500,
+          "p99.9": 2023500
+        },
+        "listen": {
+          "count": 5,
+          "median": 2214400,
+          "p95": 3001900,
+          "p99": 3001900,
+          "p99.9": 3001900
+        },
+        "receive": {
+          "count": 1280,
+          "median": 155250.0,
+          "p95": 264300,
+          "p99": 314200,
+          "p99.9": 1725700
+        },
+        "round_trip": {
+          "count": 1280,
+          "median": 218300.0,
+          "p95": 360900,
+          "p99": 441000,
+          "p99.9": 1790400
+        },
+        "send": {
+          "count": 1280,
+          "median": 63300.0,
+          "p95": 106100,
+          "p99": 131400,
+          "p99.9": 159300
+        }
+      },
+      "payload_bytes_per_second": 1013312411.4223728
+    },
+    {
+      "language": "python",
+      "mode": "sync",
+      "size_bytes": 1048576,
+      "warmup": 50,
+      "iterations": 200,
+      "trials": [
+        {
+          "elapsed_ns": 699346400,
+          "server": {
+            "pid": 2876,
+            "cpu_ns": 734375000,
+            "peak_rss_bytes": 30851072
+          },
+          "client": {
+            "pid": 8960,
+            "cpu_ns": 765625000,
+            "peak_rss_bytes": 30490624
+          }
+        },
+        {
+          "elapsed_ns": 941753600,
+          "server": {
+            "pid": 22084,
+            "cpu_ns": 1062500000,
+            "peak_rss_bytes": 30765056
+          },
+          "client": {
+            "pid": 21716,
+            "cpu_ns": 1062500000,
+            "peak_rss_bytes": 30089216
+          }
+        },
+        {
+          "elapsed_ns": 874998500,
+          "server": {
+            "pid": 14400,
+            "cpu_ns": 953125000,
+            "peak_rss_bytes": 30842880
+          },
+          "client": {
+            "pid": 17508,
+            "cpu_ns": 984375000,
+            "peak_rss_bytes": 30343168
+          }
+        },
+        {
+          "elapsed_ns": 788751200,
+          "server": {
+            "pid": 21020,
+            "cpu_ns": 1015625000,
+            "peak_rss_bytes": 30801920
+          },
+          "client": {
+            "pid": 6352,
+            "cpu_ns": 843750000,
+            "peak_rss_bytes": 30482432
+          }
+        },
+        {
+          "elapsed_ns": 758154600,
+          "server": {
+            "pid": 9288,
+            "cpu_ns": 781250000,
+            "peak_rss_bytes": 30789632
+          },
+          "client": {
+            "pid": 21808,
+            "cpu_ns": 937500000,
+            "peak_rss_bytes": 30482432
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2151600,
+          "p95": 2208900,
+          "p99": 2208900,
+          "p99.9": 2208900
+        },
+        "close_client": {
+          "count": 5,
+          "median": 42200,
+          "p95": 53100,
+          "p99": 53100,
+          "p99.9": 53100
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 45800,
+          "p95": 64600,
+          "p99": 64600,
+          "p99.9": 64600
+        },
+        "close_server": {
+          "count": 5,
+          "median": 50500,
+          "p95": 72400,
+          "p99": 72400,
+          "p99.9": 72400
+        },
+        "connect": {
+          "count": 5,
+          "median": 1969100,
+          "p95": 2023300,
+          "p99": 2023300,
+          "p99.9": 2023300
+        },
+        "listen": {
+          "count": 5,
+          "median": 2426100,
+          "p95": 2550900,
+          "p99": 2550900,
+          "p99.9": 2550900
+        },
+        "receive": {
+          "count": 1000,
+          "median": 2224800.0,
+          "p95": 2874900,
+          "p99": 3409300,
+          "p99.9": 4957000
+        },
+        "round_trip": {
+          "count": 1000,
+          "median": 3349200.0,
+          "p95": 4395000,
+          "p99": 5571400,
+          "p99.9": 6284200
+        },
+        "send": {
+          "count": 1000,
+          "median": 1146000.0,
+          "p95": 1553300,
+          "p99": 1978400,
+          "p99.9": 3396500
+        }
+      },
+      "payload_bytes_per_second": 516157957.3026787
+    },
+    {
+      "language": "python",
+      "mode": "async",
+      "size_bytes": 64,
+      "warmup": 64,
+      "iterations": 2000,
+      "trials": [
+        {
+          "elapsed_ns": 1509769800,
+          "server": {
+            "pid": 12048,
+            "cpu_ns": 1656250000,
+            "peak_rss_bytes": 25862144
+          },
+          "client": {
+            "pid": 7296,
+            "cpu_ns": 1859375000,
+            "peak_rss_bytes": 25661440
+          }
+        },
+        {
+          "elapsed_ns": 1459071500,
+          "server": {
+            "pid": 21336,
+            "cpu_ns": 1734375000,
+            "peak_rss_bytes": 25874432
+          },
+          "client": {
+            "pid": 21900,
+            "cpu_ns": 1687500000,
+            "peak_rss_bytes": 25477120
+          }
+        },
+        {
+          "elapsed_ns": 1515747300,
+          "server": {
+            "pid": 19020,
+            "cpu_ns": 1859375000,
+            "peak_rss_bytes": 25817088
+          },
+          "client": {
+            "pid": 1480,
+            "cpu_ns": 1781250000,
+            "peak_rss_bytes": 25423872
+          }
+        },
+        {
+          "elapsed_ns": 1627292000,
+          "server": {
+            "pid": 21552,
+            "cpu_ns": 1984375000,
+            "peak_rss_bytes": 25911296
+          },
+          "client": {
+            "pid": 16156,
+            "cpu_ns": 1718750000,
+            "peak_rss_bytes": 25636864
+          }
+        },
+        {
+          "elapsed_ns": 1566904700,
+          "server": {
+            "pid": 19788,
+            "cpu_ns": 1875000000,
+            "peak_rss_bytes": 25825280
+          },
+          "client": {
+            "pid": 18512,
+            "cpu_ns": 1812500000,
+            "peak_rss_bytes": 25616384
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2872700,
+          "p95": 3300400,
+          "p99": 3300400,
+          "p99.9": 3300400
+        },
+        "close_client": {
+          "count": 5,
+          "median": 470100,
+          "p95": 556500,
+          "p99": 556500,
+          "p99.9": 556500
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 477900,
+          "p95": 547000,
+          "p99": 547000,
+          "p99.9": 547000
+        },
+        "close_server": {
+          "count": 5,
+          "median": 417000,
+          "p95": 429000,
+          "p99": 429000,
+          "p99.9": 429000
+        },
+        "connect": {
+          "count": 5,
+          "median": 2857900,
+          "p95": 3330700,
+          "p99": 3330700,
+          "p99.9": 3330700
+        },
+        "listen": {
+          "count": 5,
+          "median": 3647400,
+          "p95": 4399900,
+          "p99": 4399900,
+          "p99.9": 4399900
+        },
+        "receive": {
+          "count": 10000,
+          "median": 394000.0,
+          "p95": 542400,
+          "p99": 645800,
+          "p99.9": 1254200
+        },
+        "round_trip": {
+          "count": 10000,
+          "median": 758800.0,
+          "p95": 914900,
+          "p99": 1048100,
+          "p99.9": 1854900
+        },
+        "send": {
+          "count": 10000,
+          "median": 358600.0,
+          "p95": 447000,
+          "p99": 500500,
+          "p99.9": 1012100
+        }
+      },
+      "payload_bytes_per_second": 166693.0315137213
+    },
+    {
+      "language": "python",
+      "mode": "async",
+      "size_bytes": 4096,
+      "warmup": 64,
+      "iterations": 2000,
+      "trials": [
+        {
+          "elapsed_ns": 1639849100,
+          "server": {
+            "pid": 19996,
+            "cpu_ns": 1906250000,
+            "peak_rss_bytes": 25702400
+          },
+          "client": {
+            "pid": 22060,
+            "cpu_ns": 1875000000,
+            "peak_rss_bytes": 25640960
+          }
+        },
+        {
+          "elapsed_ns": 1711127300,
+          "server": {
+            "pid": 17312,
+            "cpu_ns": 2078125000,
+            "peak_rss_bytes": 25939968
+          },
+          "client": {
+            "pid": 6312,
+            "cpu_ns": 2031250000,
+            "peak_rss_bytes": 25841664
+          }
+        },
+        {
+          "elapsed_ns": 1608221500,
+          "server": {
+            "pid": 7788,
+            "cpu_ns": 2015625000,
+            "peak_rss_bytes": 26058752
+          },
+          "client": {
+            "pid": 14612,
+            "cpu_ns": 1890625000,
+            "peak_rss_bytes": 25878528
+          }
+        },
+        {
+          "elapsed_ns": 1699571400,
+          "server": {
+            "pid": 9976,
+            "cpu_ns": 1968750000,
+            "peak_rss_bytes": 26034176
+          },
+          "client": {
+            "pid": 13172,
+            "cpu_ns": 1984375000,
+            "peak_rss_bytes": 25923584
+          }
+        },
+        {
+          "elapsed_ns": 1632337500,
+          "server": {
+            "pid": 15344,
+            "cpu_ns": 1953125000,
+            "peak_rss_bytes": 26103808
+          },
+          "client": {
+            "pid": 16708,
+            "cpu_ns": 1812500000,
+            "peak_rss_bytes": 25608192
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 3300500,
+          "p95": 4427800,
+          "p99": 4427800,
+          "p99.9": 4427800
+        },
+        "close_client": {
+          "count": 5,
+          "median": 499500,
+          "p95": 514300,
+          "p99": 514300,
+          "p99.9": 514300
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 528800,
+          "p95": 551600,
+          "p99": 551600,
+          "p99.9": 551600
+        },
+        "close_server": {
+          "count": 5,
+          "median": 373500,
+          "p95": 446400,
+          "p99": 446400,
+          "p99.9": 446400
+        },
+        "connect": {
+          "count": 5,
+          "median": 3297500,
+          "p95": 4478500,
+          "p99": 4478500,
+          "p99.9": 4478500
+        },
+        "listen": {
+          "count": 5,
+          "median": 3983500,
+          "p95": 4521400,
+          "p99": 4521400,
+          "p99.9": 4521400
+        },
+        "receive": {
+          "count": 10000,
+          "median": 430850.0,
+          "p95": 571100,
+          "p99": 694600,
+          "p99.9": 1411800
+        },
+        "round_trip": {
+          "count": 10000,
+          "median": 813500.0,
+          "p95": 960800,
+          "p99": 1091000,
+          "p99.9": 2193400
+        },
+        "send": {
+          "count": 10000,
+          "median": 381500.0,
+          "p95": 460600,
+          "p99": 509300,
+          "p99.9": 805200
+        }
+      },
+      "payload_bytes_per_second": 9880466.139936829
+    },
+    {
+      "language": "python",
+      "mode": "async",
+      "size_bytes": 65536,
+      "warmup": 64,
+      "iterations": 512,
+      "trials": [
+        {
+          "elapsed_ns": 960330000,
+          "server": {
+            "pid": 20348,
+            "cpu_ns": 921875000,
+            "peak_rss_bytes": 26468352
+          },
+          "client": {
+            "pid": 9676,
+            "cpu_ns": 843750000,
+            "peak_rss_bytes": 25911296
+          }
+        },
+        {
+          "elapsed_ns": 925198600,
+          "server": {
+            "pid": 7772,
+            "cpu_ns": 968750000,
+            "peak_rss_bytes": 26292224
+          },
+          "client": {
+            "pid": 5720,
+            "cpu_ns": 984375000,
+            "peak_rss_bytes": 25780224
+          }
+        },
+        {
+          "elapsed_ns": 1012485300,
+          "server": {
+            "pid": 17916,
+            "cpu_ns": 921875000,
+            "peak_rss_bytes": 26394624
+          },
+          "client": {
+            "pid": 18716,
+            "cpu_ns": 1109375000,
+            "peak_rss_bytes": 25747456
+          }
+        },
+        {
+          "elapsed_ns": 950086300,
+          "server": {
+            "pid": 22496,
+            "cpu_ns": 796875000,
+            "peak_rss_bytes": 26284032
+          },
+          "client": {
+            "pid": 21900,
+            "cpu_ns": 890625000,
+            "peak_rss_bytes": 25878528
+          }
+        },
+        {
+          "elapsed_ns": 963066400,
+          "server": {
+            "pid": 21844,
+            "cpu_ns": 890625000,
+            "peak_rss_bytes": 26345472
+          },
+          "client": {
+            "pid": 16720,
+            "cpu_ns": 875000000,
+            "peak_rss_bytes": 25858048
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 3329700,
+          "p95": 3665300,
+          "p99": 3665300,
+          "p99.9": 3665300
+        },
+        "close_client": {
+          "count": 5,
+          "median": 493200,
+          "p95": 542400,
+          "p99": 542400,
+          "p99.9": 542400
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 512400,
+          "p95": 546300,
+          "p99": 546300,
+          "p99.9": 546300
+        },
+        "close_server": {
+          "count": 5,
+          "median": 364200,
+          "p95": 378600,
+          "p99": 378600,
+          "p99.9": 378600
+        },
+        "connect": {
+          "count": 5,
+          "median": 3268500,
+          "p95": 3668200,
+          "p99": 3668200,
+          "p99.9": 3668200
+        },
+        "listen": {
+          "count": 5,
+          "median": 3787700,
+          "p95": 4358700,
+          "p99": 4358700,
+          "p99.9": 4358700
+        },
+        "receive": {
+          "count": 2560,
+          "median": 1422750.0,
+          "p95": 1736100,
+          "p99": 1928400,
+          "p99.9": 2626100
+        },
+        "round_trip": {
+          "count": 2560,
+          "median": 1846500.0,
+          "p95": 2211800,
+          "p99": 2427900,
+          "p99.9": 3682700
+        },
+        "send": {
+          "count": 2560,
+          "median": 420950.0,
+          "p95": 559100,
+          "p99": 645200,
+          "p99.9": 1393700
+        }
+      },
+      "payload_bytes_per_second": 69742818.71677443
+    },
+    {
+      "language": "python",
+      "mode": "async",
+      "size_bytes": 131072,
+      "warmup": 64,
+      "iterations": 256,
+      "trials": [
+        {
+          "elapsed_ns": 531632500,
+          "server": {
+            "pid": 1324,
+            "cpu_ns": 593750000,
+            "peak_rss_bytes": 26628096
+          },
+          "client": {
+            "pid": 10636,
+            "cpu_ns": 609375000,
+            "peak_rss_bytes": 26140672
+          }
+        },
+        {
+          "elapsed_ns": 483248700,
+          "server": {
+            "pid": 14804,
+            "cpu_ns": 562500000,
+            "peak_rss_bytes": 26652672
+          },
+          "client": {
+            "pid": 17440,
+            "cpu_ns": 562500000,
+            "peak_rss_bytes": 26099712
+          }
+        },
+        {
+          "elapsed_ns": 551546100,
+          "server": {
+            "pid": 14404,
+            "cpu_ns": 593750000,
+            "peak_rss_bytes": 26775552
+          },
+          "client": {
+            "pid": 17612,
+            "cpu_ns": 562500000,
+            "peak_rss_bytes": 26406912
+          }
+        },
+        {
+          "elapsed_ns": 533564200,
+          "server": {
+            "pid": 376,
+            "cpu_ns": 500000000,
+            "peak_rss_bytes": 26570752
+          },
+          "client": {
+            "pid": 17944,
+            "cpu_ns": 562500000,
+            "peak_rss_bytes": 26103808
+          }
+        },
+        {
+          "elapsed_ns": 529803800,
+          "server": {
+            "pid": 7164,
+            "cpu_ns": 593750000,
+            "peak_rss_bytes": 26857472
+          },
+          "client": {
+            "pid": 10008,
+            "cpu_ns": 687500000,
+            "peak_rss_bytes": 26136576
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2997600,
+          "p95": 3190700,
+          "p99": 3190700,
+          "p99.9": 3190700
+        },
+        "close_client": {
+          "count": 5,
+          "median": 564500,
+          "p95": 610200,
+          "p99": 610200,
+          "p99.9": 610200
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 549200,
+          "p95": 567000,
+          "p99": 567000,
+          "p99.9": 567000
+        },
+        "close_server": {
+          "count": 5,
+          "median": 381800,
+          "p95": 414300,
+          "p99": 414300,
+          "p99.9": 414300
+        },
+        "connect": {
+          "count": 5,
+          "median": 2986300,
+          "p95": 3120200,
+          "p99": 3120200,
+          "p99.9": 3120200
+        },
+        "listen": {
+          "count": 5,
+          "median": 3705500,
+          "p95": 3981200,
+          "p99": 3981200,
+          "p99.9": 3981200
+        },
+        "receive": {
+          "count": 1280,
+          "median": 1480150.0,
+          "p95": 1786800,
+          "p99": 1985300,
+          "p99.9": 3183700
+        },
+        "round_trip": {
+          "count": 1280,
+          "median": 1991950.0,
+          "p95": 2395400,
+          "p99": 2751400,
+          "p99.9": 3593900
+        },
+        "send": {
+          "count": 1280,
+          "median": 524100.0,
+          "p95": 666500,
+          "p99": 737500,
+          "p99.9": 1342000
+        }
+      },
+      "payload_bytes_per_second": 127593322.56772989
+    },
+    {
+      "language": "python",
+      "mode": "async",
+      "size_bytes": 1048576,
+      "warmup": 50,
+      "iterations": 200,
+      "trials": [
+        {
+          "elapsed_ns": 3390830200,
+          "server": {
+            "pid": 10612,
+            "cpu_ns": 2671875000,
+            "peak_rss_bytes": 31309824
+          },
+          "client": {
+            "pid": 13680,
+            "cpu_ns": 2984375000,
+            "peak_rss_bytes": 30695424
+          }
+        },
+        {
+          "elapsed_ns": 3277946100,
+          "server": {
+            "pid": 3988,
+            "cpu_ns": 3375000000,
+            "peak_rss_bytes": 31358976
+          },
+          "client": {
+            "pid": 19260,
+            "cpu_ns": 2687500000,
+            "peak_rss_bytes": 30748672
+          }
+        },
+        {
+          "elapsed_ns": 2980784600,
+          "server": {
+            "pid": 22012,
+            "cpu_ns": 2484375000,
+            "peak_rss_bytes": 31289344
+          },
+          "client": {
+            "pid": 6064,
+            "cpu_ns": 2625000000,
+            "peak_rss_bytes": 30740480
+          }
+        },
+        {
+          "elapsed_ns": 2861241800,
+          "server": {
+            "pid": 20564,
+            "cpu_ns": 2750000000,
+            "peak_rss_bytes": 31285248
+          },
+          "client": {
+            "pid": 12048,
+            "cpu_ns": 2562500000,
+            "peak_rss_bytes": 30810112
+          }
+        },
+        {
+          "elapsed_ns": 2714043500,
+          "server": {
+            "pid": 11420,
+            "cpu_ns": 2515625000,
+            "peak_rss_bytes": 31318016
+          },
+          "client": {
+            "pid": 17764,
+            "cpu_ns": 2343750000,
+            "peak_rss_bytes": 30760960
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 3254300,
+          "p95": 3744300,
+          "p99": 3744300,
+          "p99.9": 3744300
+        },
+        "close_client": {
+          "count": 5,
+          "median": 503800,
+          "p95": 725700,
+          "p99": 725700,
+          "p99.9": 725700
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 528500,
+          "p95": 800100,
+          "p99": 800100,
+          "p99.9": 800100
+        },
+        "close_server": {
+          "count": 5,
+          "median": 365700,
+          "p95": 556200,
+          "p99": 556200,
+          "p99.9": 556200
+        },
+        "connect": {
+          "count": 5,
+          "median": 3269000,
+          "p95": 3732200,
+          "p99": 3732200,
+          "p99.9": 3732200
+        },
+        "listen": {
+          "count": 5,
+          "median": 3918300,
+          "p95": 4450700,
+          "p99": 4450700,
+          "p99.9": 4450700
+        },
+        "receive": {
+          "count": 1000,
+          "median": 8684100.0,
+          "p95": 10448100,
+          "p99": 11215100,
+          "p99.9": 12372800
+        },
+        "round_trip": {
+          "count": 1000,
+          "median": 14654450.0,
+          "p95": 17867300,
+          "p99": 18909300,
+          "p99.9": 21745000
+        },
+        "send": {
+          "count": 1000,
+          "median": 5959300.0,
+          "p95": 7519800,
+          "p99": 8336000,
+          "p99.9": 9372200
+        }
+      },
+      "payload_bytes_per_second": 137745365.20441172
+    },
+    {
+      "language": "javascript",
+      "mode": "sync",
+      "size_bytes": 64,
+      "warmup": 64,
+      "iterations": 2000,
+      "trials": [
+        {
+          "elapsed_ns": 184440500,
+          "server": {
+            "pid": 13556,
+            "cpu_ns": 125000000,
+            "peak_rss_bytes": 43925504
+          },
+          "client": {
+            "pid": 2360,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 43016192
+          }
+        },
+        {
+          "elapsed_ns": 171857200,
+          "server": {
+            "pid": 14964,
+            "cpu_ns": 93750000,
+            "peak_rss_bytes": 44097536
+          },
+          "client": {
+            "pid": 9032,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 42934272
+          }
+        },
+        {
+          "elapsed_ns": 191981600,
+          "server": {
+            "pid": 11812,
+            "cpu_ns": 125000000,
+            "peak_rss_bytes": 43929600
+          },
+          "client": {
+            "pid": 6512,
+            "cpu_ns": 171875000,
+            "peak_rss_bytes": 43032576
+          }
+        },
+        {
+          "elapsed_ns": 226807900,
+          "server": {
+            "pid": 7844,
+            "cpu_ns": 218750000,
+            "peak_rss_bytes": 43995136
+          },
+          "client": {
+            "pid": 9192,
+            "cpu_ns": 187500000,
+            "peak_rss_bytes": 43044864
+          }
+        },
+        {
+          "elapsed_ns": 182097500,
+          "server": {
+            "pid": 20472,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 44019712
+          },
+          "client": {
+            "pid": 20328,
+            "cpu_ns": 156250000,
+            "peak_rss_bytes": 42983424
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2334000,
+          "p95": 2905300,
+          "p99": 2905300,
+          "p99.9": 2905300
+        },
+        "close_client": {
+          "count": 5,
+          "median": 187800,
+          "p95": 199800,
+          "p99": 199800,
+          "p99.9": 199800
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 157800,
+          "p95": 175200,
+          "p99": 175200,
+          "p99.9": 175200
+        },
+        "close_server": {
+          "count": 5,
+          "median": 88900,
+          "p95": 99800,
+          "p99": 99800,
+          "p99.9": 99800
+        },
+        "connect": {
+          "count": 5,
+          "median": 1969900,
+          "p95": 2004500,
+          "p99": 2004500,
+          "p99.9": 2004500
+        },
+        "listen": {
+          "count": 5,
+          "median": 2639000,
+          "p95": 2665800,
+          "p99": 2665800,
+          "p99.9": 2665800
+        },
+        "receive": {
+          "count": 10000,
+          "median": 65500.0,
+          "p95": 124700,
+          "p99": 174200,
+          "p99.9": 786000
+        },
+        "round_trip": {
+          "count": 10000,
+          "median": 79200.0,
+          "p95": 146000,
+          "p99": 197100,
+          "p99.9": 812900
+        },
+        "send": {
+          "count": 10000,
+          "median": 13400.0,
+          "p95": 23600,
+          "p99": 34300,
+          "p99.9": 69300
+        }
+      },
+      "payload_bytes_per_second": 1337254.9728385755
+    },
+    {
+      "language": "javascript",
+      "mode": "sync",
+      "size_bytes": 4096,
+      "warmup": 64,
+      "iterations": 2000,
+      "trials": [
+        {
+          "elapsed_ns": 199342000,
+          "server": {
+            "pid": 17788,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 52383744
+          },
+          "client": {
+            "pid": 2248,
+            "cpu_ns": 109375000,
+            "peak_rss_bytes": 51470336
+          }
+        },
+        {
+          "elapsed_ns": 207997500,
+          "server": {
+            "pid": 17448,
+            "cpu_ns": 125000000,
+            "peak_rss_bytes": 52224000
+          },
+          "client": {
+            "pid": 15904,
+            "cpu_ns": 218750000,
+            "peak_rss_bytes": 51310592
+          }
+        },
+        {
+          "elapsed_ns": 204798600,
+          "server": {
+            "pid": 19332,
+            "cpu_ns": 109375000,
+            "peak_rss_bytes": 52260864
+          },
+          "client": {
+            "pid": 19800,
+            "cpu_ns": 125000000,
+            "peak_rss_bytes": 51773440
+          }
+        },
+        {
+          "elapsed_ns": 196171000,
+          "server": {
+            "pid": 5156,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 52232192
+          },
+          "client": {
+            "pid": 3340,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 51593216
+          }
+        },
+        {
+          "elapsed_ns": 195898200,
+          "server": {
+            "pid": 21936,
+            "cpu_ns": 156250000,
+            "peak_rss_bytes": 52334592
+          },
+          "client": {
+            "pid": 20240,
+            "cpu_ns": 93750000,
+            "peak_rss_bytes": 51544064
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2458200,
+          "p95": 3014900,
+          "p99": 3014900,
+          "p99.9": 3014900
+        },
+        "close_client": {
+          "count": 5,
+          "median": 180500,
+          "p95": 192400,
+          "p99": 192400,
+          "p99.9": 192400
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 211900,
+          "p95": 251400,
+          "p99": 251400,
+          "p99.9": 251400
+        },
+        "close_server": {
+          "count": 5,
+          "median": 82700,
+          "p95": 101100,
+          "p99": 101100,
+          "p99.9": 101100
+        },
+        "connect": {
+          "count": 5,
+          "median": 1943100,
+          "p95": 2251800,
+          "p99": 2251800,
+          "p99.9": 2251800
+        },
+        "listen": {
+          "count": 5,
+          "median": 2571000,
+          "p95": 2716400,
+          "p99": 2716400,
+          "p99.9": 2716400
+        },
+        "receive": {
+          "count": 10000,
+          "median": 71400.0,
+          "p95": 120000,
+          "p99": 170200,
+          "p99.9": 850800
+        },
+        "round_trip": {
+          "count": 10000,
+          "median": 87100.0,
+          "p95": 141500,
+          "p99": 195000,
+          "p99.9": 864800
+        },
+        "send": {
+          "count": 10000,
+          "median": 14800.0,
+          "p95": 25000,
+          "p99": 32900,
+          "p99.9": 73100
+        }
+      },
+      "payload_bytes_per_second": 81576782.00507008
+    },
+    {
+      "language": "javascript",
+      "mode": "sync",
+      "size_bytes": 65536,
+      "warmup": 64,
+      "iterations": 512,
+      "trials": [
+        {
+          "elapsed_ns": 188964500,
+          "server": {
+            "pid": 17592,
+            "cpu_ns": 125000000,
+            "peak_rss_bytes": 113254400
+          },
+          "client": {
+            "pid": 21728,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 115830784
+          }
+        },
+        {
+          "elapsed_ns": 175960500,
+          "server": {
+            "pid": 9288,
+            "cpu_ns": 93750000,
+            "peak_rss_bytes": 112828416
+          },
+          "client": {
+            "pid": 6488,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 115798016
+          }
+        },
+        {
+          "elapsed_ns": 170975700,
+          "server": {
+            "pid": 3220,
+            "cpu_ns": 187500000,
+            "peak_rss_bytes": 112783360
+          },
+          "client": {
+            "pid": 19356,
+            "cpu_ns": 125000000,
+            "peak_rss_bytes": 115912704
+          }
+        },
+        {
+          "elapsed_ns": 185200600,
+          "server": {
+            "pid": 18004,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 112762880
+          },
+          "client": {
+            "pid": 3424,
+            "cpu_ns": 156250000,
+            "peak_rss_bytes": 115777536
+          }
+        },
+        {
+          "elapsed_ns": 186477600,
+          "server": {
+            "pid": 10628,
+            "cpu_ns": 187500000,
+            "peak_rss_bytes": 112672768
+          },
+          "client": {
+            "pid": 19372,
+            "cpu_ns": 203125000,
+            "peak_rss_bytes": 116035584
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2767900,
+          "p95": 3077000,
+          "p99": 3077000,
+          "p99.9": 3077000
+        },
+        "close_client": {
+          "count": 5,
+          "median": 204700,
+          "p95": 245800,
+          "p99": 245800,
+          "p99.9": 245800
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 206300,
+          "p95": 240100,
+          "p99": 240100,
+          "p99.9": 240100
+        },
+        "close_server": {
+          "count": 5,
+          "median": 75500,
+          "p95": 111100,
+          "p99": 111100,
+          "p99.9": 111100
+        },
+        "connect": {
+          "count": 5,
+          "median": 1956400,
+          "p95": 2216300,
+          "p99": 2216300,
+          "p99.9": 2216300
+        },
+        "listen": {
+          "count": 5,
+          "median": 2957200,
+          "p95": 3571100,
+          "p99": 3571100,
+          "p99.9": 3571100
+        },
+        "receive": {
+          "count": 2560,
+          "median": 282450.0,
+          "p95": 457300,
+          "p99": 727900,
+          "p99.9": 1245200
+        },
+        "round_trip": {
+          "count": 2560,
+          "median": 313200.0,
+          "p95": 501400,
+          "p99": 773900,
+          "p99.9": 1751400
+        },
+        "send": {
+          "count": 2560,
+          "median": 32500.0,
+          "p95": 46900,
+          "p99": 70800,
+          "p99.9": 133900
+        }
+      },
+      "payload_bytes_per_second": 369713663.46220696
+    },
+    {
+      "language": "javascript",
+      "mode": "sync",
+      "size_bytes": 131072,
+      "warmup": 64,
+      "iterations": 256,
+      "trials": [
+        {
+          "elapsed_ns": 141397800,
+          "server": {
+            "pid": 21176,
+            "cpu_ns": 156250000,
+            "peak_rss_bytes": 112484352
+          },
+          "client": {
+            "pid": 1716,
+            "cpu_ns": 125000000,
+            "peak_rss_bytes": 111824896
+          }
+        },
+        {
+          "elapsed_ns": 144009800,
+          "server": {
+            "pid": 22432,
+            "cpu_ns": 171875000,
+            "peak_rss_bytes": 112529408
+          },
+          "client": {
+            "pid": 20052,
+            "cpu_ns": 171875000,
+            "peak_rss_bytes": 111628288
+          }
+        },
+        {
+          "elapsed_ns": 138727300,
+          "server": {
+            "pid": 7716,
+            "cpu_ns": 62500000,
+            "peak_rss_bytes": 112685056
+          },
+          "client": {
+            "pid": 1604,
+            "cpu_ns": 171875000,
+            "peak_rss_bytes": 111726592
+          }
+        },
+        {
+          "elapsed_ns": 149922800,
+          "server": {
+            "pid": 21616,
+            "cpu_ns": 218750000,
+            "peak_rss_bytes": 112648192
+          },
+          "client": {
+            "pid": 3036,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 111857664
+          }
+        },
+        {
+          "elapsed_ns": 130939700,
+          "server": {
+            "pid": 14268,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 112513024
+          },
+          "client": {
+            "pid": 6312,
+            "cpu_ns": 203125000,
+            "peak_rss_bytes": 111763456
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 3191600,
+          "p95": 4609400,
+          "p99": 4609400,
+          "p99.9": 4609400
+        },
+        "close_client": {
+          "count": 5,
+          "median": 226800,
+          "p95": 268700,
+          "p99": 268700,
+          "p99.9": 268700
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 257800,
+          "p95": 363700,
+          "p99": 363700,
+          "p99.9": 363700
+        },
+        "close_server": {
+          "count": 5,
+          "median": 93100,
+          "p95": 102600,
+          "p99": 102600,
+          "p99.9": 102600
+        },
+        "connect": {
+          "count": 5,
+          "median": 2132400,
+          "p95": 3010200,
+          "p99": 3010200,
+          "p99.9": 3010200
+        },
+        "listen": {
+          "count": 5,
+          "median": 3275000,
+          "p95": 4125200,
+          "p99": 4125200,
+          "p99.9": 4125200
+        },
+        "receive": {
+          "count": 1280,
+          "median": 385350.0,
+          "p95": 571400,
+          "p99": 1590700,
+          "p99.9": 7814900
+        },
+        "round_trip": {
+          "count": 1280,
+          "median": 467450.0,
+          "p95": 667800,
+          "p99": 1716000,
+          "p99.9": 8950100
+        },
+        "send": {
+          "count": 1280,
+          "median": 84300.0,
+          "p95": 128000,
+          "p99": 183500,
+          "p99.9": 1303200
+        }
+      },
+      "payload_bytes_per_second": 475951145.35174173
+    },
+    {
+      "language": "javascript",
+      "mode": "sync",
+      "size_bytes": 1048576,
+      "warmup": 50,
+      "iterations": 200,
+      "trials": [
+        {
+          "elapsed_ns": 749471100,
+          "server": {
+            "pid": 4484,
+            "cpu_ns": 828125000,
+            "peak_rss_bytes": 328839168
+          },
+          "client": {
+            "pid": 13028,
+            "cpu_ns": 890625000,
+            "peak_rss_bytes": 331038720
+          }
+        },
+        {
+          "elapsed_ns": 774257500,
+          "server": {
+            "pid": 14920,
+            "cpu_ns": 953125000,
+            "peak_rss_bytes": 332042240
+          },
+          "client": {
+            "pid": 21032,
+            "cpu_ns": 734375000,
+            "peak_rss_bytes": 331534336
+          }
+        },
+        {
+          "elapsed_ns": 847168800,
+          "server": {
+            "pid": 15136,
+            "cpu_ns": 1125000000,
+            "peak_rss_bytes": 331735040
+          },
+          "client": {
+            "pid": 352,
+            "cpu_ns": 968750000,
+            "peak_rss_bytes": 331079680
+          }
+        },
+        {
+          "elapsed_ns": 836486500,
+          "server": {
+            "pid": 5144,
+            "cpu_ns": 1000000000,
+            "peak_rss_bytes": 331919360
+          },
+          "client": {
+            "pid": 21744,
+            "cpu_ns": 843750000,
+            "peak_rss_bytes": 331378688
+          }
+        },
+        {
+          "elapsed_ns": 817250500,
+          "server": {
+            "pid": 21664,
+            "cpu_ns": 843750000,
+            "peak_rss_bytes": 331833344
+          },
+          "client": {
+            "pid": 19808,
+            "cpu_ns": 921875000,
+            "peak_rss_bytes": 331444224
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2601900,
+          "p95": 3317600,
+          "p99": 3317600,
+          "p99.9": 3317600
+        },
+        "close_client": {
+          "count": 5,
+          "median": 146400,
+          "p95": 173900,
+          "p99": 173900,
+          "p99.9": 173900
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 119900,
+          "p95": 144500,
+          "p99": 144500,
+          "p99.9": 144500
+        },
+        "close_server": {
+          "count": 5,
+          "median": 95000,
+          "p95": 105500,
+          "p99": 105500,
+          "p99.9": 105500
+        },
+        "connect": {
+          "count": 5,
+          "median": 2234200,
+          "p95": 2511700,
+          "p99": 2511700,
+          "p99.9": 2511700
+        },
+        "listen": {
+          "count": 5,
+          "median": 3601100,
+          "p95": 3764700,
+          "p99": 3764700,
+          "p99.9": 3764700
+        },
+        "receive": {
+          "count": 1000,
+          "median": 2427150.0,
+          "p95": 3555600,
+          "p99": 4544800,
+          "p99.9": 5116900
+        },
+        "round_trip": {
+          "count": 1000,
+          "median": 3779400.0,
+          "p95": 5224400,
+          "p99": 7257800,
+          "p99.9": 7894500
+        },
+        "send": {
+          "count": 1000,
+          "median": 1335050.0,
+          "p95": 1718600,
+          "p99": 3095100,
+          "p99.9": 3672900
+        }
+      },
+      "payload_bytes_per_second": 521078883.58753777
+    },
+    {
+      "language": "javascript",
+      "mode": "async",
+      "size_bytes": 64,
+      "warmup": 64,
+      "iterations": 2000,
+      "trials": [
+        {
+          "elapsed_ns": 582854800,
+          "server": {
+            "pid": 21800,
+            "cpu_ns": 656250000,
+            "peak_rss_bytes": 42975232
+          },
+          "client": {
+            "pid": 14384,
+            "cpu_ns": 734375000,
+            "peak_rss_bytes": 42532864
+          }
+        },
+        {
+          "elapsed_ns": 501982900,
+          "server": {
+            "pid": 13432,
+            "cpu_ns": 515625000,
+            "peak_rss_bytes": 42844160
+          },
+          "client": {
+            "pid": 12936,
+            "cpu_ns": 593750000,
+            "peak_rss_bytes": 42688512
+          }
+        },
+        {
+          "elapsed_ns": 503004400,
+          "server": {
+            "pid": 19724,
+            "cpu_ns": 578125000,
+            "peak_rss_bytes": 43114496
+          },
+          "client": {
+            "pid": 19680,
+            "cpu_ns": 562500000,
+            "peak_rss_bytes": 42504192
+          }
+        },
+        {
+          "elapsed_ns": 714113900,
+          "server": {
+            "pid": 12064,
+            "cpu_ns": 625000000,
+            "peak_rss_bytes": 42758144
+          },
+          "client": {
+            "pid": 16828,
+            "cpu_ns": 718750000,
+            "peak_rss_bytes": 42352640
+          }
+        },
+        {
+          "elapsed_ns": 510371900,
+          "server": {
+            "pid": 20292,
+            "cpu_ns": 671875000,
+            "peak_rss_bytes": 42979328
+          },
+          "client": {
+            "pid": 22272,
+            "cpu_ns": 593750000,
+            "peak_rss_bytes": 42364928
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 3140200,
+          "p95": 3953700,
+          "p99": 3953700,
+          "p99.9": 3953700
+        },
+        "close_client": {
+          "count": 5,
+          "median": 454900,
+          "p95": 1905100,
+          "p99": 1905100,
+          "p99.9": 1905100
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 371100,
+          "p95": 455600,
+          "p99": 455600,
+          "p99.9": 455600
+        },
+        "close_server": {
+          "count": 5,
+          "median": 305700,
+          "p95": 1516500,
+          "p99": 1516500,
+          "p99.9": 1516500
+        },
+        "connect": {
+          "count": 5,
+          "median": 2400000,
+          "p95": 2841000,
+          "p99": 2841000,
+          "p99.9": 2841000
+        },
+        "listen": {
+          "count": 5,
+          "median": 2600200,
+          "p95": 3020200,
+          "p99": 3020200,
+          "p99.9": 3020200
+        },
+        "receive": {
+          "count": 10000,
+          "median": 161400.0,
+          "p95": 257000,
+          "p99": 613100,
+          "p99.9": 1985700
+        },
+        "round_trip": {
+          "count": 10000,
+          "median": 250050.0,
+          "p95": 371900,
+          "p99": 817800,
+          "p99.9": 2508700
+        },
+        "send": {
+          "count": 10000,
+          "median": 87200.0,
+          "p95": 124500,
+          "p99": 237400,
+          "p99.9": 678100
+        }
+      },
+      "payload_bytes_per_second": 455138.96156987955
+    },
+    {
+      "language": "javascript",
+      "mode": "async",
+      "size_bytes": 4096,
+      "warmup": 64,
+      "iterations": 2000,
+      "trials": [
+        {
+          "elapsed_ns": 584595900,
+          "server": {
+            "pid": 1716,
+            "cpu_ns": 593750000,
+            "peak_rss_bytes": 44249088
+          },
+          "client": {
+            "pid": 20448,
+            "cpu_ns": 765625000,
+            "peak_rss_bytes": 44097536
+          }
+        },
+        {
+          "elapsed_ns": 539195000,
+          "server": {
+            "pid": 19716,
+            "cpu_ns": 656250000,
+            "peak_rss_bytes": 44220416
+          },
+          "client": {
+            "pid": 11612,
+            "cpu_ns": 609375000,
+            "peak_rss_bytes": 43941888
+          }
+        },
+        {
+          "elapsed_ns": 682494800,
+          "server": {
+            "pid": 4708,
+            "cpu_ns": 609375000,
+            "peak_rss_bytes": 44167168
+          },
+          "client": {
+            "pid": 18420,
+            "cpu_ns": 687500000,
+            "peak_rss_bytes": 43687936
+          }
+        },
+        {
+          "elapsed_ns": 920108800,
+          "server": {
+            "pid": 22440,
+            "cpu_ns": 734375000,
+            "peak_rss_bytes": 44285952
+          },
+          "client": {
+            "pid": 3036,
+            "cpu_ns": 718750000,
+            "peak_rss_bytes": 43778048
+          }
+        },
+        {
+          "elapsed_ns": 610127100,
+          "server": {
+            "pid": 19728,
+            "cpu_ns": 687500000,
+            "peak_rss_bytes": 44236800
+          },
+          "client": {
+            "pid": 13680,
+            "cpu_ns": 546875000,
+            "peak_rss_bytes": 43634688
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 3445900,
+          "p95": 3674500,
+          "p99": 3674500,
+          "p99.9": 3674500
+        },
+        "close_client": {
+          "count": 5,
+          "median": 354600,
+          "p95": 1687400,
+          "p99": 1687400,
+          "p99.9": 1687400
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 330800,
+          "p95": 1896100,
+          "p99": 1896100,
+          "p99.9": 1896100
+        },
+        "close_server": {
+          "count": 5,
+          "median": 565700,
+          "p95": 826500,
+          "p99": 826500,
+          "p99.9": 826500
+        },
+        "connect": {
+          "count": 5,
+          "median": 2337100,
+          "p95": 2477500,
+          "p99": 2477500,
+          "p99.9": 2477500
+        },
+        "listen": {
+          "count": 5,
+          "median": 3073700,
+          "p95": 6700600,
+          "p99": 6700600,
+          "p99.9": 6700600
+        },
+        "receive": {
+          "count": 10000,
+          "median": 182100.0,
+          "p95": 363200,
+          "p99": 1138800,
+          "p99.9": 2964400
+        },
+        "round_trip": {
+          "count": 10000,
+          "median": 277100.0,
+          "p95": 503800,
+          "p99": 1390200,
+          "p99.9": 3814600
+        },
+        "send": {
+          "count": 10000,
+          "median": 93000.0,
+          "p95": 155200,
+          "p99": 365300,
+          "p99.9": 1563300
+        }
+      },
+      "payload_bytes_per_second": 24552516.009487245
+    },
+    {
+      "language": "javascript",
+      "mode": "async",
+      "size_bytes": 65536,
+      "warmup": 64,
+      "iterations": 512,
+      "trials": [
+        {
+          "elapsed_ns": 555590100,
+          "server": {
+            "pid": 1116,
+            "cpu_ns": 531250000,
+            "peak_rss_bytes": 84713472
+          },
+          "client": {
+            "pid": 22444,
+            "cpu_ns": 484375000,
+            "peak_rss_bytes": 81698816
+          }
+        },
+        {
+          "elapsed_ns": 644120100,
+          "server": {
+            "pid": 19628,
+            "cpu_ns": 468750000,
+            "peak_rss_bytes": 84680704
+          },
+          "client": {
+            "pid": 4596,
+            "cpu_ns": 468750000,
+            "peak_rss_bytes": 82014208
+          }
+        },
+        {
+          "elapsed_ns": 663972700,
+          "server": {
+            "pid": 21164,
+            "cpu_ns": 578125000,
+            "peak_rss_bytes": 86110208
+          },
+          "client": {
+            "pid": 14752,
+            "cpu_ns": 500000000,
+            "peak_rss_bytes": 81887232
+          }
+        },
+        {
+          "elapsed_ns": 474702600,
+          "server": {
+            "pid": 6732,
+            "cpu_ns": 421875000,
+            "peak_rss_bytes": 84598784
+          },
+          "client": {
+            "pid": 19616,
+            "cpu_ns": 468750000,
+            "peak_rss_bytes": 81629184
+          }
+        },
+        {
+          "elapsed_ns": 393579700,
+          "server": {
+            "pid": 15688,
+            "cpu_ns": 312500000,
+            "peak_rss_bytes": 84774912
+          },
+          "client": {
+            "pid": 19816,
+            "cpu_ns": 265625000,
+            "peak_rss_bytes": 81436672
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2724300,
+          "p95": 5331900,
+          "p99": 5331900,
+          "p99.9": 5331900
+        },
+        "close_client": {
+          "count": 5,
+          "median": 481300,
+          "p95": 1469400,
+          "p99": 1469400,
+          "p99.9": 1469400
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 404300,
+          "p95": 1584900,
+          "p99": 1584900,
+          "p99.9": 1584900
+        },
+        "close_server": {
+          "count": 5,
+          "median": 325900,
+          "p95": 705400,
+          "p99": 705400,
+          "p99.9": 705400
+        },
+        "connect": {
+          "count": 5,
+          "median": 2989200,
+          "p95": 4434000,
+          "p99": 4434000,
+          "p99.9": 4434000
+        },
+        "listen": {
+          "count": 5,
+          "median": 3139000,
+          "p95": 6045000,
+          "p99": 6045000,
+          "p99.9": 6045000
+        },
+        "receive": {
+          "count": 2560,
+          "median": 759900.0,
+          "p95": 1305400,
+          "p99": 3114700,
+          "p99.9": 7509200
+        },
+        "round_trip": {
+          "count": 2560,
+          "median": 955500.0,
+          "p95": 1648200,
+          "p99": 4379300,
+          "p99.9": 8641600
+        },
+        "send": {
+          "count": 2560,
+          "median": 171500.0,
+          "p95": 322400,
+          "p99": 988300,
+          "p99.9": 4278300
+        }
+      },
+      "payload_bytes_per_second": 122821593.77432773
+    },
+    {
+      "language": "javascript",
+      "mode": "async",
+      "size_bytes": 131072,
+      "warmup": 64,
+      "iterations": 256,
+      "trials": [
+        {
+          "elapsed_ns": 251640200,
+          "server": {
+            "pid": 21100,
+            "cpu_ns": 296875000,
+            "peak_rss_bytes": 90095616
+          },
+          "client": {
+            "pid": 20408,
+            "cpu_ns": 187500000,
+            "peak_rss_bytes": 87093248
+          }
+        },
+        {
+          "elapsed_ns": 271469500,
+          "server": {
+            "pid": 5580,
+            "cpu_ns": 234375000,
+            "peak_rss_bytes": 92598272
+          },
+          "client": {
+            "pid": 11380,
+            "cpu_ns": 328125000,
+            "peak_rss_bytes": 87588864
+          }
+        },
+        {
+          "elapsed_ns": 293533500,
+          "server": {
+            "pid": 13388,
+            "cpu_ns": 312500000,
+            "peak_rss_bytes": 90238976
+          },
+          "client": {
+            "pid": 19680,
+            "cpu_ns": 203125000,
+            "peak_rss_bytes": 86773760
+          }
+        },
+        {
+          "elapsed_ns": 231387300,
+          "server": {
+            "pid": 8044,
+            "cpu_ns": 187500000,
+            "peak_rss_bytes": 92749824
+          },
+          "client": {
+            "pid": 7420,
+            "cpu_ns": 234375000,
+            "peak_rss_bytes": 87121920
+          }
+        },
+        {
+          "elapsed_ns": 224368400,
+          "server": {
+            "pid": 20052,
+            "cpu_ns": 265625000,
+            "peak_rss_bytes": 90284032
+          },
+          "client": {
+            "pid": 19868,
+            "cpu_ns": 250000000,
+            "peak_rss_bytes": 87519232
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 3580400,
+          "p95": 3833500,
+          "p99": 3833500,
+          "p99.9": 3833500
+        },
+        "close_client": {
+          "count": 5,
+          "median": 277600,
+          "p95": 328000,
+          "p99": 328000,
+          "p99.9": 328000
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 330100,
+          "p95": 1514400,
+          "p99": 1514400,
+          "p99.9": 1514400
+        },
+        "close_server": {
+          "count": 5,
+          "median": 357500,
+          "p95": 572500,
+          "p99": 572500,
+          "p99.9": 572500
+        },
+        "connect": {
+          "count": 5,
+          "median": 2257800,
+          "p95": 2491900,
+          "p99": 2491900,
+          "p99.9": 2491900
+        },
+        "listen": {
+          "count": 5,
+          "median": 3213100,
+          "p95": 6526500,
+          "p99": 6526500,
+          "p99.9": 6526500
+        },
+        "receive": {
+          "count": 1280,
+          "median": 656150.0,
+          "p95": 986700,
+          "p99": 2710800,
+          "p99.9": 9715800
+        },
+        "round_trip": {
+          "count": 1280,
+          "median": 868450.0,
+          "p95": 1288400,
+          "p99": 3726500,
+          "p99.9": 9938700
+        },
+        "send": {
+          "count": 1280,
+          "median": 204250.0,
+          "p95": 304000,
+          "p99": 470800,
+          "p99.9": 5978700
+        }
+      },
+      "payload_bytes_per_second": 263710004.77916163
+    },
+    {
+      "language": "javascript",
+      "mode": "async",
+      "size_bytes": 1048576,
+      "warmup": 50,
+      "iterations": 200,
+      "trials": [
+        {
+          "elapsed_ns": 1158912800,
+          "server": {
+            "pid": 21300,
+            "cpu_ns": 1015625000,
+            "peak_rss_bytes": 118870016
+          },
+          "client": {
+            "pid": 14936,
+            "cpu_ns": 1218750000,
+            "peak_rss_bytes": 117829632
+          }
+        },
+        {
+          "elapsed_ns": 1185866400,
+          "server": {
+            "pid": 15472,
+            "cpu_ns": 1234375000,
+            "peak_rss_bytes": 118538240
+          },
+          "client": {
+            "pid": 3628,
+            "cpu_ns": 1125000000,
+            "peak_rss_bytes": 117927936
+          }
+        },
+        {
+          "elapsed_ns": 1127900900,
+          "server": {
+            "pid": 2744,
+            "cpu_ns": 1390625000,
+            "peak_rss_bytes": 118759424
+          },
+          "client": {
+            "pid": 10012,
+            "cpu_ns": 1156250000,
+            "peak_rss_bytes": 118075392
+          }
+        },
+        {
+          "elapsed_ns": 1174586500,
+          "server": {
+            "pid": 18744,
+            "cpu_ns": 1093750000,
+            "peak_rss_bytes": 118546432
+          },
+          "client": {
+            "pid": 6172,
+            "cpu_ns": 1296875000,
+            "peak_rss_bytes": 117932032
+          }
+        },
+        {
+          "elapsed_ns": 1182717500,
+          "server": {
+            "pid": 21628,
+            "cpu_ns": 1125000000,
+            "peak_rss_bytes": 118542336
+          },
+          "client": {
+            "pid": 21204,
+            "cpu_ns": 1250000000,
+            "peak_rss_bytes": 117907456
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2785600,
+          "p95": 3181800,
+          "p99": 3181800,
+          "p99.9": 3181800
+        },
+        "close_client": {
+          "count": 5,
+          "median": 243000,
+          "p95": 1386200,
+          "p99": 1386200,
+          "p99.9": 1386200
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 1365400,
+          "p95": 1768100,
+          "p99": 1768100,
+          "p99.9": 1768100
+        },
+        "close_server": {
+          "count": 5,
+          "median": 286700,
+          "p95": 765600,
+          "p99": 765600,
+          "p99.9": 765600
+        },
+        "connect": {
+          "count": 5,
+          "median": 2081700,
+          "p95": 2218200,
+          "p99": 2218200,
+          "p99.9": 2218200
+        },
+        "listen": {
+          "count": 5,
+          "median": 2748300,
+          "p95": 2833100,
+          "p99": 2833100,
+          "p99.9": 2833100
+        },
+        "receive": {
+          "count": 1000,
+          "median": 3036600.0,
+          "p95": 4530900,
+          "p99": 11337800,
+          "p99.9": 15842600
+        },
+        "round_trip": {
+          "count": 1000,
+          "median": 5197600.0,
+          "p95": 7739900,
+          "p99": 16317800,
+          "p99.9": 23655600
+        },
+        "send": {
+          "count": 1000,
+          "median": 2135350.0,
+          "p95": 3124800,
+          "p99": 7883000,
+          "p99.9": 12317800
+        }
+      },
+      "payload_bytes_per_second": 359718305.2351721
+    },
+    {
+      "language": "typescript",
+      "mode": "sync",
+      "size_bytes": 64,
+      "warmup": 64,
+      "iterations": 2000,
+      "trials": [
+        {
+          "elapsed_ns": 179881500,
+          "server": {
+            "pid": 18232,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 44417024
+          },
+          "client": {
+            "pid": 9416,
+            "cpu_ns": 156250000,
+            "peak_rss_bytes": 43114496
+          }
+        },
+        {
+          "elapsed_ns": 198801200,
+          "server": {
+            "pid": 22184,
+            "cpu_ns": 203125000,
+            "peak_rss_bytes": 44544000
+          },
+          "client": {
+            "pid": 5156,
+            "cpu_ns": 125000000,
+            "peak_rss_bytes": 43024384
+          }
+        },
+        {
+          "elapsed_ns": 191273900,
+          "server": {
+            "pid": 3112,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 44761088
+          },
+          "client": {
+            "pid": 7388,
+            "cpu_ns": 109375000,
+            "peak_rss_bytes": 43069440
+          }
+        },
+        {
+          "elapsed_ns": 228365900,
+          "server": {
+            "pid": 20124,
+            "cpu_ns": 187500000,
+            "peak_rss_bytes": 44535808
+          },
+          "client": {
+            "pid": 12964,
+            "cpu_ns": 187500000,
+            "peak_rss_bytes": 43036672
+          }
+        },
+        {
+          "elapsed_ns": 255620100,
+          "server": {
+            "pid": 21808,
+            "cpu_ns": 265625000,
+            "peak_rss_bytes": 44449792
+          },
+          "client": {
+            "pid": 21728,
+            "cpu_ns": 171875000,
+            "peak_rss_bytes": 43102208
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2946300,
+          "p95": 3149700,
+          "p99": 3149700,
+          "p99.9": 3149700
+        },
+        "close_client": {
+          "count": 5,
+          "median": 205900,
+          "p95": 298800,
+          "p99": 298800,
+          "p99.9": 298800
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 187600,
+          "p95": 200500,
+          "p99": 200500,
+          "p99.9": 200500
+        },
+        "close_server": {
+          "count": 5,
+          "median": 75600,
+          "p95": 138200,
+          "p99": 138200,
+          "p99.9": 138200
+        },
+        "connect": {
+          "count": 5,
+          "median": 2156600,
+          "p95": 2249200,
+          "p99": 2249200,
+          "p99.9": 2249200
+        },
+        "listen": {
+          "count": 5,
+          "median": 2774500,
+          "p95": 3076900,
+          "p99": 3076900,
+          "p99.9": 3076900
+        },
+        "receive": {
+          "count": 10000,
+          "median": 69900.0,
+          "p95": 134200,
+          "p99": 196200,
+          "p99.9": 913300
+        },
+        "round_trip": {
+          "count": 10000,
+          "median": 84900.0,
+          "p95": 156300,
+          "p99": 219900,
+          "p99.9": 927100
+        },
+        "send": {
+          "count": 10000,
+          "median": 14100.0,
+          "p95": 25000,
+          "p99": 34900,
+          "p99.9": 63200
+        }
+      },
+      "payload_bytes_per_second": 1214487.3923874032
+    },
+    {
+      "language": "typescript",
+      "mode": "sync",
+      "size_bytes": 4096,
+      "warmup": 64,
+      "iterations": 2000,
+      "trials": [
+        {
+          "elapsed_ns": 222010900,
+          "server": {
+            "pid": 19588,
+            "cpu_ns": 187500000,
+            "peak_rss_bytes": 52793344
+          },
+          "client": {
+            "pid": 1808,
+            "cpu_ns": 171875000,
+            "peak_rss_bytes": 51482624
+          }
+        },
+        {
+          "elapsed_ns": 204779900,
+          "server": {
+            "pid": 12480,
+            "cpu_ns": 156250000,
+            "peak_rss_bytes": 52752384
+          },
+          "client": {
+            "pid": 21860,
+            "cpu_ns": 218750000,
+            "peak_rss_bytes": 51503104
+          }
+        },
+        {
+          "elapsed_ns": 203031900,
+          "server": {
+            "pid": 12064,
+            "cpu_ns": 125000000,
+            "peak_rss_bytes": 52645888
+          },
+          "client": {
+            "pid": 14368,
+            "cpu_ns": 156250000,
+            "peak_rss_bytes": 51576832
+          }
+        },
+        {
+          "elapsed_ns": 206788300,
+          "server": {
+            "pid": 15664,
+            "cpu_ns": 156250000,
+            "peak_rss_bytes": 52690944
+          },
+          "client": {
+            "pid": 19680,
+            "cpu_ns": 218750000,
+            "peak_rss_bytes": 51765248
+          }
+        },
+        {
+          "elapsed_ns": 318267800,
+          "server": {
+            "pid": 17540,
+            "cpu_ns": 218750000,
+            "peak_rss_bytes": 52760576
+          },
+          "client": {
+            "pid": 20360,
+            "cpu_ns": 218750000,
+            "peak_rss_bytes": 51576832
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 3129900,
+          "p95": 3403300,
+          "p99": 3403300,
+          "p99.9": 3403300
+        },
+        "close_client": {
+          "count": 5,
+          "median": 210000,
+          "p95": 270900,
+          "p99": 270900,
+          "p99.9": 270900
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 223200,
+          "p95": 548300,
+          "p99": 548300,
+          "p99.9": 548300
+        },
+        "close_server": {
+          "count": 5,
+          "median": 101200,
+          "p95": 142800,
+          "p99": 142800,
+          "p99.9": 142800
+        },
+        "connect": {
+          "count": 5,
+          "median": 2112100,
+          "p95": 2194400,
+          "p99": 2194400,
+          "p99.9": 2194400
+        },
+        "listen": {
+          "count": 5,
+          "median": 2771100,
+          "p95": 3034400,
+          "p99": 3034400,
+          "p99.9": 3034400
+        },
+        "receive": {
+          "count": 10000,
+          "median": 74700.0,
+          "p95": 142000,
+          "p99": 195700,
+          "p99.9": 912800
+        },
+        "round_trip": {
+          "count": 10000,
+          "median": 91200.0,
+          "p95": 167300,
+          "p99": 220100,
+          "p99.9": 927400
+        },
+        "send": {
+          "count": 10000,
+          "median": 15500.0,
+          "p95": 27300,
+          "p99": 38500,
+          "p99.9": 73800
+        }
+      },
+      "payload_bytes_per_second": 70933850.37460208
+    },
+    {
+      "language": "typescript",
+      "mode": "sync",
+      "size_bytes": 65536,
+      "warmup": 64,
+      "iterations": 512,
+      "trials": [
+        {
+          "elapsed_ns": 228258700,
+          "server": {
+            "pid": 4476,
+            "cpu_ns": 171875000,
+            "peak_rss_bytes": 116338688
+          },
+          "client": {
+            "pid": 11024,
+            "cpu_ns": 203125000,
+            "peak_rss_bytes": 118755328
+          }
+        },
+        {
+          "elapsed_ns": 194921300,
+          "server": {
+            "pid": 21300,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 116723712
+          },
+          "client": {
+            "pid": 19200,
+            "cpu_ns": 203125000,
+            "peak_rss_bytes": 118910976
+          }
+        },
+        {
+          "elapsed_ns": 235857100,
+          "server": {
+            "pid": 22072,
+            "cpu_ns": 171875000,
+            "peak_rss_bytes": 116572160
+          },
+          "client": {
+            "pid": 2332,
+            "cpu_ns": 171875000,
+            "peak_rss_bytes": 118788096
+          }
+        },
+        {
+          "elapsed_ns": 217734800,
+          "server": {
+            "pid": 5508,
+            "cpu_ns": 171875000,
+            "peak_rss_bytes": 116453376
+          },
+          "client": {
+            "pid": 9444,
+            "cpu_ns": 125000000,
+            "peak_rss_bytes": 118726656
+          }
+        },
+        {
+          "elapsed_ns": 208897500,
+          "server": {
+            "pid": 11644,
+            "cpu_ns": 187500000,
+            "peak_rss_bytes": 116330496
+          },
+          "client": {
+            "pid": 2648,
+            "cpu_ns": 203125000,
+            "peak_rss_bytes": 118697984
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 3208800,
+          "p95": 5708900,
+          "p99": 5708900,
+          "p99.9": 5708900
+        },
+        "close_client": {
+          "count": 5,
+          "median": 204900,
+          "p95": 235000,
+          "p99": 235000,
+          "p99.9": 235000
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 257800,
+          "p95": 270400,
+          "p99": 270400,
+          "p99.9": 270400
+        },
+        "close_server": {
+          "count": 5,
+          "median": 96500,
+          "p95": 268400,
+          "p99": 268400,
+          "p99.9": 268400
+        },
+        "connect": {
+          "count": 5,
+          "median": 2264200,
+          "p95": 3759500,
+          "p99": 3759500,
+          "p99.9": 3759500
+        },
+        "listen": {
+          "count": 5,
+          "median": 2952700,
+          "p95": 3105300,
+          "p99": 3105300,
+          "p99.9": 3105300
+        },
+        "receive": {
+          "count": 2560,
+          "median": 351600.0,
+          "p95": 553500,
+          "p99": 834000,
+          "p99.9": 1918600
+        },
+        "round_trip": {
+          "count": 2560,
+          "median": 386300.0,
+          "p95": 603300,
+          "p99": 906500,
+          "p99.9": 1953600
+        },
+        "send": {
+          "count": 2560,
+          "median": 34500.0,
+          "p95": 53300,
+          "p99": 69900,
+          "p99.9": 141800
+        }
+      },
+      "payload_bytes_per_second": 309066756.4177456
+    },
+    {
+      "language": "typescript",
+      "mode": "sync",
+      "size_bytes": 131072,
+      "warmup": 64,
+      "iterations": 256,
+      "trials": [
+        {
+          "elapsed_ns": 181716800,
+          "server": {
+            "pid": 20180,
+            "cpu_ns": 265625000,
+            "peak_rss_bytes": 112263168
+          },
+          "client": {
+            "pid": 2516,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 111890432
+          }
+        },
+        {
+          "elapsed_ns": 147959900,
+          "server": {
+            "pid": 352,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 112345088
+          },
+          "client": {
+            "pid": 11200,
+            "cpu_ns": 93750000,
+            "peak_rss_bytes": 111808512
+          }
+        },
+        {
+          "elapsed_ns": 154648100,
+          "server": {
+            "pid": 3340,
+            "cpu_ns": 156250000,
+            "peak_rss_bytes": 112480256
+          },
+          "client": {
+            "pid": 14608,
+            "cpu_ns": 125000000,
+            "peak_rss_bytes": 112369664
+          }
+        },
+        {
+          "elapsed_ns": 171150800,
+          "server": {
+            "pid": 9976,
+            "cpu_ns": 125000000,
+            "peak_rss_bytes": 112177152
+          },
+          "client": {
+            "pid": 15872,
+            "cpu_ns": 218750000,
+            "peak_rss_bytes": 111927296
+          }
+        },
+        {
+          "elapsed_ns": 154124000,
+          "server": {
+            "pid": 7344,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 112250880
+          },
+          "client": {
+            "pid": 21316,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 111845376
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 3257900,
+          "p95": 3778600,
+          "p99": 3778600,
+          "p99.9": 3778600
+        },
+        "close_client": {
+          "count": 5,
+          "median": 217100,
+          "p95": 232700,
+          "p99": 232700,
+          "p99.9": 232700
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 227100,
+          "p95": 244900,
+          "p99": 244900,
+          "p99.9": 244900
+        },
+        "close_server": {
+          "count": 5,
+          "median": 98000,
+          "p95": 104800,
+          "p99": 104800,
+          "p99.9": 104800
+        },
+        "connect": {
+          "count": 5,
+          "median": 2233200,
+          "p95": 2374300,
+          "p99": 2374300,
+          "p99.9": 2374300
+        },
+        "listen": {
+          "count": 5,
+          "median": 3066000,
+          "p95": 6617900,
+          "p99": 6617900,
+          "p99.9": 6617900
+        },
+        "receive": {
+          "count": 1280,
+          "median": 453800.0,
+          "p95": 644400,
+          "p99": 1705100,
+          "p99.9": 8790000
+        },
+        "round_trip": {
+          "count": 1280,
+          "median": 546300.0,
+          "p95": 761900,
+          "p99": 1863900,
+          "p99.9": 8929900
+        },
+        "send": {
+          "count": 1280,
+          "median": 90500.0,
+          "p95": 136500,
+          "p99": 271900,
+          "p99.9": 1101500
+        }
+      },
+      "payload_bytes_per_second": 414457121.76735264
+    },
+    {
+      "language": "typescript",
+      "mode": "sync",
+      "size_bytes": 1048576,
+      "warmup": 50,
+      "iterations": 200,
+      "trials": [
+        {
+          "elapsed_ns": 698060800,
+          "server": {
+            "pid": 19556,
+            "cpu_ns": 765625000,
+            "peak_rss_bytes": 331968512
+          },
+          "client": {
+            "pid": 15532,
+            "cpu_ns": 859375000,
+            "peak_rss_bytes": 330997760
+          }
+        },
+        {
+          "elapsed_ns": 700412100,
+          "server": {
+            "pid": 20672,
+            "cpu_ns": 687500000,
+            "peak_rss_bytes": 332034048
+          },
+          "client": {
+            "pid": 18920,
+            "cpu_ns": 812500000,
+            "peak_rss_bytes": 331243520
+          }
+        },
+        {
+          "elapsed_ns": 690842700,
+          "server": {
+            "pid": 12332,
+            "cpu_ns": 906250000,
+            "peak_rss_bytes": 331833344
+          },
+          "client": {
+            "pid": 16720,
+            "cpu_ns": 703125000,
+            "peak_rss_bytes": 331354112
+          }
+        },
+        {
+          "elapsed_ns": 772472500,
+          "server": {
+            "pid": 14612,
+            "cpu_ns": 781250000,
+            "peak_rss_bytes": 333185024
+          },
+          "client": {
+            "pid": 18100,
+            "cpu_ns": 828125000,
+            "peak_rss_bytes": 331329536
+          }
+        },
+        {
+          "elapsed_ns": 779548500,
+          "server": {
+            "pid": 8324,
+            "cpu_ns": 843750000,
+            "peak_rss_bytes": 332017664
+          },
+          "client": {
+            "pid": 22436,
+            "cpu_ns": 828125000,
+            "peak_rss_bytes": 331124736
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 3394200,
+          "p95": 3541900,
+          "p99": 3541900,
+          "p99.9": 3541900
+        },
+        "close_client": {
+          "count": 5,
+          "median": 113600,
+          "p95": 142900,
+          "p99": 142900,
+          "p99.9": 142900
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 144600,
+          "p95": 218000,
+          "p99": 218000,
+          "p99.9": 218000
+        },
+        "close_server": {
+          "count": 5,
+          "median": 95800,
+          "p95": 116600,
+          "p99": 116600,
+          "p99.9": 116600
+        },
+        "connect": {
+          "count": 5,
+          "median": 2424300,
+          "p95": 3289000,
+          "p99": 3289000,
+          "p99.9": 3289000
+        },
+        "listen": {
+          "count": 5,
+          "median": 3047000,
+          "p95": 4682100,
+          "p99": 4682100,
+          "p99.9": 4682100
+        },
+        "receive": {
+          "count": 1000,
+          "median": 2136850.0,
+          "p95": 3296800,
+          "p99": 4593400,
+          "p99.9": 5928800
+        },
+        "round_trip": {
+          "count": 1000,
+          "median": 3351850.0,
+          "p95": 4862100,
+          "p99": 7576400,
+          "p99.9": 9199800
+        },
+        "send": {
+          "count": 1000,
+          "median": 1213150.0,
+          "p95": 1645200,
+          "p99": 3065800,
+          "p99.9": 3796900
+        }
+      },
+      "payload_bytes_per_second": 575929179.4117577
+    },
+    {
+      "language": "typescript",
+      "mode": "async",
+      "size_bytes": 64,
+      "warmup": 64,
+      "iterations": 2000,
+      "trials": [
+        {
+          "elapsed_ns": 590786600,
+          "server": {
+            "pid": 22236,
+            "cpu_ns": 671875000,
+            "peak_rss_bytes": 43024384
+          },
+          "client": {
+            "pid": 5176,
+            "cpu_ns": 609375000,
+            "peak_rss_bytes": 42717184
+          }
+        },
+        {
+          "elapsed_ns": 623573800,
+          "server": {
+            "pid": 15860,
+            "cpu_ns": 656250000,
+            "peak_rss_bytes": 43077632
+          },
+          "client": {
+            "pid": 12572,
+            "cpu_ns": 718750000,
+            "peak_rss_bytes": 42704896
+          }
+        },
+        {
+          "elapsed_ns": 530272800,
+          "server": {
+            "pid": 9880,
+            "cpu_ns": 531250000,
+            "peak_rss_bytes": 43180032
+          },
+          "client": {
+            "pid": 8724,
+            "cpu_ns": 671875000,
+            "peak_rss_bytes": 42659840
+          }
+        },
+        {
+          "elapsed_ns": 445434600,
+          "server": {
+            "pid": 7908,
+            "cpu_ns": 437500000,
+            "peak_rss_bytes": 43446272
+          },
+          "client": {
+            "pid": 22080,
+            "cpu_ns": 453125000,
+            "peak_rss_bytes": 42729472
+          }
+        },
+        {
+          "elapsed_ns": 568656100,
+          "server": {
+            "pid": 20348,
+            "cpu_ns": 640625000,
+            "peak_rss_bytes": 43278336
+          },
+          "client": {
+            "pid": 12300,
+            "cpu_ns": 531250000,
+            "peak_rss_bytes": 42659840
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2868400,
+          "p95": 3339600,
+          "p99": 3339600,
+          "p99.9": 3339600
+        },
+        "close_client": {
+          "count": 5,
+          "median": 330000,
+          "p95": 433000,
+          "p99": 433000,
+          "p99.9": 433000
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 327900,
+          "p95": 348900,
+          "p99": 348900,
+          "p99.9": 348900
+        },
+        "close_server": {
+          "count": 5,
+          "median": 254400,
+          "p95": 448100,
+          "p99": 448100,
+          "p99.9": 448100
+        },
+        "connect": {
+          "count": 5,
+          "median": 2206600,
+          "p95": 2419600,
+          "p99": 2419600,
+          "p99.9": 2419600
+        },
+        "listen": {
+          "count": 5,
+          "median": 2782100,
+          "p95": 3134600,
+          "p99": 3134600,
+          "p99.9": 3134600
+        },
+        "receive": {
+          "count": 10000,
+          "median": 168300.0,
+          "p95": 258000,
+          "p99": 487200,
+          "p99.9": 1173300
+        },
+        "round_trip": {
+          "count": 10000,
+          "median": 256600.0,
+          "p95": 363900,
+          "p99": 666600,
+          "p99.9": 1469300
+        },
+        "send": {
+          "count": 10000,
+          "median": 86600.0,
+          "p95": 121500,
+          "p99": 195500,
+          "p99.9": 723900
+        }
+      },
+      "payload_bytes_per_second": 463982.64066947764
+    },
+    {
+      "language": "typescript",
+      "mode": "async",
+      "size_bytes": 4096,
+      "warmup": 64,
+      "iterations": 2000,
+      "trials": [
+        {
+          "elapsed_ns": 549395100,
+          "server": {
+            "pid": 8308,
+            "cpu_ns": 625000000,
+            "peak_rss_bytes": 44412928
+          },
+          "client": {
+            "pid": 14304,
+            "cpu_ns": 687500000,
+            "peak_rss_bytes": 44261376
+          }
+        },
+        {
+          "elapsed_ns": 513522100,
+          "server": {
+            "pid": 5744,
+            "cpu_ns": 625000000,
+            "peak_rss_bytes": 44425216
+          },
+          "client": {
+            "pid": 21604,
+            "cpu_ns": 609375000,
+            "peak_rss_bytes": 43937792
+          }
+        },
+        {
+          "elapsed_ns": 437661600,
+          "server": {
+            "pid": 3112,
+            "cpu_ns": 437500000,
+            "peak_rss_bytes": 44384256
+          },
+          "client": {
+            "pid": 7388,
+            "cpu_ns": 625000000,
+            "peak_rss_bytes": 44109824
+          }
+        },
+        {
+          "elapsed_ns": 453258900,
+          "server": {
+            "pid": 8480,
+            "cpu_ns": 406250000,
+            "peak_rss_bytes": 44498944
+          },
+          "client": {
+            "pid": 12804,
+            "cpu_ns": 546875000,
+            "peak_rss_bytes": 44105728
+          }
+        },
+        {
+          "elapsed_ns": 385260900,
+          "server": {
+            "pid": 13260,
+            "cpu_ns": 531250000,
+            "peak_rss_bytes": 44929024
+          },
+          "client": {
+            "pid": 8344,
+            "cpu_ns": 484375000,
+            "peak_rss_bytes": 44531712
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2564200,
+          "p95": 2821200,
+          "p99": 2821200,
+          "p99.9": 2821200
+        },
+        "close_client": {
+          "count": 5,
+          "median": 300200,
+          "p95": 441500,
+          "p99": 441500,
+          "p99.9": 441500
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 295900,
+          "p95": 339800,
+          "p99": 339800,
+          "p99.9": 339800
+        },
+        "close_server": {
+          "count": 5,
+          "median": 650600,
+          "p95": 709500,
+          "p99": 709500,
+          "p99.9": 709500
+        },
+        "connect": {
+          "count": 5,
+          "median": 1943600,
+          "p95": 3767000,
+          "p99": 3767000,
+          "p99.9": 3767000
+        },
+        "listen": {
+          "count": 5,
+          "median": 2651100,
+          "p95": 3268200,
+          "p99": 3268200,
+          "p99.9": 3268200
+        },
+        "receive": {
+          "count": 10000,
+          "median": 131700.0,
+          "p95": 231500,
+          "p99": 335000,
+          "p99.9": 988100
+        },
+        "round_trip": {
+          "count": 10000,
+          "median": 205950.0,
+          "p95": 333000,
+          "p99": 470800,
+          "p99.9": 1191000
+        },
+        "send": {
+          "count": 10000,
+          "median": 71200.0,
+          "p95": 116200,
+          "p99": 164800,
+          "p99.9": 527900
+        }
+      },
+      "payload_bytes_per_second": 35022037.976509415
+    },
+    {
+      "language": "typescript",
+      "mode": "async",
+      "size_bytes": 65536,
+      "warmup": 64,
+      "iterations": 512,
+      "trials": [
+        {
+          "elapsed_ns": 336946100,
+          "server": {
+            "pid": 15580,
+            "cpu_ns": 328125000,
+            "peak_rss_bytes": 84766720
+          },
+          "client": {
+            "pid": 15768,
+            "cpu_ns": 281250000,
+            "peak_rss_bytes": 81772544
+          }
+        },
+        {
+          "elapsed_ns": 361835000,
+          "server": {
+            "pid": 17264,
+            "cpu_ns": 234375000,
+            "peak_rss_bytes": 84733952
+          },
+          "client": {
+            "pid": 20672,
+            "cpu_ns": 296875000,
+            "peak_rss_bytes": 81670144
+          }
+        },
+        {
+          "elapsed_ns": 395600700,
+          "server": {
+            "pid": 21292,
+            "cpu_ns": 218750000,
+            "peak_rss_bytes": 84672512
+          },
+          "client": {
+            "pid": 20564,
+            "cpu_ns": 421875000,
+            "peak_rss_bytes": 81608704
+          }
+        },
+        {
+          "elapsed_ns": 336891100,
+          "server": {
+            "pid": 20376,
+            "cpu_ns": 312500000,
+            "peak_rss_bytes": 84709376
+          },
+          "client": {
+            "pid": 19088,
+            "cpu_ns": 265625000,
+            "peak_rss_bytes": 81580032
+          }
+        },
+        {
+          "elapsed_ns": 362456600,
+          "server": {
+            "pid": 16264,
+            "cpu_ns": 390625000,
+            "peak_rss_bytes": 84877312
+          },
+          "client": {
+            "pid": 22164,
+            "cpu_ns": 281250000,
+            "peak_rss_bytes": 81375232
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2114200,
+          "p95": 2890900,
+          "p99": 2890900,
+          "p99.9": 2890900
+        },
+        "close_client": {
+          "count": 5,
+          "median": 293900,
+          "p95": 431500,
+          "p99": 431500,
+          "p99.9": 431500
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 289600,
+          "p95": 1405300,
+          "p99": 1405300,
+          "p99.9": 1405300
+        },
+        "close_server": {
+          "count": 5,
+          "median": 213500,
+          "p95": 723700,
+          "p99": 723700,
+          "p99.9": 723700
+        },
+        "connect": {
+          "count": 5,
+          "median": 1906500,
+          "p95": 2071900,
+          "p99": 2071900,
+          "p99.9": 2071900
+        },
+        "listen": {
+          "count": 5,
+          "median": 2862300,
+          "p95": 3283400,
+          "p99": 3283400,
+          "p99.9": 3283400
+        },
+        "receive": {
+          "count": 2560,
+          "median": 485950.0,
+          "p95": 779800,
+          "p99": 1579300,
+          "p99.9": 6309600
+        },
+        "round_trip": {
+          "count": 2560,
+          "median": 607700.0,
+          "p95": 954900,
+          "p99": 1886900,
+          "p99.9": 6953400
+        },
+        "send": {
+          "count": 2560,
+          "median": 118400.0,
+          "p95": 181600,
+          "p99": 250600,
+          "p99.9": 5491700
+        }
+      },
+      "payload_bytes_per_second": 187065173.427766
+    },
+    {
+      "language": "typescript",
+      "mode": "async",
+      "size_bytes": 131072,
+      "warmup": 64,
+      "iterations": 256,
+      "trials": [
+        {
+          "elapsed_ns": 204872200,
+          "server": {
+            "pid": 7716,
+            "cpu_ns": 140625000,
+            "peak_rss_bytes": 90476544
+          },
+          "client": {
+            "pid": 4664,
+            "cpu_ns": 328125000,
+            "peak_rss_bytes": 88014848
+          }
+        },
+        {
+          "elapsed_ns": 226478600,
+          "server": {
+            "pid": 5340,
+            "cpu_ns": 250000000,
+            "peak_rss_bytes": 90435584
+          },
+          "client": {
+            "pid": 16868,
+            "cpu_ns": 265625000,
+            "peak_rss_bytes": 88244224
+          }
+        },
+        {
+          "elapsed_ns": 251783900,
+          "server": {
+            "pid": 7844,
+            "cpu_ns": 203125000,
+            "peak_rss_bytes": 90632192
+          },
+          "client": {
+            "pid": 9268,
+            "cpu_ns": 234375000,
+            "peak_rss_bytes": 87957504
+          }
+        },
+        {
+          "elapsed_ns": 319037700,
+          "server": {
+            "pid": 14508,
+            "cpu_ns": 281250000,
+            "peak_rss_bytes": 90353664
+          },
+          "client": {
+            "pid": 18928,
+            "cpu_ns": 187500000,
+            "peak_rss_bytes": 88121344
+          }
+        },
+        {
+          "elapsed_ns": 293108200,
+          "server": {
+            "pid": 17960,
+            "cpu_ns": 328125000,
+            "peak_rss_bytes": 90505216
+          },
+          "client": {
+            "pid": 13056,
+            "cpu_ns": 265625000,
+            "peak_rss_bytes": 88215552
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 3005800,
+          "p95": 3291900,
+          "p99": 3291900,
+          "p99.9": 3291900
+        },
+        "close_client": {
+          "count": 5,
+          "median": 266500,
+          "p95": 316400,
+          "p99": 316400,
+          "p99.9": 316400
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 316800,
+          "p95": 1166200,
+          "p99": 1166200,
+          "p99.9": 1166200
+        },
+        "close_server": {
+          "count": 5,
+          "median": 510000,
+          "p95": 648200,
+          "p99": 648200,
+          "p99.9": 648200
+        },
+        "connect": {
+          "count": 5,
+          "median": 1981400,
+          "p95": 2057500,
+          "p99": 2057500,
+          "p99.9": 2057500
+        },
+        "listen": {
+          "count": 5,
+          "median": 2925400,
+          "p95": 3183200,
+          "p99": 3183200,
+          "p99.9": 3183200
+        },
+        "receive": {
+          "count": 1280,
+          "median": 647200.0,
+          "p95": 1056900,
+          "p99": 3284400,
+          "p99.9": 9186400
+        },
+        "round_trip": {
+          "count": 1280,
+          "median": 856000.0,
+          "p95": 1358100,
+          "p99": 4916800,
+          "p99.9": 9887300
+        },
+        "send": {
+          "count": 1280,
+          "median": 200650.0,
+          "p95": 311500,
+          "p99": 876100,
+          "p99.9": 6525300
+        }
+      },
+      "payload_bytes_per_second": 259051451.86301717
+    },
+    {
+      "language": "typescript",
+      "mode": "async",
+      "size_bytes": 1048576,
+      "warmup": 50,
+      "iterations": 200,
+      "trials": [
+        {
+          "elapsed_ns": 1183871800,
+          "server": {
+            "pid": 15344,
+            "cpu_ns": 1281250000,
+            "peak_rss_bytes": 118595584
+          },
+          "client": {
+            "pid": 17788,
+            "cpu_ns": 1187500000,
+            "peak_rss_bytes": 118136832
+          }
+        },
+        {
+          "elapsed_ns": 1112666300,
+          "server": {
+            "pid": 20192,
+            "cpu_ns": 1437500000,
+            "peak_rss_bytes": 118636544
+          },
+          "client": {
+            "pid": 5544,
+            "cpu_ns": 1015625000,
+            "peak_rss_bytes": 118919168
+          }
+        },
+        {
+          "elapsed_ns": 1078634300,
+          "server": {
+            "pid": 11548,
+            "cpu_ns": 1171875000,
+            "peak_rss_bytes": 118636544
+          },
+          "client": {
+            "pid": 2924,
+            "cpu_ns": 1171875000,
+            "peak_rss_bytes": 118108160
+          }
+        },
+        {
+          "elapsed_ns": 1104334200,
+          "server": {
+            "pid": 7352,
+            "cpu_ns": 1046875000,
+            "peak_rss_bytes": 118468608
+          },
+          "client": {
+            "pid": 16972,
+            "cpu_ns": 1343750000,
+            "peak_rss_bytes": 117972992
+          }
+        },
+        {
+          "elapsed_ns": 1082853100,
+          "server": {
+            "pid": 16708,
+            "cpu_ns": 1093750000,
+            "peak_rss_bytes": 118456320
+          },
+          "client": {
+            "pid": 21808,
+            "cpu_ns": 1078125000,
+            "peak_rss_bytes": 118185984
+          }
+        }
+      ],
+      "latency_ns": {
+        "accept": {
+          "count": 5,
+          "median": 2659100,
+          "p95": 3480600,
+          "p99": 3480600,
+          "p99.9": 3480600
+        },
+        "close_client": {
+          "count": 5,
+          "median": 1176300,
+          "p95": 1507700,
+          "p99": 1507700,
+          "p99.9": 1507700
+        },
+        "close_peer": {
+          "count": 5,
+          "median": 1186600,
+          "p95": 1426700,
+          "p99": 1426700,
+          "p99.9": 1426700
+        },
+        "close_server": {
+          "count": 5,
+          "median": 292600,
+          "p95": 956800,
+          "p99": 956800,
+          "p99.9": 956800
+        },
+        "connect": {
+          "count": 5,
+          "median": 1911700,
+          "p95": 2212500,
+          "p99": 2212500,
+          "p99.9": 2212500
+        },
+        "listen": {
+          "count": 5,
+          "median": 2560700,
+          "p95": 2910400,
+          "p99": 2910400,
+          "p99.9": 2910400
+        },
+        "receive": {
+          "count": 1000,
+          "median": 2894500.0,
+          "p95": 3975300,
+          "p99": 9533200,
+          "p99.9": 13678200
+        },
+        "round_trip": {
+          "count": 1000,
+          "median": 4959500.0,
+          "p95": 7076900,
+          "p99": 15622300,
+          "p99.9": 24119200
+        },
+        "send": {
+          "count": 1000,
+          "median": 2050300.0,
+          "p95": 3023900,
+          "p99": 8649900,
+          "p99.9": 13649600
+        }
+      },
+      "payload_bytes_per_second": 377025599.4052308
+    }
+  ]
+}

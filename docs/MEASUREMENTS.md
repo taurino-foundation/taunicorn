@@ -1,6 +1,30 @@
 # Windows named-pipe measurements · 2.0.0
 
-The [machine-readable results](measurements/windows-x64.json) cover **198,720 validated round trips** in 40 configurations, with 200 fresh process pairs. Started 2027-01-01 at 14:36:56 UTC on Windows 11 build 26300, AMD64 family 23 model 96, eight logical CPUs. Toolchain: rustc 1.101.0, CPython 3.14.7, Node.js 24.22.3 and TypeScript 7.1.2. The local working tree had no CI revision (`revision: null`). The release-mode build was measured before the handover commit. This is not a measurement of signed packages.
+Each full run below covers **198,720 validated round trips** in 40 configurations with 200 fresh process pairs. Both used Windows 11 build 26300, AMD64 family 23 model 96, eight logical CPUs, rustc 1.101.0, Node.js 24.22.3 and TypeScript 7.1.2. Neither run used signed distributions. The Python versions and code revisions differ; do not combine the two series or attribute changes to a single cause.
+
+## Post-review run · 17:38:26 UTC
+
+The [post-review data](measurements/windows-x64-ecab4d2.json) was collected on 2027-01-01 using CPython 3.15.3, the wheel built from the sdist and a rebuilt Node add-on. The controller recorded the local verification commit `1b5052cfae9b33b18212ec6d778cd7e42eeb821a` via `GITHUB_SHA` (source tree `ecab4d23936ca5770da0d6b905b199f25bf793ab`). This was not a hosted job. The brief smoke test is excluded.
+
+| Client and server | Mode | Median (µs) | p95 (µs) | p99 (µs) | p99.9 (µs) | MiB/s at 1 MiB | CPU ms per pair | Peak MiB per process |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| rust | sync | 53.80 | 93.30 | 114.30 | 177.10 | 653.42 | 1250.00 | 8.80 |
+| rust | async | 33.40 | 53.40 | 76.40 | 135.40 | 620.36 | 1062.50 | 8.30 |
+| python | sync | 99.00 | 130.20 | 180.40 | 648.90 | 492.25 | 1859.38 | 29.42 |
+| python | async | 758.80 | 914.90 | 1048.10 | 1854.90 | 131.36 | 5312.50 | 29.91 |
+| javascript | sync | 79.20 | 146.00 | 197.10 | 812.90 | 496.94 | 1765.62 | 316.66 |
+| javascript | async | 250.05 | 371.90 | 817.80 | 2508.70 | 343.05 | 2375.00 | 113.36 |
+| typescript | sync | 84.90 | 156.30 | 219.90 | 927.10 | 549.25 | 1609.38 | 317.75 |
+| typescript | async | 256.60 | 363.90 | 666.60 | 1469.30 | 359.56 | 2390.62 | 113.41 |
+
+Latency is for a 64-byte echo. Goodput, CPU and peak memory are for 1 MiB. The same-process Node preview was separate: 1,000 one-byte echoes, median 43.5 µs, p95 96.1 µs, p99 196.5 µs.
+
+- Original Windows output SHA-256: `2777433ea6499fe0b677b9dfb092c5d321ea3b0e2a9bb2bddc810c09075be7cf`.
+- Checked-in JSON SHA-256 after LF normalization only: `cda528736e11250609e070bc9f9ef8196ec51cf2f995bbf13eb0682be40d2168`.
+
+## Earlier run · 14:36:56 UTC
+
+These [earlier measurements](measurements/windows-x64.json) were taken on 2027-01-01 with CPython 3.14.7 before the final Windows lifecycle changes. The local working tree had no CI revision (`revision: null`). The engineering report describes this run.
 
 ## Two different workloads
 
