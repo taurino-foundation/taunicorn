@@ -5,6 +5,8 @@ import re
 import unittest
 from pathlib import Path
 
+import tomllib
+
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / '.github/workflows'
 
@@ -44,8 +46,6 @@ class Workflows(unittest.TestCase):
     def test_public_package_and_rust_import_names(self):
         import subprocess
 
-        import tomllib
-
         meta = json.loads(subprocess.check_output(
             ['cargo', 'metadata', '--locked', '--offline', '--no-deps', '--format-version', '1'], cwd=ROOT,
         ))
@@ -56,6 +56,22 @@ class Workflows(unittest.TestCase):
         self.assertEqual(npm['name'], 'taunicorn')
         self.assertEqual(npm['publishConfig'], {'registry': 'https://registry.npmjs.org/', 'access': 'public'})
         self.assertEqual(tomllib.loads((ROOT / 'pyproject.toml').read_text('utf-8'))['project']['name'], 'taunicorn')
+
+    def test_freebsd_bootstraps_the_locked_wheel_backend(self):
+        build = tomllib.loads((ROOT / 'pyproject.toml').read_text('utf-8'))['build-system']
+        lock = tomllib.loads((ROOT / 'uv.lock').read_text('utf-8'))
+        backend, = [pkg for pkg in lock['package'] if pkg['name'] == build['build-backend']]
+        version = backend['version']
+        self.assertIn(f'maturin=={version}', build['requires'])
+        job = (WF / 'ci.yml').read_text('utf-8').split('\n  freebsd:', 1)[1]
+        source = backend['sdist']
+        pinned = source['url'] + '#' + source['hash'].replace(':', '=')
+        self.assertTrue(pinned in job, 'FreeBSD must install the hash-pinned sdist from uv.lock')
+        self.assertIn('--features sbom', job)
+        self.assertIn(f"'maturin {version}'", job)
+        self.assertNotIn('target/tools/bin:$PATH', job, 'The pip-less tool venv must not shadow system Python')
+        self.assertIn('--python target/tools wheel --no-build-isolation', job)
+        self.assertIn('target/env/bin/python -I tests/contract.py target/consumer target/peer', job)
 
     def test_documented_contract(self):
         docs = (ROOT / 'docs/API.md').read_text('utf-8')

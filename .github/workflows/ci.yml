@@ -200,7 +200,7 @@ jobs:
         with:
           release: '14.4'
           copyback: 'false'
-          prepare: pkg install -y python311 python312 py312-pip py312-maturin node24 npm-node24 ca_root_nss
+          prepare: pkg install -y python311 python312 py312-pip node24 npm-node24 ca_root_nss
           run: |
             set -eu
             umask 077
@@ -227,10 +227,18 @@ jobs:
             npm install --prefix target/consumer --offline --ignore-scripts --no-audit --no-fund target/dist/*.tgz
             cp tests/contract.cjs tests/contract.json tests/peer.mjs tests/installed.mjs target/consumer/
             node target/consumer/installed.mjs
-            export PYO3_PYTHON=python3.12
-            test "$(maturin --version)" = 'maturin 1.17.3'
-            maturin sdist --out target/dist
-            python3.12 -I -m pip wheel --no-build-isolation --no-index --no-deps --wheel-dir target/raw target/dist/*.tar.gz
+            # The FreeBSD package can lag pyproject.toml. Build the locked sdist
+            # with CycloneDX enabled in a tool venv, not the consumer venv.
+            python3.12 -I -m venv --without-pip target/tools
+            MATURIN_NO_INSTALL_RUST=1 MATURIN_SETUP_ARGS='--no-default-features --features sbom' \
+              python3.12 -I -m pip --python target/tools install --no-deps --no-cache-dir \
+              'https://files.pythonhosted.org/packages/98/53/4427f05786a3c7bc83b7bad8ee4ddad0895cd10eb048908673b61318cd24/maturin-1.17.3.tar.gz#sha256=0c3eb43b2bdabbb9b2038730b7c0a6ceb1f476c396a9321aa96efa5e41067669'
+            # Keep system python3.12 on PATH: both venvs are pip-less.
+            export PYO3_PYTHON="$PWD/target/tools/bin/python"
+            target/tools/bin/maturin --version
+            test "$(target/tools/bin/maturin --version)" = 'maturin 1.17.3'
+            target/tools/bin/maturin sdist --out target/dist
+            python3.12 -I -m pip --python target/tools wheel --no-build-isolation --no-index --no-deps --wheel-dir target/raw target/dist/*.tar.gz
             python3.12 -I scripts/wheel_paths.py target/raw/*.whl target/dist
             python3.12 -I -m venv --without-pip target/env
             python3.12 -I -m pip --python target/env install --no-index --no-deps target/dist/*.whl
