@@ -107,8 +107,8 @@ jobs:
           # Own package scope prevents Node self-resolution to the checkout.
           printf '%s\n' '{"name":"taunicorn-consumer","private":true}' > target/consumer/package.json
           npm install --prefix target/consumer --offline --ignore-scripts --no-audit --no-fund target/check/dist/*.tgz
-          cp tests/contract.cjs tests/contract.json tests/peer.mjs target/consumer/
-          (cd target/consumer && node -e "require('node:assert/strict').equal(require.resolve('taunicorn/package.json'), require('node:path').resolve('node_modules/taunicorn/package.json'))")
+          cp tests/contract.cjs tests/contract.json tests/peer.mjs tests/installed.mjs target/consumer/
+          node target/consumer/installed.mjs
           cp tests/typescript/index.ts target/consumer/index.mts
           cp tests/typescript/commonjs.cts target/consumer/
           yarn tsc --ignoreConfig --strict --noEmit --target es2023 --module nodenext --types node target/consumer/index.mts target/consumer/commonjs.cts
@@ -200,7 +200,7 @@ jobs:
         with:
           release: '14.4'
           copyback: 'false'
-          prepare: pkg install -y python311 node24 ca_root_nss
+          prepare: pkg install -y python311 python312 py312-pip py312-maturin node24 npm-node24 ca_root_nss
           run: |
             set -eu
             umask 077
@@ -220,3 +220,19 @@ jobs:
             cp target/release/lib_taunicorn.so target/ffi/_taunicorn.so
             cp bindings/python/*.py target/ffi/taunicorn/
             PYTHONPATH="$PWD/target/ffi" python3.11 tests/contract.py tests target/peer
+            # Keep the 3.11 source smoke test above; qualify installed archives separately.
+            mkdir target/dist target/raw target/consumer
+            npm pack --ignore-scripts --pack-destination target/dist
+            printf '%s\n' '{"name":"taunicorn-consumer","private":true}' > target/consumer/package.json
+            npm install --prefix target/consumer --offline --ignore-scripts --no-audit --no-fund target/dist/*.tgz
+            cp tests/contract.cjs tests/contract.json tests/peer.mjs tests/installed.mjs target/consumer/
+            node target/consumer/installed.mjs
+            export PYO3_PYTHON=python3.12
+            test "$(maturin --version)" = 'maturin 1.17.3'
+            maturin sdist --out target/dist
+            python3.12 -I -m pip wheel --no-build-isolation --no-index --no-deps --wheel-dir target/raw target/dist/*.tar.gz
+            python3.12 -I scripts/wheel_paths.py target/raw/*.whl target/dist
+            python3.12 -I -m venv --without-pip target/env
+            python3.12 -I -m pip --python target/env install --no-index --no-deps target/dist/*.whl
+            target/env/bin/python -I tests/abi_smoke.py
+            target/env/bin/python -I tests/contract.py target/consumer target/peer
