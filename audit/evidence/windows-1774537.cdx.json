@@ -1,0 +1,680 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+        }
+      ],
+      "name": "anyhow",
+      "type": "library",
+      "version": "1.0.105"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3b5a669bcc736fea33ebf6dd91582933f8a3a409fec6b08e0a36d401736a86a6"
+        }
+      ],
+      "name": "bitflags",
+      "type": "library",
+      "version": "2.13.3"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
+        }
+      ],
+      "name": "bytes",
+      "type": "library",
+      "version": "1.12.2"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+        }
+      ],
+      "name": "cfg-if",
+      "type": "library",
+      "version": "1.0.5"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1af709f1f33454bf52eadfc8c78b3b9ef9cb26fb54d16dc9cd9a7299f899fd1b"
+        }
+      ],
+      "name": "convert_case",
+      "type": "library",
+      "version": "0.12.0"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "634fddd2efdd9320b175eef51a91fa8c787e76f8f848024daf372cf4fd286392"
+        }
+      ],
+      "name": "ctor",
+      "type": "library",
+      "version": "1.0.15"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c2db04e74f0a9a93103b50e90b96024c9b2bdca8bce6a632ec71b88736d3d359"
+        }
+      ],
+      "name": "doctest-file",
+      "type": "library",
+      "version": "1.1.1"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9a31d2a3fbaaeb2af2368bbdd904aa8e812d3c04a1ee10d3171f52d556e5d0a3"
+        }
+      ],
+      "name": "futures",
+      "type": "library",
+      "version": "0.3.34"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b1f9e3d69d39e4862ffed03ed071a76f9a13ba1d9109d355b0f0aa6b15e393c4"
+        }
+      ],
+      "name": "futures-channel",
+      "type": "library",
+      "version": "0.3.34"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e"
+        }
+      ],
+      "name": "futures-core",
+      "type": "library",
+      "version": "0.3.34"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "031b47cf1a3c6cc8bc2fc76cd437f521619387907d469316e7c0bc278f1f5432"
+        }
+      ],
+      "name": "futures-executor",
+      "type": "library",
+      "version": "0.3.34"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "53c0fa8157de1303bfffdaa1cc2a673bfffb60102f76b0ef4441659124373fed"
+        }
+      ],
+      "name": "futures-io",
+      "type": "library",
+      "version": "0.3.34"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9fb9654ba8355388abeb8dcb4fc62f511300867002afc858860463bdd9fe0c44"
+        }
+      ],
+      "name": "futures-macro",
+      "type": "library",
+      "version": "0.3.34"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1944426bf7d03f1d14f708785e4b33efd750b36d48a157b836b3efc15ede8e1d"
+        }
+      ],
+      "name": "futures-sink",
+      "type": "library",
+      "version": "0.3.34"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cd417de3d1d015fc3bfd2b1ea46dfc7bab72ef86f1cc7cc9c78e728b34a6d1fd"
+        }
+      ],
+      "name": "futures-task",
+      "type": "library",
+      "version": "0.3.34"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0d50a92467f8ba5dd6e3ee5d4bd04d73ab2e4e1c44474a0674821dfce14b79bc"
+        }
+      ],
+      "name": "futures-util",
+      "type": "library",
+      "version": "0.3.34"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
+        }
+      ],
+      "name": "heck",
+      "type": "library",
+      "version": "0.5.0"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3224ab05fe77e9d2dc7bb73963d0f6fdcac2df6cbc2f40d4fae55920193a7e3b"
+        }
+      ],
+      "name": "interprocess",
+      "type": "library",
+      "version": "2.4.11"
+    },
+    {
+      "name": "javascript",
+      "type": "library",
+      "version": "2.0.0"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
+        }
+      ],
+      "name": "libc",
+      "type": "library",
+      "version": "0.2.192"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a1832accd5a4ca2795ace4d05d15c4039be15b62d3b950eff99746a990e3cc10"
+        }
+      ],
+      "name": "libloading",
+      "type": "library",
+      "version": "0.9.1"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "91d3c7928816ab9ebef4682f0ade7e64c74f0ecd50428cef4eeaa5aa62155307"
+        }
+      ],
+      "name": "link-section",
+      "type": "library",
+      "version": "0.19.5"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
+        }
+      ],
+      "name": "memchr",
+      "type": "library",
+      "version": "2.8.4"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2cdc282e00476816b4c0672d24e3cbf09caf9fef4916d8910fd9ffcefaebdc0b"
+        }
+      ],
+      "name": "mio",
+      "type": "library",
+      "version": "1.2.6"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "375610d07c1152da6cb7c174ff8b472da3b0d0704f241ec7b5b249fc33574b92"
+        }
+      ],
+      "name": "napi",
+      "type": "library",
+      "version": "3.18.0"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d4a94ab2e0453ba72a1b372760a03b5d39f4b618f55b3e1be1462e9b624adba8"
+        }
+      ],
+      "name": "napi-build",
+      "type": "library",
+      "version": "2.8.0"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "466a9ca9b2cda48ad5382a9fcef2d195e6653a0e3b9868b5e09c385020f33035"
+        }
+      ],
+      "name": "napi-derive",
+      "type": "library",
+      "version": "3.9.0"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d5cb00f40ad6d2064ce1c7ea998b17ca082012f2cd7b651f5f187da709516bfb"
+        }
+      ],
+      "name": "napi-derive-backend",
+      "type": "library",
+      "version": "9.0.0"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d153beb7d5c973f4b9395be8a83054a28968b61188f1dd1a2cc2321af22daea2"
+        }
+      ],
+      "name": "napi-sys",
+      "type": "library",
+      "version": "3.4.1"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2bf50223579dc7cdcfb3bfcacf7069ff68243f8c363f62ffa99cf000a6b9c451"
+        }
+      ],
+      "name": "nohash-hasher",
+      "type": "library",
+      "version": "0.2.0"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
+        }
+      ],
+      "name": "once_cell",
+      "type": "library",
+      "version": "1.21.4"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
+        }
+      ],
+      "name": "pin-project-lite",
+      "type": "library",
+      "version": "0.2.19"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "05c8b63e8d9609db387f0324918f81d68fe27748f084ef092fb35954d0539a85"
+        }
+      ],
+      "name": "portable-atomic",
+      "type": "library",
+      "version": "1.15.0"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229"
+        }
+      ],
+      "name": "proc-macro2",
+      "type": "library",
+      "version": "1.0.113"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "700d18fa267b73b9b521fd7e13580e2f446916f176cacee1ab63fcc8191f1655"
+        }
+      ],
+      "name": "pyo3",
+      "type": "library",
+      "version": "0.29.3"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b3ef68daa7316a3fac65e5e18b2203f010346de1c1c53456811a2624673ab046"
+        }
+      ],
+      "name": "pyo3-async-runtimes",
+      "type": "library",
+      "version": "0.29.0"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7b3fc0c4d08f6bb10e71fe39dfb9e2f59c6eb6854e22ec8092f50c69a4499adb"
+        }
+      ],
+      "name": "pyo3-build-config",
+      "type": "library",
+      "version": "0.29.3"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dfc0b8e19df29aad7086cf977bb0c2a2f143e30567eb113e9cf72b62ca698330"
+        }
+      ],
+      "name": "pyo3-ffi",
+      "type": "library",
+      "version": "0.29.3"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6100e8a4b5eba53afaa5ed078364851a0b2499c553a44c31026b929049b49dc6"
+        }
+      ],
+      "name": "pyo3-macros",
+      "type": "library",
+      "version": "0.29.3"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6143877a16e82b5a727b7127ff4cd86858a24a28d745d72f43e6f227c7b1bdb3"
+        }
+      ],
+      "name": "pyo3-macros-backend",
+      "type": "library",
+      "version": "0.29.3"
+    },
+    {
+      "name": "python",
+      "type": "library",
+      "version": "2.0.0"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
+        }
+      ],
+      "name": "quote",
+      "type": "library",
+      "version": "1.0.47"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d3edd4d5d42c92f0a659926464d4cce56b562761267ecf0f469d85b7de384175"
+        }
+      ],
+      "name": "recvmsg",
+      "type": "library",
+      "version": "1.0.0"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2af34bff64b5830c0d8e220b4e63492bc310b6abc7a97cd7dd4e28899b98ffbf"
+        }
+      ],
+      "name": "rustc-hash",
+      "type": "library",
+      "version": "2.1.5"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
+        }
+      ],
+      "name": "semver",
+      "type": "library",
+      "version": "1.0.28"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
+        }
+      ],
+      "name": "slab",
+      "type": "library",
+      "version": "0.4.12"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6c82ecb6d3ec0fdcb95f7888314ae961077031c05fb6977ed0f27dab5433f17b"
+        }
+      ],
+      "name": "socket2",
+      "type": "library",
+      "version": "0.6.7"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297"
+        }
+      ],
+      "name": "syn",
+      "type": "library",
+      "version": "2.0.119"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5"
+        }
+      ],
+      "name": "syn",
+      "type": "library",
+      "version": "3.0.12"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
+        }
+      ],
+      "name": "target-lexicon",
+      "type": "library",
+      "version": "0.13.6"
+    },
+    {
+      "name": "taunicorn",
+      "type": "library",
+      "version": "2.0.0"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a24fcb985fb3225094813ef0a31bf46ac93c9cae3c875f0930cf111b55c347ec"
+        }
+      ],
+      "name": "tokio",
+      "type": "library",
+      "version": "1.55.1"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "78773a2a397f451582ce068015985c33193cf6dea8b74d2a639fe457b2f07b0e"
+        }
+      ],
+      "name": "tokio-macros",
+      "type": "library",
+      "version": "2.7.2"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e464cf451ba96ebfc6f9b6542f17ee8b8956e33f1e40d9690624e59d7a7f8a4b"
+        }
+      ],
+      "name": "tokio-util",
+      "type": "library",
+      "version": "0.7.20"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+        }
+      ],
+      "name": "unicode-ident",
+      "type": "library",
+      "version": "1.0.27"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8d309bcbf7a8c8c9b320728bfe9b8c49c0f177e26fd5bff47528db4cb7df8ddc"
+        }
+      ],
+      "name": "unicode-segmentation",
+      "type": "library",
+      "version": "1.14.0"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b"
+        }
+      ],
+      "name": "wasi",
+      "type": "library",
+      "version": "0.11.1+wasi-snapshot-preview1"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "72069c3113ab32ab29e5584db3c6ec55d416895e60715417b5b883a357c3e471"
+        }
+      ],
+      "name": "widestring",
+      "type": "library",
+      "version": "1.2.1"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f4e57b2aae53a240c62b65069a63eaf8d5fa747f5d0d8e670c5210a98847bce4"
+        }
+      ],
+      "name": "windows-link",
+      "type": "library",
+      "version": "0.101.0"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
+        }
+      ],
+      "name": "windows-link",
+      "type": "library",
+      "version": "0.2.1"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc"
+        }
+      ],
+      "name": "windows-sys",
+      "type": "library",
+      "version": "0.61.2"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "34f5c1862cb96fdfbbd4f9ac6e918aacd0b0f91d490540bfb51a370b24d315d0"
+        }
+      ],
+      "name": "_taunicorn.pyd",
+      "type": "file"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "94a4cb9586300493dae06d96def9e9300fbf322c6e90b6b8d25f786c041f8a1d"
+        }
+      ],
+      "name": "taunicorn.win32-x64-msvc.node",
+      "type": "file"
+    }
+  ],
+  "specVersion": "1.5",
+  "version": 1
+}

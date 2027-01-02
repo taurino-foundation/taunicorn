@@ -1,15 +1,34 @@
 # Developer handover · Taunicorn 2.0.0
 
-**Status: local source candidate; distribution is blocked.** The migration branch `migration/taunicorn-2.0.0` is based on `c78ae3f651dc3fe736530cc261fcf05926c10e54`. Use `git log --oneline c78ae3f..HEAD` for the actual migration commits. The previous history remains available. The [generator and backup inventory](docs/GENERATORS.md) records the inputs. The funding file, three issue-template files, Dependabot configuration and logo are preserved unchanged from that base.
+**Status: 2.0.0 source candidate, not approved for distribution.** Use `release/taunicorn-2.0.0-acceptance` in `taurino-foundation/taunicorn`. The historical migration branch was `migration/taunicorn-2.0.0`, based on `c78ae3f651dc3fe736530cc261fcf05926c10e54`. Inspect `git log --oneline c78ae3f..HEAD`. The funding file, three issue-template files, Dependabot configuration and logo are unchanged from that base. The [backup inventory](docs/GENERATORS.md) records original inputs. See [current status](PROJECT_STATUS.md), [hosted checks](COMPATIBILITY.md) and [audit evidence](SECURITY_AUDIT.md) before relying on the historical results below.
+
+```sh
+git clone --branch release/taunicorn-2.0.0-acceptance https://github.com/taurino-foundation/taunicorn.git taunicorn-review
+cd taunicorn-review
+git status --short --branch
+git rev-parse HEAD
+git diff --exit-code c78ae3f -- .github/FUNDING.yml .github/ISSUE_TEMPLATE .github/dependabot.yml docs/images/logo.png
+python -I scripts/release.py candidate
+```
+
+The npm name and both import forms use `taunicorn` only. The GitHub owner is not a package scope. The consumer must resolve the installed tarball, not a local self-import. Do not treat `npm whoami` as package authority or an anonymous 404 as a reservation.
 
 ## Where to start
 
-1. Check `git status --short --branch` and `git rev-parse HEAD`. Clone the supplied Git bundle for a source revision, not the working directory. Do not copy caches, `.venv`, `node_modules`, `target` or native extensions from another build.
+1. Check `git status --short --branch` and `git rev-parse HEAD`. Use a fresh clone of the exact revision or the corresponding verified Git bundle. Do not copy caches, `.venv`, `node_modules`, `target` or native extensions from another build.
 2. Follow [development](DEVELOPMENT.md) in a clean checkout, then [install the test archives](docs/ARTIFACTS.md). Use [compatibility](COMPATIBILITY.md) for tool versions and [troubleshooting](TROUBLESHOOTING.md) for environment failures. Set `XDG_RUNTIME_DIR` and `umask 077` on Unix. An ordinary local build needs no tokens, publishing environment or private paths. `GITHUB_SHA` is optional measurement metadata. The FreeBSD job selects its interpreter with `PYO3_PYTHON`.
 3. Review the [architecture](docs/ARCHITECTURE.md), [trust boundary](THREAT_MODEL.md), [API](docs/API.md) and [examples](docs/EXAMPLES.md). The common contract covers two types, fourteen operations and seven error codes. Keep all language projections synchronized. This is a byte stream, not a message protocol. No user-space encryption or shared-memory transport is provided.
 4. Check `python -I scripts/release.py candidate`. The consumed notes and hashes are in `.changes/archive/2.0.0/`. Future releases must go through [the Covector adapter](RELEASING.md). The next patch preview is disposable, not the project version.
 
-## Evidence and limits
+## Acceptance evidence · 2027-01-02
+
+Use the [acceptance report](audit/reports/FINAL_PROJECT_ACCEPTANCE.md) to match each result to a revision, runner and archive. The installed Windows consumer test used a new CPython 3.14.9 environment, a new Node consumer with an empty cache and a release-mode Rust peer built against the unpacked crate, not the workspace.
+
+Run `gh run view 53260547256 --json headSha,conclusion,jobs` to verify the seven successful jobs at `28d567a0e6749c1a34644bd576cc77f24ad7d24a`. Inspect `gh run view 53260547256 --job 164938330891 --log` for the FreeBSD guest's installed CPython 3.12 wheel and IPC checks. The first six-target pass, `53237887443`, covered staged extensions only on FreeBSD. For each later commit, use `gh run list --commit "$(git rev-parse HEAD)"` and inspect actual steps. Native CI success is not a strict release check. The [Windows inventory](audit/evidence/windows-1774537.json) and [SBOM](audit/evidence/windows-1774537.cdx.json) are earlier, unsigned snapshots, not hashes for later checkouts.
+
+The earlier WSL timeout was in the ten-second wait for a Node listener, before the client exchange. Repeats with an absolute isolated interpreter, `-I -W error`, the same deadline and a private runtime directory passed three contract runs plus the 64 example pairs, eight invalid endpoints and eight idle deadlines. The [startup samples](audit/evidence/wsl-ready-ms.json) measure monotonic time from spawning `node tests/peer.mjs ENDPOINT` to its first `ready` line. Each launch used a fresh name and a Rust client. Twenty serial starts ranged from 520.229 to 2050.519 ms; twenty in groups of four ranged from 611.573 to 696.786 ms. These are startup times, not IPC latency. The original stall did not recur; its root cause is not established. WSL used Windows-cross-linked binaries, not the hosted Linux packages.
+
+## Historical migration checks · 2027-01-01
 
 Local verification on 2027-01-01 used clean, independent checkouts. Windows tests and the post-review benchmark used Git tree `ecab4d23936ca5770da0d6b905b199f25bf793ab` (temporary commit `1b5052cfae9b33b18212ec6d778cd7e42eeb821a`). The temporary commit identifies build inputs, not a release. The Linux run and full patch preview used tree `b380cc5d058fc28fb1d51fc77b8d9a76446431b0`. The only later differences before the Windows run were a Windows-only admission fix, its Windows-only test and a clarification in `docs/API.md`. Build outputs are not source inputs. Reproduce the checks using [DEVELOPMENT.md](DEVELOPMENT.md) and [the consumer guide](docs/ARTIFACTS.md).
 
@@ -29,7 +48,7 @@ Local verification on 2027-01-01 used clean, independent checkouts. Windows test
 - **Runtime limits:** a missing Tokio context and a blocking call inside Tokio returned `RUNTIME` in an external consumer. An I/O-only Tokio runtime with timers disabled still panicked (isolated process exit 101). Enable both I/O and time, for example with `Builder::enable_all()`, and keep the runtime alive.
 - **WSL startup:** one earlier `tests/contract.py` run timed out waiting ten seconds for the Node listener's `ready` line. Three consecutive runs passed on the corrected Linux snapshot with the deadline unchanged. The cause is unknown. If repeated, capture child exit status, stderr and startup, module-load and listen times separately.
 
-The native-path scanner now distinguishes a drive-like sequence inside executable instructions from real Windows paths, including UTF-16LE names. The private npm guard still rejects the local distribution in strict mode. Neither an archive inventory nor a successful local test is permission to publish. There was no native macOS or FreeBSD run.
+The native-path scanner distinguishes a drive-like sequence inside executable instructions from real Windows paths, including UTF-16LE names. The private npm guard rejects the local distribution in strict mode. Neither an archive inventory nor a successful local test is permission to publish. This historical phase did not include a native macOS or FreeBSD run.
 
 ### Separate follow-up: UTF-16LE UNC paths
 
@@ -39,8 +58,8 @@ Run `python -I -B tests/test_artifacts.py -v` to repeat the regression checks. O
 
 ## Next decisions
 
-- **P0:** obtain native runner results for every supported release target, verify distinct-account denials and review unsafe OS calls. Review any new evidence against [the acceptance criteria](REMEDIATION_PLAN.md).
+- **P0:** bind native test results to the exact release revision and distributable bytes, verify distinct-account denials and review unsafe OS calls. Review any new evidence against [the acceptance criteria](REMEDIATION_PLAN.md).
 - **P0:** resolve the private single-host npm layout, package ownership, redistribution rights, third-party notices, reproducibility and signed provenance. Do not bypass strict artifact checks or `.changes/blockers.json`. The `publish-*` workflow names are historical; their jobs stage test builds only.
-- **P1:** profile sustained concurrent loads, allocator behavior, resource reclamation after cancellation and crash recovery. Track the test host and full toolchain with each measurement. The current benchmark uses one in-flight request per pair.
+- **Limit:** the current benchmark uses one in-flight request per pair. See [non-blocking work](docs/release/NON_BLOCKING_IMPROVEMENTS.md).
 
-No remote update, public tag, registry upload or release authorization is part of this handover.
+The acceptance branch is separate from `main`. Neither a branch push nor a successful CI run is a merge, tag, registry upload or release authorization.

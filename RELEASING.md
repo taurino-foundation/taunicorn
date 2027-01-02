@@ -6,6 +6,10 @@ The active candidate is **2.0.0**. It is not a published release. `scripts/relea
 
 The npm name is `taunicorn`, not an organization-scoped alias. A registry 404 does not reserve the name. An organization role alone does not grant publishing rights to an unscoped package. Do not infer publication of this version from older `taunicorn` packages on PyPI or crates.io. The lockstep version describes the source candidate, not the state of each registry.
 
+For a public release use exactly one archive for `taunicorn`, not six competing uploads or six separate install names. The loader already selects the matching binary from the six declared files. Before approval, verify the provenance and native headers of each input against the same source revision, require an exact file allowlist and test the identical complete tarball digest on every target. Current single-host checks deliberately do not certify a combined archive. Do not publish from a developer checkout or change the archived manifest merely to remove `private`.
+
+Only after all gates pass, publish the reviewed immutable tarball with `npm publish ./taunicorn-2.0.0.tgz --access public --registry=https://registry.npmjs.org/`. Then verify `npm view taunicorn@2.0.0 dist.integrity` and, with no npm credentials or inherited project settings, run `npm install taunicorn` in a new consumer and check `npm ls --depth=0`, `tests/installed.mjs` copied into that consumer and the [IPC contract](docs/ARTIFACTS.md). Confirm the installed version, registry integrity, publication time and anonymous availability before announcing anything. These are conditional instructions, not a publication record.
+
 ## Review a candidate
 
 1. Install the pinned tools with [the development procedure](DEVELOPMENT.md). Run `python -I scripts/release.py validate` and `python -I scripts/release.py plan`. With no pending notes, these check the archived candidate and propose nothing. `python -I scripts/release.py candidate` verifies the archive, exact dependency pins, lock and manifest hashes, bump, note coverage and changelog sections. Historical hashes describe file bytes, not permission to publish.

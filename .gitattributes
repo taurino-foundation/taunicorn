@@ -5,3 +5,5 @@
 .changes/archive/** -text
 # Keep the original N-API license byte-for-byte, including its CRLF endings.
 docs/licenses/napi-template-MIT.txt -text whitespace=cr-at-eol
+# Preserve the original Windows inventory bytes used for reproducibility checks.
+audit/evidence/windows-1774537.json -text whitespace=cr-at-eol

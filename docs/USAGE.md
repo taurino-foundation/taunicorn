@@ -42,4 +42,4 @@ ES modules use `import { Connection, Server } from 'taunicorn'`. CommonJS uses `
 
 ## Before opening a connection
 
-Unix peers must share a private directory. In one shell run `umask 077`, then `export XDG_RUNTIME_DIR="$(mktemp -d "$HOME/.tu.XXXXXX")"`. Copy the resulting absolute path, not the command, to the other shell and set its umask too. Windows needs no runtime directory. Follow the [two-terminal walkthrough](EXAMPLES.md).
+Unix peers must share a private directory under [trusted ancestors](SECURITY.md). When the home directory qualifies, run `umask 077`, then `export XDG_RUNTIME_DIR="$(mktemp -d "$HOME/.tu.XXXXXX")"`. Otherwise use a dedicated directory as described in [troubleshooting](../TROUBLESHOOTING.md). Copy the resulting absolute path, not the command, to the other shell and set its umask too. Windows needs no runtime directory. Follow the [two-terminal walkthrough](EXAMPLES.md).

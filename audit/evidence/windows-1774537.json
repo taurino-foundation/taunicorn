@@ -1,0 +1,79 @@
+{
+  "artifacts": {
+    "crate": {
+      "bytes": 25154,
+      "cargo_lock_sha256": "84a6865b1a57ae447b7ad53837efe93091080fe27cac5163256d0dc92b914a9d",
+      "files": 17,
+      "license": "MIT OR Apache-2.0",
+      "name": "taunicorn",
+      "revision": "17745372aa29a2118200eb7ca8ca098027c92e4d",
+      "sha256": "491fa6856c38aab848d6002cc0e0f7a27d3371066a111fb63f59d97876301069",
+      "version": "2.0.0"
+    },
+    "npm": {
+      "bytes": 426763,
+      "files": 11,
+      "license": "MIT OR Apache-2.0",
+      "name": "taunicorn",
+      "native": {
+        "bytes": 967168,
+        "local_paths": false,
+        "name": "taunicorn.win32-x64-msvc.node",
+        "sha256": "94a4cb9586300493dae06d96def9e9300fbf322c6e90b6b8d25f786c041f8a1d"
+      },
+      "private": true,
+      "sha256": "ed3882744a0288411b90a9243b775588d6b74a789b53ece64e11f3b7609d258d",
+      "version": "2.0.0"
+    },
+    "sdist": {
+      "bytes": 39335,
+      "cargo_lock_sha256": "258e8002ef3964a2f57c68d1a15ddc68bdc69770d8b7bbbc1d79d6b4c2fecb9f",
+      "files": 31,
+      "license": "MIT OR Apache-2.0",
+      "name": "taunicorn",
+      "sha256": "35bb432d186f2fdcc86c09f9975ca00475e0e84af3ab5cb3ddd276175117bb5e",
+      "version": "2.0.0"
+    },
+    "wheel": {
+      "bytes": 425445,
+      "files": 13,
+      "license": "MIT OR Apache-2.0",
+      "name": "taunicorn",
+      "native": {
+        "bytes": 993280,
+        "local_paths": false,
+        "name": "_taunicorn.pyd",
+        "sha256": "34f5c1862cb96fdfbbd4f9ac6e918aacd0b0f91d490540bfb51a370b24d315d0"
+      },
+      "sbom": {
+        "components": 40,
+        "local_paths": false,
+        "sha256": "c7cca7f5f6469c8ce511d0f616abcfb0b24a0292fe04bb1030df0ba3869fd9b9"
+      },
+      "sha256": "286e94b295a146172d299ce16efb2db4a1fee241f346160a2ec0d933bc81badd",
+      "tag": "cp39-abi3-win_amd64",
+      "version": "2.0.0"
+    }
+  },
+  "blockers": [
+    "private-npm"
+  ],
+  "host": "win32-x64-msvc",
+  "inventory_sha256": "ad554f586858476fbc2a7d097560348af7d040392fd61b4550801892f2c8f03a",
+  "mode": "local-test",
+  "ok": true,
+  "source": {
+    "locks": {
+      "Cargo.lock": "47ba7bc3fd841c179e6a58c26e5e1a8bef46baf5aec7af25304890fbb063e18b",
+      "uv.lock": "540d775310b06fdae9b49dfd3494f10fb032c88e43164fad497b85bb29572440",
+      "yarn.lock": "aed7c93a05cbd5a22f1ccc77d029965ffc2be2472473cb7c8ff60874c1c5be26"
+    },
+    "sha256": "39dcae34b405a197b554b7216b62139953b1ffc2702b24d65db0e042a5c33b80",
+    "versions": {
+      "javascript": "2.0.0",
+      "npm": "2.0.0",
+      "python": "2.0.0",
+      "rust": "2.0.0"
+    }
+  }
+}

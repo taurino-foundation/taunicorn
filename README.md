@@ -22,7 +22,7 @@ From the repository root, use Bash, a native compiler and linker, and rustup wit
 cargo build --locked --manifest-path examples/rust/Cargo.toml --target-dir target/examples-rust
 ```
 
-On Unix, run the following in the first shell. In the second shell set `umask 077` and export the **same printed path** as `XDG_RUNTIME_DIR`. Skip this step on Windows.
+On Unix, use the following in the first shell only if your home and its ancestors meet the [directory requirements](docs/SECURITY.md). In particular, macOS may attach an extended ACL to the home directory. If so, use a short, private `0700` directory provided under a safe parent instead. In the second shell set `umask 077` and export the **same printed path** as `XDG_RUNTIME_DIR`. Skip this step on Windows.
 
 ```sh
 umask 077
@@ -52,7 +52,11 @@ For development, use CPython 3.14, uv, Node.js 24 and the checked-in Yarn CLI. B
 python -I scripts/build_dist.py --out target/check
 uv sync --locked --no-install-project
 uv pip install --no-deps target/check/dist/*.whl
+mkdir target/consumer
+printf '%s\n' '{"name":"taunicorn-consumer","private":true}' > target/consumer/package.json
 npm install --prefix target/consumer --offline --ignore-scripts --no-audit --no-fund target/check/dist/*.tgz
+cp tests/installed.mjs target/consumer/
+node target/consumer/installed.mjs
 ```
 
 This builds the Rust archive, source distribution, wheel from that source distribution and a **host-only** npm tarball. For Rust use a path dependency on `crates/rust`; for Python import `Server` and `Connection` from `taunicorn`; for Node use `import { Server, Connection } from 'taunicorn'` or `require('taunicorn')`. [Installation and usage](docs/USAGE.md) covers separate build paths and package boundaries.
