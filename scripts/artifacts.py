@@ -6,6 +6,7 @@ import csv
 import gzip
 import io
 import json
+import os
 import platform
 import re
 import stat
@@ -383,14 +384,16 @@ def inspect(kind, path, report, host_tag, locked):
 
 
 def audit(dist, report):
-    host = (sys.platform, platform.machine().lower())
+    # Before CPython 3.14 FreeBSD included the major version in sys.platform.
+    system = 'freebsd' if re.fullmatch(r'freebsd[0-9]+', sys.platform) else sys.platform
+    host = (system, platform.machine().lower())
     hosts = {
         ('win32', 'arm64'): ('win32-arm64-msvc', 'win_arm64'),
         ('darwin', 'x86_64'): ('darwin-x64', r'macosx_\d+_\d+_x86_64'),
         ('win32', 'amd64'): ('win32-x64-msvc', 'win_amd64'),
         ('linux', 'x86_64'): ('linux-x64-gnu', r'(?:linux|manylinux(?:_\d+_\d+|2014|2010|1))_x86_64'),
         ('darwin', 'arm64'): ('darwin-arm64', r'macosx_\d+_\d+_arm64'),
-        ('freebsd', 'amd64'): ('freebsd-x64', r'freebsd_[\d_]+_amd64'),
+        ('freebsd', 'amd64'): ('freebsd-x64', r'freebsd_\d+_\d+(?:_release)?_amd64'),
     }
     require(host in hosts, 'unsupported-host')
     report['host'], host_tag = hosts[host]
@@ -414,16 +417,34 @@ def audit(dist, report):
     return inventory(locked, report['artifacts'])
 
 
+def report_bytes(report):
+    return json.dumps(report, indent=2, sort_keys=True).replace('\n', os.linesep).encode()
+
+
+def verify_inventory(path, report, bom):
+    sha = os.environ.get('GITHUB_SHA')
+    require(sha and report['artifacts']['crate'].get('revision') == sha, 'revision-mismatch')
+    # Reconstruct the local evidence from the rescan, never trust its success flag.
+    local = report_bytes(dict(report, mode='local-test', ok=True))
+    for original, expected in ((path, local), (Path(str(path) + '.cdx.json'), bom)):
+        require(not original.is_symlink() and original.is_file() and original.stat().st_size == len(expected)
+                and original.read_bytes() == expected, 'inventory-mismatch')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('dist', type=Path)
     parser.add_argument('--report', type=Path, required=True)
     parser.add_argument('--strict', action='store_true')
+    parser.add_argument('--verify-inventory', type=Path, help='require original local evidence and GITHUB_SHA in strict mode')
     args = parser.parse_args()
     report = {'mode': 'strict' if args.strict else 'local-test', 'artifacts': {}, 'blockers': [], 'ok': False}
     try:
+        require(not args.verify_inventory or args.strict, 'strict-required')
         bom = audit(args.dist, report)
         report['inventory_sha256'] = sha256(bom).hexdigest()
+        if args.verify_inventory:
+            verify_inventory(args.verify_inventory, report, bom)
     except Exception as exc:
         # Never pass unchecked archive strings or parser errors through to CI logs.
         report['error'] = str(exc) if isinstance(exc, Invalid) else 'unreadable-input'
@@ -442,8 +463,8 @@ def save(path, report, bom=None):
         if bom is not None:
             with Path(str(path) + '.cdx.json').open('xb') as output:
                 output.write(bom)
-        with path.open('x', encoding='utf-8') as output:
-            json.dump(report, output, indent=2, sort_keys=True)
+        with path.open('xb') as output:
+            output.write(report_bytes(report))
     except OSError:
         raise SystemExit('artifacts: output unavailable or already exists') from None
 

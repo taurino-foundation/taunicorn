@@ -131,14 +131,13 @@ jobs:
           cargo fmt --manifest-path benchmark/rust/Cargo.toml --check
           cargo clippy --locked --manifest-path benchmark/rust/Cargo.toml --all-targets -- -D warnings
           uv run --no-sync python -I benchmark/run.py --quick --out target/smoke.json
-      - name: Strict artifacts for manual readiness only
-        if: ${{ inputs.strict }}
-        run: |
-          python -I scripts/artifacts.py target/check/dist --report target/strict.json --strict
-          python -I -c 'import json, os, sys; sys.exit(json.load(open("target/strict.json"))["artifacts"]["crate"]["revision"] != os.environ["GITHUB_SHA"])'
-      # Each host produces its own npm binary; never combine platforms under one package version.
+      - name: Require strict artifacts for readiness and manual staging
+        id: strict_artifacts
+        if: inputs.strict || (github.event_name == 'workflow_dispatch' && inputs.bundle != '')
+        run: python -I scripts/artifacts.py target/check/dist --report target/strict.json --strict --verify-inventory target/check/inventory.json
+      # Single-host test archives do not certify the one combined npm tarball required by RELEASING.md.
       - name: Save selected test archives and existing inventory
-        if: github.event_name == 'workflow_dispatch' && (inputs.bundle == 'python' || inputs.bundle == 'javascript' || (inputs.bundle == 'rust' && runner.os == 'Linux'))
+        if: github.event_name == 'workflow_dispatch' && steps.strict_artifacts.outcome == 'success' && (inputs.bundle == 'python' || inputs.bundle == 'javascript' || (inputs.bundle == 'rust' && runner.os == 'Linux'))
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: taunicorn-${{ inputs.bundle }}-${{ matrix.target }}-${{ github.run_attempt }}
@@ -211,6 +210,7 @@ jobs:
             "$XDG_RUNTIME_DIR/rustup-init" -y --profile minimal --default-toolchain 1.101.0 --no-modify-path
             export PATH="$HOME/.cargo/bin:$PATH" PYO3_PYTHON=python3.11
             rustc -vV | grep -Fx 'host: ${{ matrix.target }}'
+            cargo package --locked -p taunicorn
             cargo test --locked -p taunicorn --all-features
             cargo build --locked --workspace --release
             cargo build --locked --manifest-path examples/rust/Cargo.toml --bin taunicorn-peer --target-dir target/consumer-rust
@@ -222,6 +222,7 @@ jobs:
             PYTHONPATH="$PWD/target/ffi" python3.11 tests/contract.py tests target/peer
             # Keep the 3.11 source smoke test above; qualify installed archives separately.
             mkdir target/dist target/raw target/consumer
+            cp target/package/*.crate target/dist/
             npm pack --ignore-scripts --pack-destination target/dist
             printf '%s\n' '{"name":"taunicorn-consumer","private":true}' > target/consumer/package.json
             npm install --prefix target/consumer --offline --ignore-scripts --no-audit --no-fund target/dist/*.tgz
@@ -240,7 +241,12 @@ jobs:
             target/tools/bin/maturin sdist --out target/dist
             python3.12 -I -m pip --python target/tools wheel --no-build-isolation --no-index --no-deps --wheel-dir target/raw target/dist/*.tar.gz
             python3.12 -I scripts/wheel_paths.py target/raw/*.whl target/dist
+            python3.12 -I scripts/artifacts.py target/dist --report target/inventory.json
+            python3.12 -I tests/packages.py target/dist
             python3.12 -I -m venv --without-pip target/env
             python3.12 -I -m pip --python target/env install --no-index --no-deps target/dist/*.whl
             target/env/bin/python -I tests/abi_smoke.py
             target/env/bin/python -I tests/contract.py target/consumer target/peer
+            if [ "${{ inputs.strict || (github.event_name == 'workflow_dispatch' && inputs.bundle != '') }}" = true ]; then
+              GITHUB_SHA='${{ github.sha }}' python3.12 -I scripts/artifacts.py target/dist --report target/strict.json --strict --verify-inventory target/inventory.json
+            fi

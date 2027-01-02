@@ -43,6 +43,26 @@ class Workflows(unittest.TestCase):
         for action in ('plan', 'prepare', 'candidate'):
             self.assertIn('scripts/release.py ' + action, preview)
 
+    def test_upload_requires_successful_strict_rescan_of_the_staged_inventory(self):
+        ci = (WF / 'ci.yml').read_text('utf-8')
+        self.assertEqual(ci.count('actions/upload-artifact@'), 1)
+        check = ci.split('\n  check:', 1)[1].split('\n  supply-chain:', 1)[0]
+        *before, gate, upload = check.split('\n      - ')
+        self.assertTrue('scripts/build_dist.py --out target/check' in ''.join(before))
+        self.assertTrue('actions/upload-artifact@' in upload)
+        self.assertEqual(re.findall(r'^        id: (.+)$', gate, re.MULTILINE), ['strict_artifacts'])
+        self.assertEqual(re.findall(r'^        if: (.+)$', gate, re.MULTILINE), [
+            "inputs.strict || (github.event_name == 'workflow_dispatch' && inputs.bundle != '')"])
+        self.assertEqual(re.findall(r'^        run: (.+)$', gate, re.MULTILINE), [
+            ('python -I scripts/artifacts.py target/check/dist --report target/strict.json --strict '
+             '--verify-inventory target/check/inventory.json')])
+        self.assertNotIn('continue-on-error', gate)
+        self.assertEqual(re.findall(r'^        if: (.+)$', upload, re.MULTILINE), [
+            ("github.event_name == 'workflow_dispatch' && steps.strict_artifacts.outcome == 'success' && "
+             "(inputs.bundle == 'python' || inputs.bundle == 'javascript' || (inputs.bundle == 'rust' && runner.os == 'Linux'))")])
+        for path in ('target/check/inventory.json', 'target/check/inventory.json.cdx.json'):
+            self.assertIn(path, upload.split())
+
     def test_public_package_and_rust_import_names(self):
         import subprocess
 
@@ -72,6 +92,30 @@ class Workflows(unittest.TestCase):
         self.assertNotIn('target/tools/bin:$PATH', job, 'The pip-less tool venv must not shadow system Python')
         self.assertIn('--python target/tools wheel --no-build-isolation', job)
         self.assertIn('target/env/bin/python -I tests/contract.py target/consumer target/peer', job)
+
+    def test_freebsd_checks_all_archives_locally_then_blocks_strict_failures(self):
+        job = (WF / 'ci.yml').read_text('utf-8').split('\n  freebsd:', 1)[1]
+        self.assertNotIn('upload-artifact', job)
+        self.assertNotIn('--allow-dirty', job)
+        self.assertIn("copyback: 'false'", job)
+        self.assertNotIn('target/env/bin:$PATH', job)
+        lines = [line.strip() for line in job.splitlines()]
+        commands = [
+            'cargo package --locked -p taunicorn', 'cp target/package/*.crate target/dist/',
+            'npm pack --ignore-scripts --pack-destination target/dist',
+            'node target/consumer/installed.mjs', 'python3.12 -I -m venv --without-pip target/tools',
+            'target/tools/bin/maturin sdist --out target/dist',
+            'python3.12 -I scripts/wheel_paths.py target/raw/*.whl target/dist',
+            'python3.12 -I scripts/artifacts.py target/dist --report target/inventory.json',
+            'python3.12 -I tests/packages.py target/dist', 'python3.12 -I -m venv --without-pip target/env',
+            'target/env/bin/python -I tests/abi_smoke.py',
+            'target/env/bin/python -I tests/contract.py target/consumer target/peer',
+            "if [ \"${{ inputs.strict || (github.event_name == 'workflow_dispatch' && inputs.bundle != '') }}\" = true ]; then",
+            ("GITHUB_SHA='${{ github.sha }}' python3.12 -I scripts/artifacts.py target/dist --report target/strict.json "
+             '--strict --verify-inventory target/inventory.json'), 'fi',
+        ]
+        self.assertEqual([line for line in lines if line in commands], commands)
+        self.assertIn('PYTHONPATH="$PWD/target/ffi" python3.11 tests/contract.py tests target/peer', lines)
 
     def test_documented_contract(self):
         docs = (ROOT / 'docs/API.md').read_text('utf-8')

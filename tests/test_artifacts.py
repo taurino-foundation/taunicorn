@@ -4,7 +4,9 @@ import base64
 import hashlib
 import io
 import json
+import os
 import platform
+import re
 import runpy
 import shutil
 import subprocess
@@ -13,7 +15,9 @@ import tarfile
 import tempfile
 import unittest
 import zipfile
+from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 INFO = 'taunicorn-2.0.0.dist-info/'
@@ -51,8 +55,11 @@ class Artifacts(unittest.TestCase):
         self.assertTrue((ROOT / 'scripts/artifacts.py').is_file(), 'missing artifacts CLI')
         (self.root / 'scripts').mkdir()
         shutil.copyfile(ROOT / 'scripts/artifacts.py', self.root / 'scripts/artifacts.py')
-        self.tag, abi, binary = HOSTS[sys.platform]
-        self.module = '_taunicorn.pyd' if sys.platform == 'win32' else '_taunicorn.abi3.so'
+        self.fixtures('freebsd' if re.fullmatch(r'freebsd[0-9]+', sys.platform) else sys.platform)
+
+    def fixtures(self, host):
+        self.tag, abi, binary = HOSTS[host]
+        self.module = '_taunicorn.pyd' if host == 'win32' else '_taunicorn.abi3.so'
         self.addon = f'bindings/javascript/taunicorn.{abi}.node'
         self.wheel = self.dist / f'taunicorn-2.0.0-cp39-abi3-{self.tag}.whl'
         self.whl = {self.module: binary, INFO + 'METADATA': META,
@@ -102,7 +109,7 @@ class Artifacts(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
 
-    def check_cli(self, *, strict=False, exit_code=0, record=None, extra=()):
+    def build_archives(self, record=None, extra=()):
         package = json.dumps(self.npm).encode()
         self.put('package.json', package)
         tar(self.dist / 'taunicorn-2.0.0.crate', 'taunicorn-2.0.0', self.crate.items())
@@ -120,14 +127,28 @@ class Artifacts(unittest.TestCase):
                 rows.append(f'{name},sha256={digest},{len(data)}\n')
             rows.append(INFO + 'RECORD,,\n')
             archive.writestr(INFO + 'RECORD', ''.join(record(rows) if record else rows))
+
+    def check_cli(self, *, strict=False, exit_code=0, record=None, extra=()):
+        self.build_archives(record, extra)
+        return self.scan(strict=strict, exit_code=exit_code)
+
+    def scan(self, *, strict=False, exit_code=0, verify=None, sha='b' * 40):
         report = self.root / f'report-{len(list(self.root.glob("report*")))}.json'
         args = [sys.executable, '-I', '-B', 'scripts/artifacts.py', 'dist', '--report', report.name]
-        result = subprocess.run(args + (['--strict'] if strict else []), check=False, cwd=self.root, capture_output=True)
-        self.assertEqual(result.returncode, exit_code, result.stdout + result.stderr)
+        if strict:
+            args.append('--strict')
+        if verify:
+            args.extend(['--verify-inventory', verify.name])
+        env = os.environ.copy()
+        if sha is None:
+            env.pop('GITHUB_SHA', None)
+        else:
+            env['GITHUB_SHA'] = sha
+        result = subprocess.run(args, check=False, cwd=self.root, capture_output=True, env=env)
+        self.assertEqual(result.returncode, exit_code)
         raw = report.read_bytes()
         for stream in (result.stdout, result.stderr, raw):
-            self.assertNotIn(b'LEAK_MARKER', stream)
-            self.assertNotIn(self.root.name.encode(), stream)
+            self.assertFalse(b'LEAK_MARKER' in stream or self.root.name.encode() in stream)
         self.output = report
         return json.loads(raw)
 
@@ -209,6 +230,60 @@ class Artifacts(unittest.TestCase):
         self.whl[INFO + 'WHEEL'] = b'Root-Is-Purelib: false\nTag: cp39-abi3-any\n'
         self.assertEqual(self.check_cli(exit_code=1)['error'], 'wheel-tag')
 
+    def test_freebsd_hosts_check_all_four_packages(self):
+        self.fixtures('freebsd')
+        self.put('tests/packages.py', (ROOT / 'tests/packages.py').read_bytes())
+        for path, data in {**self.sdist, **self.node}.items():
+            if path.startswith('bindings/'):
+                self.put(path, data)
+        for name in ('LICENSE-MIT', 'LICENSE-APACHE'):
+            path = 'LICENSE/' + name
+            data = name.encode()
+            self.put(path, data)
+            self.crate[name] = self.sdist[path] = self.node[path] = self.whl[INFO + 'licenses/' + path] = data
+        self.build_archives()
+        api = runpy.run_path(str(self.root / 'scripts/artifacts.py'))
+        for host, machine, valid in (('freebsd14', 'amd64', True), ('freebsd', 'amd64', True),
+                                     ('freebsd14extra', 'amd64', False), ('freebsd14', 'arm64', False)):
+            with self.subTest(host=host, machine=machine), patch.object(sys, 'platform', host), \
+                    patch.object(platform, 'machine', return_value=machine), \
+                    patch.object(sys, 'argv', ['packages.py', str(self.dist)]), redirect_stdout(io.StringIO()):
+                report = {'artifacts': {}, 'blockers': []}
+                with self.subTest(check='artifacts'):
+                    if valid:
+                        api['audit'](self.dist, report)
+                        self.assertEqual(report['host'], 'freebsd-x64')
+                    else:
+                        with self.assertRaisesRegex(api['Invalid'], 'unsupported-host'):
+                            api['audit'](self.dist, report)
+                with self.subTest(check='packages'):
+                    if valid:
+                        runpy.run_path(str(self.root / 'tests/packages.py'))
+                    else:
+                        with self.assertRaisesRegex(AssertionError, 'unsupported package host'):
+                            runpy.run_path(str(self.root / 'tests/packages.py'))
+
+    def test_freebsd_release_tag_is_narrow_and_must_match_wheel_metadata(self):
+        self.fixtures('freebsd')
+        api = runpy.run_path(str(self.root / 'scripts/artifacts.py'))
+        release = 'freebsd_14_4_release_amd64'
+        for tag, header in ((release, release), (self.tag, self.tag), (release, self.tag),
+                            ('freebsd_14__4_amd64', None), ('freebsd_14_4_debug_amd64', None),
+                            ('freebsd_14_4_release_arm64', None), ('freebsd_14_4_release_extra_amd64', None)):
+            with self.subTest(tag=tag, header=header), patch.object(sys, 'platform', 'freebsd'), \
+                    patch.object(platform, 'machine', return_value='amd64'):
+                self.wheel.unlink(missing_ok=True)
+                self.wheel = self.dist / f'taunicorn-2.0.0-cp39-abi3-{tag}.whl'
+                self.whl[INFO + 'WHEEL'] = f'Wheel-Version: 1.0\nRoot-Is-Purelib: false\nTag: cp39-abi3-{header or tag}\n'.encode()
+                self.build_archives()
+                report = {'artifacts': {}, 'blockers': []}
+                if header == tag:
+                    api['audit'](self.dist, report)
+                    self.assertEqual(report['artifacts']['wheel']['tag'], 'cp39-abi3-' + tag)
+                else:
+                    with self.assertRaisesRegex(api['Invalid'], 'wheel-tag'):
+                        api['audit'](self.dist, report)
+
     def test_generic_wheel_tag_rejected_even_when_consistent(self):
         self.whl[INFO + 'WHEEL'] = b'Wheel-Version: 1.0\nRoot-Is-Purelib: false\nTag: cp39-abi3-any\n'
         self.wheel = self.dist / 'taunicorn-2.0.0-cp39-abi3-any.whl'
@@ -238,6 +313,43 @@ class Artifacts(unittest.TestCase):
         self.assertEqual(components[self.module]['hashes'][0]['content'],
                          hashlib.sha256(self.whl[self.module]).hexdigest())
         self.assertIn(Path(self.addon).name, components)
+
+    def test_staging_requires_both_original_inventory_files(self):
+        self.check_cli()
+        original = self.output
+        self.assertTrue(self.scan(strict=True, verify=original)['ok'])
+        for path in (original, Path(str(original) + '.cdx.json')):
+            data = path.read_bytes()
+            with self.subTest(file=path.name):
+                path.unlink()
+                self.assertEqual(self.scan(strict=True, verify=original, exit_code=1)['error'], 'inventory-mismatch')
+                self.assertFalse(path.exists())
+                for stale in (data.replace(b'taunicorn', b'Taunicorn', 1), b'LEAK_MARKER'):
+                    path.write_bytes(stale)
+                    self.assertEqual(self.scan(strict=True, verify=original, exit_code=1)['error'], 'inventory-mismatch')
+                    self.assertTrue(path.read_bytes() == stale)
+                path.write_bytes(data)
+
+    def test_staging_rescans_archives_and_requires_the_workflow_revision(self):
+        self.check_cli()
+        original = self.output
+        self.assertEqual(self.scan(verify=original, exit_code=1)['error'], 'strict-required')
+        for sha in (None, 'c' * 40, 'LEAK_MARKER'):
+            with self.subTest(sha=sha):
+                result = self.scan(strict=True, verify=original, sha=sha, exit_code=1)
+                self.assertEqual(result['error'], 'revision-mismatch')
+        self.crate['README.md'] = b'changed after the local scan'
+        tar(self.dist / 'taunicorn-2.0.0.crate', 'taunicorn-2.0.0', self.crate.items())
+        self.assertEqual(self.scan(strict=True, verify=original, exit_code=1)['error'], 'inventory-mismatch')
+
+    def test_staging_rejects_private_npm_even_when_the_local_scan_succeeds(self):
+        self.npm['private'] = True
+        local = self.check_cli()
+        self.assertTrue(local['ok'])
+        self.assertEqual(local['blockers'], ['private-npm'])
+        strict = self.scan(strict=True, verify=self.output, exit_code=1)
+        self.assertFalse(strict['ok'])
+        self.assertEqual(strict['blockers'], local['blockers'])
 
     def test_private_and_inconsistent_packages_are_never_candidates(self):
         self.npm.update(private=True, version='2.0.1')
@@ -281,12 +393,15 @@ class Artifacts(unittest.TestCase):
         self.whl[self.module] += 'D:\\build\\LEAK_MARKER'.encode('utf-16le')
         self.node[self.addon] += b'/home/LEAK_MARKER/work'
         local = self.check_cli()
+        self.assertTrue(local['ok'])
         self.assertCountEqual(local['blockers'], ['sbom-local-path', 'wheel-local-path', 'npm-local-path'])
         self.assertTrue(local['artifacts']['wheel']['sbom']['local_paths'])
         self.assertTrue(local['artifacts']['npm']['native']['local_paths'])
         self.assertTrue(local['artifacts']['wheel']['native']['local_paths'])
         self.assertNotIn(b'LEAK_MARKER', Path(str(self.output) + '.cdx.json').read_bytes())
-        self.check_cli(strict=True, exit_code=1)
+        strict = self.scan(strict=True, verify=self.output, exit_code=1)
+        self.assertFalse(strict['ok'])
+        self.assertEqual(strict['blockers'], local['blockers'])
 
     def test_dist_is_exactly_the_four_archives(self):
         self.put('dist/other.zip', b'unreviewed data')

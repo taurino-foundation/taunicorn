@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 """Check the built distributions, not the staging directories."""
 import platform
+import re
 import sys
 import tarfile
 import zipfile
@@ -30,7 +31,8 @@ with zipfile.ZipFile(wheel) as whl, tarfile.open(source) as sdist, tarfile.open(
     for name in ('index.cjs', 'index.js', 'index.d.cts', 'index.d.ts'):
         path = 'bindings/javascript/' + name
         assert contents(npm, path) == (root / path).read_bytes(), path
-    host = (sys.platform, platform.machine().lower())
+    system = 'freebsd' if re.fullmatch(r'freebsd[0-9]+', sys.platform) else sys.platform
+    host = (system, platform.machine().lower())
     abi = {
         ('win32', 'arm64'): 'win32-arm64-msvc',
         ('darwin', 'x86_64'): 'darwin-x64',
@@ -39,10 +41,10 @@ with zipfile.ZipFile(wheel) as whl, tarfile.open(source) as sdist, tarfile.open(
         ('darwin', 'arm64'): 'darwin-arm64',
         ('freebsd', 'amd64'): 'freebsd-x64',
     }.get(host)
-    assert abi, f'unsupported package host: {host}'
+    assert abi, 'unsupported package host'
     addon = f'bindings/javascript/taunicorn.{abi}.node'
     modules = [m.name for m in npm if m.name.endswith('.node')]
-    assert modules == ['package/' + addon], (addon, modules)
+    assert modules == ['package/' + addon], 'unexpected native modules'
     assert contents(npm, addon) == (root / addon).read_bytes(), addon
     for name in ('LICENSE-MIT', 'LICENSE-APACHE'):
         path = 'LICENSE/' + name
