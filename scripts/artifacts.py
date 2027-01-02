@@ -270,19 +270,24 @@ def check_wheel(files, filename, stem, host_tag):
 
 def check_native(kind, files, abi):
     names = [p for p in files if re.search(r'\.(?:node|pyd|so(?:\.\d+)*|dll|dylib|exe)$', p, re.IGNORECASE)]
-    module = '_taunicorn.pyd' if sys.platform == 'win32' else '_taunicorn.abi3.so'
+    windows = abi in ('win32-arm64-msvc', 'win32-x64-msvc')
+    module = '_taunicorn.pyd' if windows else '_taunicorn.abi3.so'
     expected = {'wheel': module, 'npm': f'bindings/javascript/taunicorn.{abi}.node'}.get(kind)
     require(names == ([expected] if expected else []), kind + '-native')
     if not expected:
         return None
     binary = files[expected]
-    if sys.platform == 'win32':
+    if windows:
         offset = int.from_bytes(binary[60:64], 'little')
-        valid = binary.startswith(b'MZ') and binary[offset:offset + 6] == b'PE\0\0d\x86'
-    elif sys.platform == 'darwin':
-        valid = binary.startswith(b'\xcf\xfa\xed\xfe\x0c\0\0\x01')
+        machine = b'\x64\xaa' if abi == 'win32-arm64-msvc' else b'\x64\x86'
+        valid = binary.startswith(b'MZ') and binary[offset:offset + 6] == b'PE\0\0' + machine
+    elif abi in ('darwin-arm64', 'darwin-x64'):
+        cpu = b'\x0c' if abi == 'darwin-arm64' else b'\x07'
+        valid = binary.startswith(b'\xcf\xfa\xed\xfe' + cpu + b'\0\0\x01')
     else:
-        valid = binary.startswith(b'\x7fELF\x02\x01') and binary[18:20] == b'>\0'
+        osabis = {'linux-x64-gnu': (0, 3), 'freebsd-x64': (0, 9)}
+        valid = (binary.startswith(b'\x7fELF\x02\x01') and binary[18:20] == b'>\0'
+                 and binary[7] in osabis.get(abi, ()))
     require(valid, 'native-header')
     return {'name': Path(expected).name, 'sha256': sha256(binary).hexdigest(),
             'bytes': len(binary), 'local_paths': local_binary(binary)}
@@ -380,6 +385,8 @@ def inspect(kind, path, report, host_tag, locked):
 def audit(dist, report):
     host = (sys.platform, platform.machine().lower())
     hosts = {
+        ('win32', 'arm64'): ('win32-arm64-msvc', 'win_arm64'),
+        ('darwin', 'x86_64'): ('darwin-x64', r'macosx_\d+_\d+_x86_64'),
         ('win32', 'amd64'): ('win32-x64-msvc', 'win_amd64'),
         ('linux', 'x86_64'): ('linux-x64-gnu', r'(?:linux|manylinux(?:_\d+_\d+|2014|2010|1))_x86_64'),
         ('darwin', 'arm64'): ('darwin-arm64', r'macosx_\d+_\d+_arm64'),

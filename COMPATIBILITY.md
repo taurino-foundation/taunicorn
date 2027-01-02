@@ -8,8 +8,10 @@ Version 2.0.0 is a local candidate. A target in a build script is not a support 
 | `x86_64-unknown-linux-gnu` | Unix sockets | Cross-linked debug binaries exercised in Ubuntu 26.04 under WSL. Manually staged extensions, not a Linux distribution build. |
 | `aarch64-apple-darwin` | Unix sockets | Rust cross-check only. Native ACL, runtime and packages still need verification. |
 | `x86_64-unknown-freebsd` | Unix sockets | Rust cross-check only. Native VM job configured; no claim of execution. |
+| `aarch64-pc-windows-msvc` | Named pipes | Rust core and Node crate cross-checked. Runner qualification is separate. |
+| `x86_64-apple-darwin` | Unix sockets | Rust core and Node crate cross-checked. Not covered by Apple Silicon runs. |
 
-Windows ARM64, macOS x86-64, Linux ARM64, musl and other targets are not enabled. The native loader rejects a missing or unsupported binary. No shared-memory or TCP fallback exists.
+See [acceptance status](PROJECT_STATUS.md) for the latest evidence. Linux ARM64, musl and other targets are not enabled. The native loader rejects a missing or unsupported binary. No shared-memory or TCP fallback exists.
 
 ## Toolchain versus runtime
 

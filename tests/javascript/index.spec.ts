@@ -58,13 +58,34 @@ test('unsupported platforms and musl are refused before any native override is l
   const probe = `
     const assert = require('node:assert/strict')
     process.env.NAPI_RS_NATIVE_LIBRARY_PATH = 'node:fs'
-    for (const [platform, arch] of [['linux', 'x64'], ['darwin', 'x64'], ['freebsd', 'arm64'], ['win32', 'arm64']]) {
+    for (const [platform, arch] of [['linux', 'x64'], ['darwin', 'ia32'], ['freebsd', 'arm64'], ['win32', 'ia32']]) {
       Object.defineProperties(process, {
         platform: { value: platform, configurable: true },
         arch: { value: arch, configurable: true },
         report: { value: { getReport: () => ({ header: {}, sharedObjects: ['ld-musl-x86_64.so.1'] }) }, configurable: true },
       })
       assert.throws(() => require(process.argv[1]), /Unsupported platform/)
+    }
+  `
+  t.notThrows(() => execFileSync(process.execPath, ['--input-type=commonjs', '-e', probe, require.resolve('../..')]))
+})
+
+test('Intel macOS and ARM64 Windows request only their matching local binary', (t) => {
+  const probe = `
+    const assert = require('node:assert/strict')
+    const fs = require('node:fs')
+    const vm = require('node:vm')
+    const source = fs.readFileSync(process.argv[1], 'utf8')
+    for (const [platform, arch, file] of [['darwin', 'x64', 'darwin-x64'], ['win32', 'arm64', 'win32-arm64-msvc']]) {
+      const stop = new Error('module requested')
+      const load = (name) => {
+        if (name.startsWith('node:')) return require(name)
+        assert.equal(name, './taunicorn.' + file + '.node')
+        throw stop
+      }
+      assert.throws(() => vm.runInNewContext(source, {
+        process: { platform, arch, config: { variables: {} } }, require: load,
+      }), (err) => err === stop)
     }
   `
   t.notThrows(() => execFileSync(process.execPath, ['--input-type=commonjs', '-e', probe, require.resolve('../..')]))
@@ -211,7 +232,9 @@ test.serial('a worker can block on IPC without blocking the main event loop', as
     worker.once('error', (err) => resolve(err instanceof Error ? err : new Error(String(err))))
     worker.once('exit', resolve)
   })
-  t.teardown(async () => { await worker.terminate() })
+  t.teardown(async () => {
+    await worker.terminate()
+  })
   const peer = await listener.accept(timeout)
   t.teardown(() => peer.close())
   t.deepEqual(await peer.receive(1, timeout), Buffer.from([42]))

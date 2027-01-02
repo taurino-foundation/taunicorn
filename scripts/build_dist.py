@@ -47,6 +47,7 @@ def main():
     npm = shutil.which('npm')
     if not npm:
         raise SystemExit('npm required')
+    run(npm, 'pack', '--dry-run', '--ignore-scripts')
     run(npm, 'pack', '--ignore-scripts', '--pack-destination', str(dist))
     run('uv', 'build', '--out-dir', str(raw))
     wheel, = raw.glob('*.whl')

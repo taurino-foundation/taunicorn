@@ -52,7 +52,9 @@ class Workflows(unittest.TestCase):
         core, = [pkg for pkg in meta['packages'] if Path(pkg['manifest_path']).parent.name == 'rust']
         self.assertEqual(core['name'], 'taunicorn')
         self.assertEqual([t['name'] for t in core['targets'] if 'lib' in t['kind']], ['taunicorn'])
-        self.assertEqual(json.loads((ROOT / 'package.json').read_bytes())['name'], 'taunicorn')
+        npm = json.loads((ROOT / 'package.json').read_bytes())
+        self.assertEqual(npm['name'], 'taunicorn')
+        self.assertEqual(npm['publishConfig'], {'registry': 'https://registry.npmjs.org/', 'access': 'public'})
         self.assertEqual(tomllib.loads((ROOT / 'pyproject.toml').read_text('utf-8'))['project']['name'], 'taunicorn')
 
     def test_documented_contract(self):

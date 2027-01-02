@@ -4,6 +4,8 @@ import base64
 import hashlib
 import io
 import json
+import platform
+import runpy
 import shutil
 import subprocess
 import sys
@@ -24,6 +26,11 @@ HOSTS = {
     'darwin': ('macosx_11_0_arm64', 'darwin-arm64', b'\xcf\xfa\xed\xfe\x0c\0\0\x01'),
     'freebsd': ('freebsd_14_0_amd64', 'freebsd-x64', b'\x7fELF\x02\x01' + bytes(12) + b'>\0'),
 }
+
+if sys.platform == 'win32' and platform.machine().lower() == 'arm64':
+    HOSTS['win32'] = ('win_arm64', 'win32-arm64-msvc', b'MZ' + bytes(58) + b'@\0\0\0PE\0\0\x64\xaa')
+if sys.platform == 'darwin' and platform.machine().lower() == 'x86_64':
+    HOSTS['darwin'] = ('macosx_11_0_x86_64', 'darwin-x64', b'\xcf\xfa\xed\xfe\x07\0\0\x01')
 
 
 def tar(path, prefix, members):
@@ -128,6 +135,10 @@ class Artifacts(unittest.TestCase):
         self.crate['Cargo.toml'] += b'[lib]\nname="rust"\n'
         self.assertEqual(self.check_cli(exit_code=1)['error'], 'crate-import')
 
+    def test_scoped_package_rejected_even_if_manifest_agrees(self):
+        self.npm['name'] = '@unexpected/taunicorn'
+        self.assertEqual(self.check_cli(exit_code=1)['error'], 'package-metadata')
+
     def test_hashes_actual_bytes_and_records_source_inputs(self):
         result = self.check_cli()
         self.assertEqual(result['mode'], 'local-test')
@@ -152,6 +163,37 @@ class Artifacts(unittest.TestCase):
     def test_rejects_duplicate_and_unsafe_tar_members(self):
         for name, error in ((self.addon, 'duplicate-member'), ('../LEAK_MARKER', 'unsafe-member')):
             self.assertEqual(self.check_cli(extra=[(name, b'x')], exit_code=1)['error'], error)
+
+    def test_native_architecture_cannot_be_substituted(self):
+        api = runpy.run_path(str(ROOT / 'scripts/artifacts.py'))
+        for prefix, arm, intel, a, b in (
+            (b'MZ' + bytes(58) + b'@\0\0\0PE\0\0', b'\x64\xaa', b'd\x86', 'win32-arm64-msvc', 'win32-x64-msvc'),
+            (b'\xcf\xfa\xed\xfe', b'\x0c\0\0\x01', b'\x07\0\0\x01', 'darwin-arm64', 'darwin-x64'),
+        ):
+            for abi, right, wrong in ((a, arm, intel), (b, intel, arm)):
+                with self.subTest(abi=abi):
+                    name = f'bindings/javascript/taunicorn.{abi}.node'
+                    api['check_native']('npm', {name: prefix + right}, abi)
+                    with self.assertRaisesRegex(api['Invalid'], 'native-header'):
+                        api['check_native']('npm', {name: prefix + wrong}, abi)
+
+    def test_elf_osabi_must_match_target(self):
+        api = runpy.run_path(str(ROOT / 'scripts/artifacts.py'))
+        header = HOSTS['linux'][2]
+        for abi, allowed in (('linux-x64-gnu', (0, 3)), ('freebsd-x64', (0, 9)), ('unknown-x64', ())):
+            for kind, name in (('npm', f'bindings/javascript/taunicorn.{abi}.node'), ('wheel', '_taunicorn.abi3.so')):
+                for osabi in (0, 3, 9, 255):
+                    binary = header[:7] + bytes([osabi]) + header[8:]
+                    with self.subTest(kind=kind, abi=abi, osabi=osabi):
+                        if osabi in allowed:
+                            api['check_native'](kind, {name: binary}, abi)
+                        else:
+                            with self.assertRaisesRegex(api['Invalid'], 'native-header'):
+                                api['check_native'](kind, {name: binary}, abi)
+                for length in (7, 19):
+                    with self.subTest(kind=kind, abi=abi, length=length), \
+                            self.assertRaisesRegex(api['Invalid'], 'native-header'):
+                        api['check_native'](kind, {name: header[:length]}, abi)
 
     def test_host_native_name_count_and_header(self):
         self.whl['extra.node'] = b'wrong'

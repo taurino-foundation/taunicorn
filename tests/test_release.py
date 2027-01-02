@@ -15,6 +15,20 @@ class ReleaseTests(unittest.TestCase):
         self.r = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.r)
 
+    def test_wrong_registry_or_visibility_blocks_versioning(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            self.r.copy_inputs(ROOT, root)
+            path = root / 'package.json'
+            for key, value in (('access', 'restricted'), ('registry', 'https://example.invalid/')):
+                package = self.r.data(ROOT / 'package.json')
+                package['publishConfig'][key] = value
+                path.write_text(json.dumps(package), encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, 'npm publication target'):
+                    self.r.versions(root)
+
     def test_package_bump_updates_internal_dependency_only(self):
         import shutil
         import tempfile

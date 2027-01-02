@@ -49,6 +49,8 @@ def versions(root):
     npm = data(root / 'package.json')
     py = toml(root / 'pyproject.toml')
     require(npm['name'] == py['project']['name'] == 'taunicorn', 'wrong package name')
+    require(npm.get('publishConfig') == {'registry': 'https://registry.npmjs.org/', 'access': 'public'},
+            'npm publication target')
     require('version' in py['project']['dynamic'] and 'version' not in py['project']
             and py['tool']['maturin']['manifest-path'] == 'crates/python/Cargo.toml', 'Python version source')
     version = npm['version']

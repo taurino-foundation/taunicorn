@@ -2,6 +2,10 @@
 
 The active candidate is **2.0.0**. It is not a published release. `scripts/release.py` is the entry point; do not run a mutating Covector or npm version command on the checkout. This project accepts stable `MAJOR.MINOR.PATCH` only, with identical numeric spelling for SemVer and PEP 440. Reject pre-releases, local versions and leading zeros until both mappings have tests. Breaking changes require major, compatible features minor and compatible fixes patch. The highest requested change applies to the whole set.
 
+## Registry identity
+
+The npm name is `taunicorn`, not an organization-scoped alias. A registry 404 does not reserve the name. An organization role alone does not grant publishing rights to an unscoped package. Do not infer publication of this version from older `taunicorn` packages on PyPI or crates.io. The lockstep version describes the source candidate, not the state of each registry.
+
 ## Review a candidate
 
 1. Install the pinned tools with [the development procedure](DEVELOPMENT.md). Run `python -I scripts/release.py validate` and `python -I scripts/release.py plan`. With no pending notes, these check the archived candidate and propose nothing. `python -I scripts/release.py candidate` verifies the archive, exact dependency pins, lock and manifest hashes, bump, note coverage and changelog sections. Historical hashes describe file bytes, not permission to publish.

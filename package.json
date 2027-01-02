@@ -37,6 +37,8 @@
     "bindings/javascript/index.d.ts",
     "bindings/javascript/index.d.cts",
     "bindings/javascript/taunicorn.darwin-arm64.node",
+    "bindings/javascript/taunicorn.darwin-x64.node",
+    "bindings/javascript/taunicorn.win32-arm64-msvc.node",
     "bindings/javascript/taunicorn.win32-x64-msvc.node",
     "bindings/javascript/taunicorn.freebsd-x64.node",
     "bindings/javascript/taunicorn.linux-x64-gnu.node",
@@ -46,6 +48,8 @@
     "binaryName": "taunicorn",
     "targets": [
       "aarch64-apple-darwin",
+      "x86_64-apple-darwin",
+      "aarch64-pc-windows-msvc",
       "x86_64-pc-windows-msvc",
       "x86_64-unknown-freebsd",
       "x86_64-unknown-linux-gnu"

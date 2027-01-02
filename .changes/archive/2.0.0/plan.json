@@ -11,13 +11,14 @@
   "changes": {
     "private-streams.md": "5ee080715c10eb83260b5ead48b8e47ba2c372d336e8924548f2a5a1d63dd676",
     "release-safety.md": "99519d86d5d0a9207b9509873b2a7533bab486c1f192b24b6d6aad743f4fd937",
-    "rust-package-name.md": "29e3b1efd17cf9badfee946dc47f5419a4155ca9e3e5d0f23c6f27c0ddacf33c"
+    "rust-package-name.md": "29e3b1efd17cf9badfee946dc47f5419a4155ca9e3e5d0f23c6f27c0ddacf33c",
+    "native-qualification.md": "52ccde1ab0fa16ac91b0120baffb243c7b2ef2823be0b0955ad5b7fd52fc0d96"
   },
   "outputs": {
-    "crates/rust/CHANGELOG.md": "740a9522195b7b8f436e461a57042fd960e21977db8566fb20539e1b058ecbc3",
-    "crates/python/CHANGELOG.md": "16452eed429d013ad6cf96ee8a3964b6a7e7bb34fd6c72b428632dd7e8020691",
-    "CHANGELOG.md": "fec8ea7903d638a38b62fdd155b9664141124bf2a9562c960339e58d87115dac",
-    "package.json": "d9e2b10390da971d4cfe608f220cd98595d964abd2c321bba9f26ba5f088e1d0",
+    "crates/rust/CHANGELOG.md": "44f482c237e5a49839b4df492d79946a4c5d85583dc01398eb85d413f2fcae36",
+    "crates/python/CHANGELOG.md": "c7fd5732bb7a125d7f9ff214b934475ce4993a1cef128ceb85aa666a6b1cfeb1",
+    "CHANGELOG.md": "c4ba6501df0ca1fcd4cde5288477a66ef6f2f813e8238a0362c02fdf400952ca",
+    "package.json": "2e4f454252aabe5357b97fd3785b4b7acb59606b116c2b8d17dcbaec4dedf37c",
     "Cargo.lock": "47ba7bc3fd841c179e6a58c26e5e1a8bef46baf5aec7af25304890fbb063e18b",
     "uv.lock": "540d775310b06fdae9b49dfd3494f10fb032c88e43164fad497b85bb29572440",
     "yarn.lock": "aed7c93a05cbd5a22f1ccc77d029965ffc2be2472473cb7c8ff60874c1c5be26",

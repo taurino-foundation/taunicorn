@@ -20,7 +20,7 @@ NODE = ROOT / 'tests'
 
 def verify():
     targets = sorted(CONTRACT['targets'])
-    assert len(set(targets)) == len(targets) == 4
+    assert len(set(targets)) == len(targets) == 6
     assert sorted(json.loads((ROOT / 'package.json').read_text())['napi']['targets']) == targets
     workflow = (ROOT / '.github/workflows/ci.yml').read_text()
     assert sorted(re.findall(r'(?m)^\s*(?:- )?target: ([\w-]+)$', workflow)) == targets

@@ -32,6 +32,8 @@ with zipfile.ZipFile(wheel) as whl, tarfile.open(source) as sdist, tarfile.open(
         assert contents(npm, path) == (root / path).read_bytes(), path
     host = (sys.platform, platform.machine().lower())
     abi = {
+        ('win32', 'arm64'): 'win32-arm64-msvc',
+        ('darwin', 'x86_64'): 'darwin-x64',
         ('win32', 'amd64'): 'win32-x64-msvc',
         ('linux', 'x86_64'): 'linux-x64-gnu',
         ('darwin', 'arm64'): 'darwin-arm64',

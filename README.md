@@ -4,7 +4,7 @@
 
 Taunicorn lets two processes on the same machine exchange binary data under the same operating system account. A Python service can talk to a Rust tool or a Node.js worker without opening a TCP port. Both peers can read and write at the same time.
 
-**Status: local source candidate, not an authorized release.** Build from this checkout. Do not rely on a registry package with the same name. [Compatibility](COMPATIBILITY.md) separates tested environments from build targets. [Release gates](RELEASING.md) remain closed.
+**Status: 2.0.0 source candidate, not a public release.** See [acceptance evidence](PROJECT_STATUS.md). The npm package name is `taunicorn` (unscoped). Build from this checkout. Do not rely on a registry package with the same name. [Compatibility](COMPATIBILITY.md) separates tested environments from build targets. [Release gates](RELEASING.md) remain closed.
 
 ## What you get
 

@@ -10,6 +10,7 @@ After the [development build](../DEVELOPMENT.md), install the actual npm tarball
 
 ```sh
 mkdir -p target/consumer
+printf '%s\n' '{"name":"taunicorn-consumer","private":true}' > target/consumer/package.json
 npm install --prefix target/consumer --offline --ignore-scripts --no-audit --no-fund target/check/dist/*.tgz
 cp tests/contract.cjs tests/contract.json tests/peer.mjs target/consumer/
 cp tests/typescript/index.ts target/consumer/index.mts

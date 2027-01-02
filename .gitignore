@@ -117,6 +117,12 @@ typings/
 # Environment variables
 .env
 .env.test
+.env.*
+!.env.example
+.npmrc
+*.key
+*.pfx
+*.p12
 
 
 # Rust / Cargo

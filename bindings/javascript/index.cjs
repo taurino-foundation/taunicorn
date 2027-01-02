@@ -6,18 +6,18 @@ const { isSharedArrayBuffer, isUint8Array } = require('node:util/types')
 function loadNative() {
   const { platform, arch, config } = process
   if (platform === 'darwin' && arch === 'arm64') return require('./taunicorn.darwin-arm64.node')
-  if (arch === 'x64') {
-    if (platform === 'freebsd') return require('./taunicorn.freebsd-x64.node')
-    if (platform === 'linux' && process.report?.getReport?.().header?.glibcVersionRuntime) {
-      return require('./taunicorn.linux-x64-gnu.node')
-    }
-    if (
-      platform === 'win32' &&
-      config.variables.shlib_suffix !== 'dll.a' &&
-      config.variables.node_target_type !== 'shared_library'
-    ) {
-      return require('./taunicorn.win32-x64-msvc.node')
-    }
+  if (platform === 'darwin' && arch === 'x64') return require('./taunicorn.darwin-x64.node')
+  if (platform === 'freebsd' && arch === 'x64') return require('./taunicorn.freebsd-x64.node')
+  if (platform === 'linux' && arch === 'x64' && process.report?.getReport?.().header?.glibcVersionRuntime) {
+    return require('./taunicorn.linux-x64-gnu.node')
+  }
+  if (
+    platform === 'win32' &&
+    config.variables.shlib_suffix !== 'dll.a' &&
+    config.variables.node_target_type !== 'shared_library'
+  ) {
+    if (arch === 'x64') return require('./taunicorn.win32-x64-msvc.node')
+    if (arch === 'arm64') return require('./taunicorn.win32-arm64-msvc.node')
   }
   throw new Error(`Unsupported platform: ${platform}-${arch}`)
 }
