@@ -13,6 +13,10 @@ Version 2.0.0 is a source candidate. The following jobs ran on 2027-01-02 at `0e
 
 The five Windows, Linux and macOS jobs verified the compiler host, built the crate, installed the wheel rebuilt from the sdist and a host-specific npm tarball, ran typed consumers, bidirectional contracts, 64 example pairs, eight idle deadlines, eight invalid endpoints and a quick benchmark. Node reported 24.24.0. These are local-package tests, not registry installs. Path findings are unresolved heuristic matches, not established disclosures. See [security evidence](SECURITY_AUDIT.md).
 
+### Post-review archive and installation checks · 2027-01-02
+
+[Native checks 53271283689](https://github.com/taurino-foundation/taunicorn/actions/runs/53271283689) at `056113d9ccbc3091a56a4b1fb4df8033628d60ea` passed all seven jobs. All six targets checked crate, npm, sdist and wheel, loaded both npm module formats, tested the installed wheel and passed all three bidirectional IPC pairs. [FreeBSD VM job 164972271521](https://github.com/taurino-foundation/taunicorn/actions/runs/53271283689/job/164972271521) now exercised the general archive checks on the actual `cp39-abi3-freebsd_14_4_release_amd64` wheel. This is local integrity evidence, not a strict pass. The scanner flagged the npm binary on both Mac architectures and FreeBSD, plus the wheel binary on Apple Silicon and FreeBSD. See [the decision and job IDs](audit/reports/FINAL_PROJECT_ACCEPTANCE.md#post-review-hosted-results).
+
 ### Installed-package results · 2027-01-02
 
 [Native checks 53260547256](https://github.com/taurino-foundation/taunicorn/actions/runs/53260547256) at `28d567a0e6749c1a34644bd576cc77f24ad7d24a` passed all seven jobs. All six targets loaded the host-specific npm tarball through both module systems, installed a wheel built from the project sdist, exercised synchronous and asynchronous calls and passed the three bidirectional IPC contracts. See the [job matrix](audit/reports/FINAL_PROJECT_ACCEPTANCE.md) for individual logs and limits. The five non-FreeBSD jobs also ran the full example matrix.

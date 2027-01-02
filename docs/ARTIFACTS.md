@@ -4,6 +4,16 @@ Start with a clean committed checkout. `python -I scripts/build_dist.py --out ta
 
 The inspector checks paths, duplicate names, sizes, source payloads, native target, metadata and checksums. Run `python -I tests/packages.py target/check/dist` in the same checkout that produced the archives. It compares license and typing bytes and the npm binary against the locally built add-on. Pointing a source-only checkout at another build's archives cannot perform that comparison. `inventory.json` and `inventory.json.cdx.json` are local evidence, not a signed attestation. Run `python -I scripts/artifacts.py target/check/dist --report target/strict.json --strict` with a fresh report path to show release blockers. Local integrity success and release readiness are different results.
 
+## Reproduce the staging check without uploading
+
+From the same clean Git checkout that produced `target/check`, use a fresh report filename. In Actions the expected SHA comes from the workflow, never from the archive:
+
+```sh
+GITHUB_SHA="$(git rev-parse HEAD)" python -I scripts/artifacts.py target/check/dist --report target/staging-check.json --strict --verify-inventory target/check/inventory.json
+```
+
+This rescans all four files, checks the crate revision and compares both the original inventory and its `.cdx.json` companion byte for byte with the regenerated local evidence. A missing or incorrect SHA, missing or different evidence, or any strict blocker stops staging. With the private npm candidate, expect exit 1 and `private-npm` even when the evidence matches. Do not edit the inventory to clear a blocker. The FreeBSD guest uses `target/dist` and `target/inventory.json` and has no upload step.
+
 The native path scan is a heuristic, not a guarantee that a binary contains no private data. For ordinary and extended Windows UNC paths with an ASCII host, it checks the first UTF-16LE share character as a complete code unit. Its low byte alone can resemble a control character or slash. Run `python -I -B tests/test_artifacts.py -v` to check that strict mode reports `npm-local-path` and `wheel-local-path` for the Unicode fixtures but accepts the named-pipe literals. Do not copy matched private paths into logs.
 
 ## Windows reproducibility check

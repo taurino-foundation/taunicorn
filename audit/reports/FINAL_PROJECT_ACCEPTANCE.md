@@ -5,9 +5,35 @@
 ## Revision and scope
 
 - Repository: [taurino-foundation/taunicorn](https://github.com/taurino-foundation/taunicorn), branch `release/taunicorn-2.0.0-acceptance`. The GitHub owner is not an npm scope.
-- Tested source commit: `28d567a0e6749c1a34644bd576cc77f24ad7d24a`, tree `3c2ee9e2642be979b3ceab3a7dc5422a1f9263d4`. [Native checks 53260547256](https://github.com/taurino-foundation/taunicorn/actions/runs/53260547256) passed on 2027-01-02. The evidence commit is separate: identify it with `git log -1 --format=%H -- audit/reports/FINAL_PROJECT_ACCEPTANCE.md` and check `git rev-parse HEAD` before reproducing results.
+- Final tested implementation: [056113d9ccbc3091a56a4b1fb4df8033628d60ea](https://github.com/taurino-foundation/taunicorn/commit/056113d9ccbc3091a56a4b1fb4df8033628d60ea), tree `3f40fe359df8dca37bb208ab9264ce92f7698c28`. [Native checks 53271283689](https://github.com/taurino-foundation/taunicorn/actions/runs/53271283689) passed on 2027-01-02, including the FreeBSD package checks. **Release remains blocked:** the new FreeBSD scan and both Mac scans flagged native files. No package was uploaded.
+- The documentation commit recording that run is separate. To identify its exact SHA and its own [push run](https://github.com/taurino-foundation/taunicorn/actions/workflows/ci.yml?query=branch%3Arelease%2Ftaunicorn-2.0.0-acceptance), use the commands below from this checkout. Do not assign the implementation run to the evidence commit.
+- **Review outcome:** the [initial review](#independent-review-and-clean-checkout--2027-01-02) required changes. The [follow-up](#independent-follow-up-and-fresh-build-at-056113d) confirmed the two fixes. The [distribution decision](#acceptance-boundaries) is separate.
 - Base and observed upstream `main`: `c78ae3f651dc3fe736530cc261fcf05926c10e54`. The [handover](../../HANDOVER.md) includes the command to compare the funding file, three issue templates, Dependabot config and logo. The comparison returned no differences. The [original material](../../docs/GENERATORS.md) is inventoried separately.
 - No PR for this branch was returned by `gh pr list --state all --head release/taunicorn-2.0.0-acceptance`. No merge, `v2.0.0` or `2.0.0` tag, GitHub release or registry upload was made in this assessment.
+
+```sh
+evidence=$(git log -1 --format=%H -- audit/reports/FINAL_PROJECT_ACCEPTANCE.md)
+git show -s --format='%H %T %P %s' "$evidence"
+git diff --name-status 056113d9ccbc3091a56a4b1fb4df8033628d60ea "$evidence"
+gh run list --repo taurino-foundation/taunicorn --workflow ci.yml --event push --commit "$evidence" --json headSha,databaseId,url,createdAt,conclusion
+```
+
+## Post-review hosted results
+
+[Native checks 53271283689](https://github.com/taurino-foundation/taunicorn/actions/runs/53271283689) ran on push, 2027-01-02 08:18:33–08:29:28 UTC. First attempt: **7/7 passed**. The job logs confirm that each target checked the crate, sdist, wheel and npm tarball, loaded ESM and CommonJS from the installed tarball, exercised the installed wheel and passed Python/Node, Python/Rust and Node/Rust IPC in both directions. Each target reported `private-npm`. Additional scanner flags are listed below.
+
+| Target and execution | Job | Additional path flags |
+| --- | --- | --- |
+| Windows x64, native | [164972271470](https://github.com/taurino-foundation/taunicorn/actions/runs/53271283689/job/164972271470) | None reported |
+| Windows ARM64, native | [164972271479](https://github.com/taurino-foundation/taunicorn/actions/runs/53271283689/job/164972271479) | None reported |
+| Ubuntu x64 GNU, native | [164972271543](https://github.com/taurino-foundation/taunicorn/actions/runs/53271283689/job/164972271543) | None reported |
+| macOS Intel, native | [164972271550](https://github.com/taurino-foundation/taunicorn/actions/runs/53271283689/job/164972271550) | `npm-local-path` |
+| macOS Apple Silicon, native | [164972271414](https://github.com/taurino-foundation/taunicorn/actions/runs/53271283689/job/164972271414) | `npm-local-path`, `wheel-local-path` |
+| FreeBSD 14.4 x64, VM | [164972271521](https://github.com/taurino-foundation/taunicorn/actions/runs/53271283689/job/164972271521) | `npm-local-path`, `wheel-local-path` |
+
+- **FreeBSD:** Maturin 1.17.3 built the real `taunicorn-2.0.0-cp39-abi3-freebsd_14_4_release_amd64.whl` via the sdist workflow. The log records processed wheel SHA-256 `451c347d19f383c6a042f93179ab614e4516b9b1c3b697800f2ff372bbd7a7cc`. Both archive checks passed at 08:24:34 UTC, then installation, ABI and IPC passed at 08:24:35. The additional path findings are new evidence, not proof of a new leak.
+- **Other five hosts:** each reported eight JS tests, 16 Python passes with two skips, 64 example pairs, eight rejected endpoints and eight accept deadlines. [Supply-chain job 164972271287](https://github.com/taurino-foundation/taunicorn/actions/runs/53271283689/job/164972271287) passed the three Cargo lock scans, uv and Yarn audits.
+- **Upload boundary:** this push skipped strict staging and upload on all five regular jobs. The guest has no upload step. `gh api repos/taurino-foundation/taunicorn/actions/runs/53271283689/artifacts --jq .total_count` returned `0`. No suspect bytes were retained for independent classification. A local GitHub CLI ZIP-cache error was resolved by reading the individual job logs through `gh api repos/taurino-foundation/taunicorn/actions/jobs/JOB_ID/logs`; the workflow itself did not need a retry.
 
 ## Hosted builds and failures
 
@@ -50,7 +76,7 @@ Use [development instructions](../../DEVELOPMENT.md) in a clean checkout and the
 | --- | --- |
 | `python -I scripts/release.py candidate` and `verify-yarn` | Archived notes, synchronized manifests, locks, changelogs and vendored Yarn hash matched. The disposable patch preview did not change version 2.0.0. |
 | `cargo fmt --all --check`, `cargo test --workspace --locked`, `cargo test --locked -p taunicorn --all-features`, `cargo clippy --workspace --locked --all-features --all-targets -- -D warnings` | Windows x64, Rust 1.101.0: both Rust test modes passed 14 unit tests, one lifecycle test and one doctest. Formatting and Clippy passed. |
-| `python -I -m unittest discover -s tests -p 'test_*.py'`, `python -I tests/test_ci.py`, `actionlint .github/workflows/*.yml` | 61 infrastructure tests passed, including five policy tests. The new FreeBSD lock regression failed before the workflow change and passed afterwards. The policy checks are separate from the FreeBSD execution in job `164938330891`. |
+| `python -I -m unittest discover -s tests -p 'test_*.py'`, `python -I tests/test_ci.py`, `actionlint .github/workflows/*.yml` | `4301e9b`: 61 infrastructure tests passed, including five policy tests. `056113d`: 68 passed, including seven policy tests. The FreeBSD lock regression failed before the workflow change and passed afterwards. These tests are separate from execution in the FreeBSD VM. |
 | `python -I -m pytest -q -ra`, `python -I -m mypy.stubtest taunicorn _taunicorn`, Ruff and strict mypy | Windows binding tests: 16 passed, two Unix-only skips. No stub drift in two modules. Lint and four strict typing inputs passed. |
 | `python -I scripts/build_dist.py --out target/check`, `python -I tests/packages.py target/check/dist` | At `17745372aa29a2118200eb7ca8ca098027c92e4d` the four Windows x64 archives passed content checks, including licence texts, Python typing markers and JS declarations. The hosted jobs above rebuilt the wheel from its sdist. |
 | `node .yarn/releases/yarn-4.18.1.cjs lint`, `typecheck` and `test`; `npm pack --dry-run --ignore-scripts` | The Windows build at `1774537` passed lint, TypeScript and eight JavaScript tests. The dry run listed 11 files including one Windows add-on. |
@@ -71,7 +97,9 @@ The [measurement tables](../../docs/MEASUREMENTS.md) matched both historical inp
 
 The only package name is **`taunicorn`**. The intended [npm page](https://www.npmjs.com/package/taunicorn) is not evidence of publication. Anonymous requests for the [name](https://registry.npmjs.org/taunicorn) and [version](https://registry.npmjs.org/taunicorn/2.0.0) returned HTTP 404. `npm whoami` succeeded after an earlier authentication failure; it did not establish ownership. No publication time or public installation can be reported.
 
-`python -I scripts/release.py readiness` rejected the candidate: [authorization, provenance and redistribution checks](../../.changes/blockers.json) are open and [the manifest](../../package.json) is private. The strict archive command in [the packaging guide](../../docs/ARTIFACTS.md) returned `integrity-ok private-npm` with exit 1. The tested Windows tarball has SHA-256 `ed3882744a0288411b90a9243b775588d6b74a789b53ece64e11f3b7609d258d`. No single distribution containing all six reviewed native inputs passed on all six hosts. The Actions API returned zero retained archives for `53237887443`, `53249276631` and `53260547256`. Each job installed only its own host build, so none of these runs verified a single six-binary npm tarball. A [public install and integrity check](../../RELEASING.md) is therefore not satisfied by the local installation.
+`python -I scripts/release.py readiness` rejected the candidate: [authorization, provenance and redistribution checks](../../.changes/blockers.json) are open and [the manifest](../../package.json) is private. The strict archive command in [the packaging guide](../../docs/ARTIFACTS.md) returned `integrity-ok private-npm` with exit 1. The [earlier Windows tarball at `1774537`](../evidence/windows-1774537.json) has SHA-256 `ed3882744a0288411b90a9243b775588d6b74a789b53ece64e11f3b7609d258d`. The [fresh build at `056113d`](#independent-follow-up-and-fresh-build-at-056113d) has a different digest.
+
+The Actions API returned zero retained archives for `53237887443`, `53249276631`, `53260547256` and `53271283689`. Each platform tested its own build. None verified a single six-binary npm tarball on all six hosts. A local installation does not satisfy the [public install and integrity check](../../RELEASING.md).
 
 ## Security, rights and audit evidence
 
@@ -79,14 +107,61 @@ The only package name is **`taunicorn`**. The intended [npm page](https://www.np
 
 - [Supply chain job 164902541342](https://github.com/taurino-foundation/taunicorn/actions/runs/53249276631/job/164902541342) checked three Cargo lockfiles (61, 25 and 25 entries) against 1,729 advisories. The locked uv audit found no known vulnerability or adverse status in 18 packages. Yarn's recursive audit reported no suggestions. These checks do not exclude unknown vulnerabilities. [Security evidence](../../SECURITY_AUDIT.md) records tool limitations, dependency drift, CI permissions and missing CodeQL setup.
 - [Supply-chain job 164938330344](https://github.com/taurino-foundation/taunicorn/actions/runs/53260547256/job/164938330344) repeated all three Cargo checks, the 18-package uv audit and recursive Yarn audit successfully. These checks cover project dependencies, not every bootstrap or system package.
-- Gitleaks with `--log-opts='--all HEAD --full-history -m' --redact=100` reported no findings in 44 commits at `28d567a`, the working diff and the audit evidence scanned separately. The macOS path flags remain unresolved, not confirmed disclosures. Distinct-account denial tests and the low-level OS review are not complete. [Private reporting](../../SECURITY.md) was disabled; no monitored alternative was independently demonstrated.
+- Gitleaks with `--log-opts='--all HEAD --full-history -m' --redact=100` reported no findings in 44 commits at `28d567a` or 46 commits at `056113d`. Separate scans of the documentation diff and audit evidence found no matches. The macOS and FreeBSD binary path flags remain unresolved, not confirmed disclosures. Distinct-account denial tests and the low-level OS review are not complete. [Private reporting](../../SECURITY.md) was disabled; no monitored alternative was independently demonstrated.
 - The [Cargo register](../cargo-license-inputs.json) covers 58 registry sources. The [CycloneDX inventory](../evidence/windows-1774537.cdx.json) covers 63 components; the embedded wheel SBOM has 40. They are different scopes, not additive. The [licence checklist](../../COMPLIANCE_AUDIT.md) distinguishes `MIT OR Apache-2.0` for eligible code from other rights. Final linked inputs, notices, both licence paths, signed provenance and per-distribution SBOM approval remain open.
 - The [EU/German matrix](../EU_DE_MATRIX.md) records 12 questions with eight required fields each: one GREEN, nine YELLOW, one RED and one NOT APPLICABLE. The red item is the private reporting channel. The matrix separates technical controls from operating policy and legal review of roles and data flows. It is not a certification.
 
+## Independent review and clean checkout · 2027-01-02
+
+**Initial decision at `4301e9b`: changes required.** The independent reviewer examined `c78ae3f651dc3fe736530cc261fcf05926c10e54..4301e9bd03b4a9ade2cb0f437da5ed78b9aebb41` (nine commits, 232 changed files). The review covered history and protected files, logs of all seven jobs in run `53260547256`, local archive and installed file comparisons, IPC, dependency and licence evidence, the EU/DE matrix and release gates. It was not limited to the FreeBSD patch. The reviewer re-ran consumer checks against existing builds, not a second independent build. The branch on GitHub still pointed to `28d567a` at review time. Do not attribute its hosted results to `4301e9b`.
+
+| Finding at `4301e9b` | Reproduction and consequence |
+| --- | --- |
+| Manual staging could upload flagged archives | The manual callers selected a bundle without requesting strict inspection. In a disposable npm fixture with a build-path marker, the local scanner returned 0 and `ok: true` with `private-npm` and `npm-local-path`. The strict scanner returned 1 for the same files. No upload or disclosure was demonstrated. |
+| The inspector rejected the actual FreeBSD wheel | With simulated `freebsd` on amd64, the old inspector accepted `freebsd_14_4_amd64` but rejected `freebsd_14_4_release_amd64` as `wheel-tag`. With `freebsd14` it returned `unsupported-host` for both. Job `164938330891` installed the latter release wheel but did not run the general archive checks. |
+
+**Windows x64 rehearsal at `4301e9bd03b4a9ade2cb0f437da5ed78b9aebb41`.** A fresh local clone passed `git fsck`, the protected-file comparison and the candidate check. `python -I scripts/build_dist.py --out target/check` produced the following unsigned test inputs. All four SHA-256 values were checked against this checkout's inventory. They are not the earlier controlled pair or a public release.
+
+| Format | SHA-256 |
+| --- | --- |
+| Rust crate | `5417b241e837d3f57760da4d4efec108449fb8c08c4dd168765d41ffc8eef5be` |
+| Python sdist | `4c93704f3ab62dc1f4466550db89607e611347677aa7ee6164dfd13f1cbb4849` |
+| Processed wheel | `c58ab87f9f5d5d0d96825873395db47082f8f33f0d54da1c339e023575ecfaa5` |
+| Single-host npm tarball | `c2b6b5067004e55e43809e7bef18b58eaa55d05d423f56c0f3acdd32804e9679` |
+
+`tests/packages.py` passed in the producing checkout. An independent consumer directory loaded both module formats, CPython 3.14.7 passed `tests/abi_smoke.py`, and `tests/contract.py` passed all three language pairs in both directions with a Rust peer built against the unpacked crate. The checkout's CPython 3.15.3 environment passed 61 infrastructure tests, 16 binding tests with two Unix-only skips, stubtest, strict mypy and 64 ordered example pairs, eight endpoint rejections and eight accept deadlines. Both Rust test modes passed, as did eight Node tests, formatting, Clippy, Ruff, JavaScript lint and TypeScript checks. The strict archive check still rejected `private-npm`; `scripts/release.py readiness` returned 1. No macOS distribution bytes were available for independent inspection.
+
+### Regression checks after review
+
+- **Manual staging:** [CI](../../.github/workflows/ci.yml) now requires a successful [strict rescan](../../docs/ARTIFACTS.md#reproduce-the-staging-check-without-uploading) in the uploading job. [Archive tests](../../tests/test_artifacts.py) exercise path flags, missing or altered evidence, changed archives, private npm and revision checks. [Workflow tests](../../tests/test_ci.py) cover the staging condition and FreeBSD steps. Rechecking the actual Windows archives above reproduced both original inventory files byte for byte. Strict verification returned 1 for `private-npm` with matching evidence, `revision-mismatch` with the wrong SHA and `inventory-mismatch` with the older inventory. No manual upload was attempted.
+- **FreeBSD:** The [inspector](../../scripts/artifacts.py) and [package checker](../../tests/packages.py) recognize `freebsd` and numeric major-version suffixes. The wheel check accepts the observed `freebsd_14_4_release_amd64` tag as well as the numeric format and still requires matching wheel metadata. Windows fixtures are not a FreeBSD runtime test.
+- **Windows x64, before commit:** `python -I -B -m unittest discover -s tests -p 'test_*.py' -q` passed 68 tests, including 37 archive, seven workflow and five wheel-path tests. Rust workspace and all-feature tests, formatting and Clippy passed. Using the unchanged runtime builds from `4301e9b`, the rerun passed 16 Python tests with two Unix-only skips, eight Node tests, stubtest, strict mypy and all three bidirectional IPC pairs. These are regression checks, not a new binary build.
+
+### Independent follow-up and fresh build at `056113d`
+
+The independent follow-up marked **both findings addressed**. It covered the five changed files, not a second review of the entire branch or a release authorization. Its input matches `git diff --no-ext-diff --no-textconv -U10 4301e9b..056113d` (SHA-256 `8c2dac1ac8f5ff180b2cc0edef2b03c339175cd6f1773da40a27df4ce0850951`). The [hosted results](#post-review-hosted-results) supply the FreeBSD execution evidence that the static review could not provide.
+
+A fresh Windows x64 clone of `056113d9ccbc3091a56a4b1fb4df8033628d60ea` passed `git fsck --full --no-dangling`, the protected-file comparison and the candidate check. `python -I scripts/build_dist.py --out target/check` used `SOURCE_DATE_EPOCH` from `git log -1 --format=%ct` and `_LINK_=/Brepro`. The archive checks passed. The [staging command](../../docs/ARTIFACTS.md#reproduce-the-staging-check-without-uploading) matched the crate revision and both inventories, then returned 1 with `ok: false` and `private-npm` as the sole blocker. This is the expected refusal, not a release pass.
+
+| Windows x64 file at `056113d` | SHA-256 |
+| --- | --- |
+| `taunicorn-2.0.0.crate` | `8842aa8d4cf5c3091082bee4156093f3c2424bfd382387ad2dd41ea3f3e46c2d` |
+| `taunicorn-2.0.0.tar.gz` | `af3ec4f8836b42d18bc63a7c4402818d439cd50aef0c0786e0c23380ecdc6dfa` |
+| `taunicorn-2.0.0-cp39-abi3-win_amd64.whl` | `273f7c906c9ae9b2a5c55be7f88ed975d765e86b667af36096500261c7500edc` |
+| `taunicorn-2.0.0.tgz` | `c2b6b5067004e55e43809e7bef18b58eaa55d05d423f56c0f3acdd32804e9679` |
+| `inventory.json` | `d424196cb80fe90b847e77fd29b4eac77e3c7481224e45a6296b09b39e277d41` |
+| `inventory.json.cdx.json` | `ad554f586858476fbc2a7d097560348af7d040392fd61b4550801892f2c8f03a` |
+
+An external Node 24.22.3 consumer installed the tarball offline with an empty cache and scripts disabled. `npm ls --depth=0` showed `taunicorn@2.0.0`; ESM, CommonJS and the separate installed TypeScript checks passed. A standalone Rust peer linked the unpacked crate with `cargo build --locked --offline --release --bin taunicorn-peer`. The same wheel installed in isolated CPython 3.14.7 and 3.15.3 environments. Both passed the ABI smoke test and all three bidirectional IPC pairs with the external consumers.
+
+The byte comparison matched all 11 npm files in the external installation, all 17 files in the unpacked crate and 12 installed wheel files. It excluded the installation-specific `RECORD`. The npm tarball was byte-identical to the one at `4301e9b`; the other archives had different digests. That comparison is not a same-revision reproducibility test.
+
+The fresh checkout passed 68 infrastructure tests, 16 Python tests with two Unix-only skips, eight Node tests, both Rust test modes, lint, type and documentation checks. Examples passed 64 pairs, eight endpoint refusals and eight accept deadlines. The quick benchmark exercised 16 cases, not a new performance baseline. Git status remained clean.
+
 ## Acceptance boundaries
 
-**Verified within scope:** preservation of the baseline and protected files, candidate identity, host builds and tests as specified above, actual CI execution, inspection of local archives, audit preparation and the [maintenance handover](../../HANDOVER.md).
+**Verified within scope:** baseline and six protected files, candidate identity, installed host packages and tests above, hosted CI, independent branch review and correction review, archive checks, audit preparation and [maintenance handover](../../HANDOVER.md).
 
-**Not accepted:** full release qualification, unrestricted distribution, public npm installation and independent sign-off. The [blocking controls](../../REMEDIATION_PLAN.md) remain in force. A review of a CI patch is not independent review of the complete branch and the exact installed artifacts.
+**Not accepted:** distribution and public npm installation. The [blocking controls](../../REMEDIATION_PLAN.md) remain in force: unresolved Mac and FreeBSD path flags, no verified combined npm tarball, missing package authorization, distinct-account and private reporting checks, third-party rights, reproducibility and signed provenance. The two independent reviews are not a legal or distribution sign-off.
 
 **Operational limits:** same-account local byte streams, not message framing, encryption or shared memory. The [runtime contract](../../docs/API.md) and [threat model](../../THREAT_MODEL.md) apply. The [non-blocking list](../../docs/release/NON_BLOCKING_IMPROVEMENTS.md) does not add release conditions.
