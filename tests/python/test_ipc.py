@@ -20,7 +20,8 @@ def endpoint(monkeypatch):
     # The private transport rejects world-writable ancestors, including /tmp.
     old_mask = os.umask(0o077)
     try:
-        with TemporaryDirectory(dir=Path.home()) as runtime:
+        parent = os.environ.get("XDG_RUNTIME_DIR") or Path.home()
+        with TemporaryDirectory(dir=parent) as runtime:
             monkeypatch.setenv("XDG_RUNTIME_DIR", runtime)
             yield name
     finally:

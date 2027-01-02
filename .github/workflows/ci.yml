@@ -60,7 +60,17 @@ jobs:
           node -p 'process.platform + " " + process.arch + " " + process.version'
           python -I -c 'import platform,sys; print(platform.machine(), sys.version)'
           if [[ "$RUNNER_OS" != Windows ]]; then
-            ipc_dir=$(mktemp -d "$HOME/.tu.XXXXXX")
+            umask 077
+            if [[ "$RUNNER_OS" == macOS ]]; then
+              # Keep every ancestor private or root-controlled, outside the home ACL.
+              # Only create and hand off a fresh directory on this hosted VM.
+              ipc_dir=$(/usr/bin/sudo -n /usr/bin/mktemp -d /private/var/t.XXXXXX)
+              /usr/bin/sudo -n /usr/sbin/chown "$(id -u)" "$ipc_dir"
+              /bin/ls -ldne / /Users "$HOME" /private /private/var "$ipc_dir"
+              test "$(stat -f '%u:%Lp' "$ipc_dir")" = "$(id -u):700"
+            else
+              ipc_dir=$(mktemp -d "$HOME/.tu.XXXXXX")
+            fi
             echo "XDG_RUNTIME_DIR=$ipc_dir" >> "$GITHUB_ENV"
           fi
       - name: Rust workspace
