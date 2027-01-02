@@ -120,6 +120,10 @@ typings/
 .env.*
 !.env.example
 .npmrc
+.pypirc
+.netrc
+.cargo/credentials
+.cargo/credentials.toml
 *.key
 *.pfx
 *.p12
@@ -132,6 +136,11 @@ typings/
 
 # Native Node.js and Python extensions / WebAssembly
 *.node
+# NAPI-RS may leave a committed transaction behind after a cleanup warning.
+/bindings/javascript/.napi-rs-filesystem-transaction.swp/
+/bindings/javascript/.taunicorn.*.node.*.prepared.tmp
+/bindings/javascript/.taunicorn.*.node.*.retired.tmp
+/bindings/javascript/.taunicorn.*.node.*.rollback.tmp
 *.pyd
 *.wasm
 
